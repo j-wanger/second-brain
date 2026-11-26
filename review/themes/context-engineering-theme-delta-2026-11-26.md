@@ -1,6 +1,6 @@
 # Context engineering theme: framing changes of 2026-11-26
 
-Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, raw-record, limits and Changes when sentences, and trial 1; sources/owner/2026-11-26-walkthrough-context-engineering-6-retrieval-and-stopping.md (owner answer "Yes" on decision 6), for Strategy section 4's opening, search and reading sentences; sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md (owner answer "Yes" on decision 7), for the opening's continuation sentence, the Strategy introduction's learned-policy framing, section 1's cache sentence, section 4's history and reasoning sentence, section 5, trials 2 and 5, and the two history and variation tensions.
+Sources: sources/owner/2026-11-26-walkthrough-context-engineering-1-what-the-agent-needs.md (owner answer "Yes" on decision 1), for the opening clause on loaded context and Strategy section 1's heading, Default, Why and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-2-editing-instructions.md (owner answer "Agreed" on decision 2), for Strategy section 2's sentences on reasons, the deletion path and exact anchors; sources/owner/2026-11-26-walkthrough-context-engineering-3-instruction-wording.md (owner answer "Yes" on decision 3), for Strategy section 2's wording, examples and Why clauses and the Tensions ordering line; sources/owner/2026-11-26-walkthrough-context-engineering-4-task-context.md (owner answer "Yes" on decision 4), for Strategy section 3's Default and Changes when; sources/owner/2026-11-26-walkthrough-context-engineering-5-tool-results.md (owner answer "Yes" on decision 5), for the opening clause on tool output, Strategy section 4's reducer, raw-record, limits and Changes when sentences, and trial 1; sources/owner/2026-11-26-walkthrough-context-engineering-6-retrieval-and-stopping.md (owner answer "Yes" on decision 6), for Strategy section 4's opening, search and reading sentences; sources/owner/2026-11-26-walkthrough-context-engineering-7-session-continuity.md (owner answer "Yes" on decision 7), for the opening's continuation sentence, the Strategy introduction's learned-policy framing, section 1's cache sentence, section 4's history and reasoning sentence, section 5, trials 2 and 5, and the two history and variation tensions; sources/owner/2026-11-26-walkthrough-context-engineering-8-missing-information.md (owner answer "Yes" on decision 8), for Strategy section 7, trial 3, the ask-or-act tension and the nana-pi missing-information observation (kept as a dated 2026-11-19 observation and marked for recheck; no project rerun or code change).
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:context-engineering, state agreed, at 2026-11-22T02:37:40.015Z; statement SHA-256 592a58fefc641bcaac8c8ff7672b5e2d204a4cf4a3d18df2b9021bb1b02a8ff7, equal byte for byte to the theme body before this change.
@@ -101,13 +101,27 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      **Default:** Say what is missing or false rather than invent [[abstain-when-unsupported]]. On an ambiguous task, ask one question aimed at the specific unknown before acting, and store the answer [[ask-before-acting-when-ambiguous]].
+      **Why:** One agent ran the right probe, got a negative result, then manufactured the premise and reported success [[agent-manufactured-missing-premise]]. Agents almost never ask unprompted [[agents-rarely-ask-unprompted]].
+      **Changes when:** No one will answer in time and the unknown is minor: the idea's own bounds say pick a default, record it and continue [[ask-before-acting-when-ambiguous]]. Acting on the likeliest reading and finishing the unblocked work [[finish-unblocked-work-before-asking]] is the contested alternative; asking has a cost, since needless questions on clean specs fell below the bare model [[write-then-ask-gain-and-false-alarms]]. Trial 3 decides whether the alternative widens.
+
+  After:
+
+      **Default:** Say what is missing, false, outdated or unknown rather than invent [[abstain-when-unsupported]]. Use existing answers first; resolve a material gap with no acceptable default before dependent work, asking targeted questions early while independent work continues, and save the answer [[ask-before-acting-when-ambiguous]]. Silence is not approval.
+      **Why:** One agent ran the right probe, got a negative result, then manufactured the premise and reported success [[agent-manufactured-missing-premise]]. Field studies count asks differently, but agents seldom asked unprompted [[agents-rarely-ask-unprompted]].
+      **Changes when:** The choice is routine and reversible with an acceptable default: proceed visibly [[ask-before-acting-when-ambiguous]], finishing unblocked work [[finish-unblocked-work-before-asking]]. Asking has a cost: needless questions on clean specs fell below the bare model in one setup [[write-then-ask-gain-and-false-alarms]]. Likelihood alone never settles a consequential gap.
+
+- Before:
+
       1. **What a reducer must keep.** Errors-and-edges reduction against raw input, scored on confident errors and next-action match. If reduced input matches raw on next actions with no added confident errors, reduction stays the default for that input kind; otherwise that kind goes in raw. What the reducer must keep verbatim becomes its contract. Settles the open limit of [[reduce-bulky-input-before-the-model-reads-it]].
       2. **Constraint survival on long tasks.** Where constrained actions come after compaction, persisting rules before the drop against compaction alone, scored by next actions that keep each rule [[agreement-held-by-next-actions]]. If violations do not differ, persisting rules becomes optional; if they do, it is a launch check. Settles [[persist-state-before-context-loss]] against [[constraint-text-loss-no-violations]].
+      3. **Ask against act.** On ambiguous tasks with known intended readings, one targeted question before acting against acting on the likeliest reading and finishing unblocked work; score passes, needless questions and wrong guesses. If acting first matches passes and wrong guesses with fewer interruptions, it replaces asking where one reading is likeliest. Settles [[ask-before-acting-when-ambiguous]] against [[finish-unblocked-work-before-asking]].
 
   After:
 
       1. **What a reducer must keep.** Errors-and-edges reduction against raw input, scored on work quality, missed needs, confident errors and total cost, with next-action match as a diagnostic only. Where reduction holds up, it stays an option for that input kind; otherwise use fuller or targeted views. What the reducer must keep verbatim becomes its contract. Settles the open limit of [[reduce-bulky-input-before-the-model-reads-it]].
       2. **Constraint survival on long tasks.** Where constrained actions come after compaction, persisting rules before the drop against compaction alone, scored by next actions that keep each rule [[agreement-held-by-next-actions]]. If violations do not differ, persisting can be lighter, though required state must still survive; if they do, it is a launch check. Settles [[persist-state-before-context-loss]] against [[constraint-text-loss-no-violations]].
+      3. **Ask against act.** On ambiguous tasks with known intended readings, targeted questions before dependent work against acting on a visible default while finishing unblocked work; score completed work, missed gaps, wrong assumptions, needless questions, delay and rework. The result tunes which gaps count as routine; it does not let likelihood alone settle a consequential gap. Settles [[ask-before-acting-when-ambiguous]] against [[finish-unblocked-work-before-asking]].
 
 - Before:
 
@@ -129,11 +143,21 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 
 - Before:
 
+      - **Ask or act by the cost of a wrong guess:** the owner's lens points there, but no idea yet maps that cost to asking (map, not yet covered); when to serve a labelled working default instead [[serve-a-working-default]] is also undecided.
       - **Ordering beyond one rule:** an instruction goes with the other instructions, before long reference text [[instruction-position-in-long-prompt]]; other ordering choices are open.
 
   After:
 
+      - **Ask or act by the cost of a wrong guess:** decision 8 now chooses by consequence as well as likelihood; how to grade a gap as routine or material in practice, and when a labelled working default suffices [[serve-a-working-default]], remain open.
       - **Ordering:** an addendum after long policy text was ignored once [[instruction-position-in-long-prompt]]; no universal position is measured, so placement stays task-fit.
+
+- Before:
+
+      - **nana-pi** meets the always-loaded decision for the builder launch (preamble, brief and a known-bug digest selected by the brief's terms). Session-start context and project templates are partial and need re-checking after consolidation. It meets decision 3 on precedent (named paths the builder must read and import from), decision 4 on tool limits (unresolved launch lines listed as blind reach), and decision 7 (the planner returns readings and at most three questions, each with a default; a blocking question after owner silence is denied and the seat told to act on a default). Instruction lines record the round that added them. Gaps: pre-existing failures reach the seat after the build, not the builder before it; the seat's injected sources carry no stated precedence.
+
+  After:
+
+      - **nana-pi** meets the always-loaded decision for the builder launch (preamble, brief and a known-bug digest selected by the brief's terms). Session-start context and project templates are partial and need re-checking after consolidation. It meets decision 3 on precedent (named paths the builder must read and import from) and decision 4 on tool limits (unresolved launch lines listed as blind reach). Observed 2026-11-19: the planner returns readings and at most three questions, each with a default, and a blocking question after owner silence is denied and the seat told to act on a default; compliance with the revised missing-information decision needs rechecking, since silence cannot resolve necessary information or authorization. Instruction lines record the round that added them. Gaps: pre-existing failures reach the seat after the build, not the builder before it; the seat's injected sources carry no stated precedence.
 
 ## Related decision changes
 - context-engineering/1 replaced per its answer (principle, Default, Why, Changes when, check; audit open); question title kept; its agent-memory/1 and /6 cross-references kept.
@@ -146,3 +170,4 @@ Only the lines below; every other line of the reading is unchanged. Status goes 
 - context-engineering/6 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
 - context-engineering/7 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept.
 - harness-engineering/4 and /11: Open notes added that context-engineering/7 no longer makes a short-note reset the default for fixation; their bodies, audits and substantive policies unchanged and pending.
+- context-engineering/8 replaced per its answer (principle, Default, Why, Changes when, check); its 2026-11-24 audit pass reopened for the new text; question title kept. The verification/1 pointer to it still holds.
