@@ -1,6 +1,6 @@
 ---
 name: Evaluation
-status: proposed
+status: agreed
 ---
 A score is a claim to check against the decision it carries. Build cases from requirements and read failures. Validate time-appropriate references, protect answers meant to be withheld, correct them openly, and test as broadly as the claim. Score what the system must deliver and preserve, where it matters, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit the whole change; isolate contributions where the claim needs it.
 
@@ -101,3 +101,4 @@ Prior gaps with no feature (not a fresh runtime assessment): instrument checks, 
 - 2026-11-27: a recovery-and-handoff item added to where being wrong costs most, aligned with evaluation/9 per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-9-recovery-and-handoff.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
 - 2026-11-27 (evaluation closeout): the summary's credit sentence, trial 1 and its tension, the first-step and harness-swap tensions, and the projects readouts (marked prior assessments, not rechecked, with the missing-feature list as prior gaps) aligned with the approved evaluation decisions on the reviewer's full read; redundant caveats and the handoffs boundary sentence (explained by evaluation/9 and the neighbouring themes) removed to fit the caps. No new policy choice.
 - 2026-11-27 p: text changed since sign-off; back to proposed
+- 2026-11-27 p: signed off in the Atlas
