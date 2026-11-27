@@ -1,19 +1,19 @@
 # Verification theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked; shortened to the same meaning in the verification/2 candidate to fit the cap); sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md (owner answer "Agreed" on verification/2), for the opening's checking sentence, the who-checks and what-the-checker-is-given sections, the false-pass cost line, trials 2 and 3, the independence tension and two project grades (marked as prior assessments, not rechecked); sources/owner/2026-11-26-walkthrough-verification-3-check-forms.md (owner answer "Yes" on verification/3), for the what-the-checker-is-given Default's check-form and judge clauses. The reviewer's findings on the earlier candidates are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until these candidates).
+Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked; shortened to the same meaning in the verification/2 candidate to fit the cap); sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md (owner answer "Agreed" on verification/2), for the opening's checking sentence, the who-checks and what-the-checker-is-given sections, the false-pass cost line, trials 2 and 3, the independence tension and two project grades (marked as prior assessments, not rechecked); sources/owner/2026-11-26-walkthrough-verification-3-check-forms.md (owner answer "Yes" on verification/3), for the what-the-checker-is-given Default's check-form and judge clauses; sources/owner/2026-11-26-walkthrough-verification-4-evidence.md (owner answer "Yes" on verification/4), for the summary's evidence sentence, the what-counts-as-evidence Default, the judge-probe clause and the authoritative-records cost line. The reviewer's findings on the earlier candidates are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until these candidates).
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:verification, state agreed, at 2026-11-22T00:46:06.521Z; statement SHA-256 1b6fa386412fcaa18828fb41e16620c4d1d22bba20931b7539b73c88af4d460a, equal byte for byte to the theme body at 70910d48.
 - Live copy: review/atlas-pulls/2026-11-26-6/state/theme:verification.json. Neither is edited, and no live acceptance is created.
 
-## Changes (11 blocks)
+## Changes (12 blocks)
 - Before:
 
-      Agree what done means before work starts, including whether the work should exist. Then let someone other than the maker judge it, measured by how often it passes wrong work, the costliest error.
+      Agree what done means before work starts, including whether the work should exist. Then let someone other than the maker judge it, measured by how often it passes wrong work, the costliest error. Judge by resulting state and records the agent cannot touch; bind each verdict to exactly what was checked and let it say unclear.
 
   After:
 
-      Before implementation, establish what success means from the intended outcome, including whether the work should exist. Then keep required independent checks, judged by what they catch and miss, weighed by each error's consequences.
+      Before implementation, establish what success means from the intended outcome, including whether the work should exist. Then keep required independent checks, judged by what they catch and miss, weighed by each error's consequences. Judge by evidence that supports the claim and by protected records; bind each verdict to exactly what was checked and let it say unclear.
 
 - Before:
 
@@ -45,7 +45,7 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
   After:
 
-      **Default:** Give the checker the requirements, the work and the context it needs, fitted to its role; maker conclusions stay claims [[diff-only-review-misses-outside-knowledge]]. Take expectations from requirements and independent evidence; code can help, but a checker shaped by it can encode its bugs [[checker-sees-intent-not-code]]. Check tests too; never copy output just to pass. Narrow checks focus a reviewer; someone still covers the whole outcome [[scope-model-reviewer-to-narrow-checks]]. Combine methods by what must be shown: examples for known cases, rules across many inputs, sequence checks where order matters [[checker-kind-follows-the-spec-form]] [[check-properties-over-the-trace]]. Choose a model judge and its criteria together by measured performance [[judge-criteria-over-judge-model]], and swap order and hide authorship, trusting only verdicts that hold [[vary-what-should-not-matter-to-a-judge]].
+      **Default:** Give the checker the requirements, the work and the context it needs, fitted to its role; maker conclusions stay claims [[diff-only-review-misses-outside-knowledge]]. Take expectations from requirements and independent evidence; code can help, but a checker shaped by it can encode its bugs [[checker-sees-intent-not-code]]. Check tests too; never copy output just to pass. Narrow checks focus a reviewer; someone still covers the whole outcome [[scope-model-reviewer-to-narrow-checks]]. Combine methods by what must be shown: examples for known cases, rules across many inputs, sequence checks where order matters [[checker-kind-follows-the-spec-form]] [[check-properties-over-the-trace]]. Choose a model judge and its criteria together by measured performance [[judge-criteria-over-judge-model]], and, in proportion to risk, probe irrelevant cues such as order or authorship [[vary-what-should-not-matter-to-a-judge]].
 
 - Before:
 
@@ -57,11 +57,21 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
 - Before:
 
+      **Default:** Judge by resulting state first, the commands the agent ran second, its words last [[grade-by-world-evidence]], and trust only records written where the agent cannot reach [[records-out-of-the-agents-reach]]. Where the change runs in the product, spend extra checking on running it on real input [[run-the-change-to-verify]]. A model judge cites quotes or evidence IDs per claim, code confirms each exists and is admissible, and verdicts code can compute come from code [[quote-bound-judgment]]. Hash what was checked before and after and attach the verdict to that hash [[bind-check-to-hash]]. When evidence does not settle a case, the verdict is unclear; an unknown never cancels an earlier fail; a broken setup fails loudly [[grader-surfaces-uncertainty]].
+
+  After:
+
+      **Default:** Judge by the relevant state and effects, treating the agent's account as a claim or lead [[grade-by-world-evidence]]; keep the records relied on for independent assurance outside the assessed agent's control, its own notes staying attributed data [[records-out-of-the-agents-reach]]. Use execution evidence where behaviour needs it, without an unsafe or production run merely to verify [[run-the-change-to-verify]]. Code can confirm a citation resolves; whether it supports the conclusion still needs checking [[quote-bound-judgment]]. Hash what was checked before and after and attach the verdict to that hash [[bind-check-to-hash]]. Keep a defect apart from a broken, skipped or inapplicable check; an unknown never erases an established failure, though valid new evidence can resolve it [[grader-surfaces-uncertainty]].
+
+- Before:
+
       Most expensive, and silent: a checker that passes wrong work. It stops the loop and nothing downstream looks again [[independent-verifier]]; one consumer project does not measure it, the other only on planted panels with one model. Close behind: a wrong premise, which passes every review. Check the premise at plan time [[review-checks-correctness-not-need]].
+      Silent and hard to undo: a verdict not bound to what was checked [[bind-check-to-hash]], records the agent can rewrite [[records-out-of-the-agents-reach]], and a waiver that under-approximates and lets a real failure through [[approximate-toward-the-cheap-error]]. These need code, not judgement.
 
   After:
 
       Often most expensive, and silent: a checker that passes wrong work where nothing downstream looks again [[independent-verifier]]; one consumer project does not measure it, the other only on planted panels with one model. Close behind: a wrong premise, which review of the work can miss. Check the work against the request and the project's purpose before implementation [[review-checks-correctness-not-need]].
+      Silent and hard to undo: a verdict not bound to what was checked [[bind-check-to-hash]], authoritative records the agent can rewrite [[records-out-of-the-agents-reach]], and a waiver that under-approximates and lets a real failure through [[approximate-toward-the-cheap-error]]. These need code, not judgement.
 
 - Before:
 
@@ -112,6 +122,8 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 ## Related decision changes
 - decisions/verification/01-what-does-done-mean-and-when-is-it-agreed.md: principle, Default, Why, Changes when and check replaced (audit passes at 9b87a12b); Open note on the owner-approved verification/2 (Open and History only).
 - decisions/verification/02-who-checks-the-work-and-what-are-they-given.md: principle, Default, Why, Changes when and check replaced (audit passes at f416b8e9).
-- decisions/verification/03-what-form-does-a-check-take.md: principle, Default, Why, Changes when and check replaced; audit open.
+- decisions/verification/03-what-form-does-a-check-take.md: principle, Default, Why, Changes when and check replaced (audit passes at e657fc93).
+- decisions/verification/04-what-counts-as-evidence-for-a-verdict.md: principle, Default, Why, Changes when and check replaced; audit open.
 - decisions/context-engineering/08-what-does-the-agent-do-when-task-information-is-missing-or-a.md: Open and History only (verification/1).
 - decisions/harness-engineering/03, /07, /10 and /11, and decisions/review-surface/01 and /02: Open and History only (verification/2); main texts unchanged, review-surface policy not adopted.
+- decisions/harness-engineering/10 and decisions/review-surface/01: Open and History only (verification/4); main texts unchanged, review-surface policy not adopted.
