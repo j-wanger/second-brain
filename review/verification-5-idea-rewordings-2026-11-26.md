@@ -16,7 +16,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct edit with History at the theme closeout.
 
 ## Compatible, unchanged
-- bind-check-to-hash's relations to quote-bound-judgment and score-decisions-as-made; retry-only-on-the-cause's relation to bind-check-to-hash (a retry after the state moved acts on a void result); and merge-gate-placement-by-merge-rate's overlap with parallel-tasks-collide-in-shared-files (both directions) are descriptive and compatible.
+- bind-check-to-hash's relations to quote-bound-judgment and score-decisions-as-made; and merge-gate-placement-by-merge-rate's overlap with parallel-tasks-collide-in-shared-files (both directions) are descriptive and compatible.
 - Excluded as archival records, not rewritten: carry-verification-across-changes (merged into propagate-invalidation) and recheck-staleness-under-the-claim (status dropped), each with a relation to bind-check-to-hash.
 - No earlier queued verification candidate touches these ideas and fields (checked against the verification/1 to /4 inventories).
 
@@ -29,8 +29,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | parallel-tasks-collide-in-shared-files | relation why (to bind-check-to-hash) | a clean merge is a new state no branch check saw, so the check must run on the merged commit | a clean merge is a new state no branch check saw, so the combination needs the checks or justified evidence that earlier checks still apply |
 | merge-gate-placement-by-merge-rate | relation why (to enforce-advice-at-action-points) | a pre-merge gate is a check at the action point that sends work back to its author | a pre-merge gate is a check at the action point that sends work back to whoever can resolve it |
 | enforce-advice-at-action-points | relation why (to merge-gate-placement-by-merge-rate) | a pre-merge gate is a check at the action point that sends work back to its author | a pre-merge gate is a check at the action point that sends work back to whoever can resolve it |
+| retry-only-on-the-cause | relation why (to bind-check-to-hash) | a failure belongs to the state it was about; a retry after that state moved acts on a void result | a failure belongs to the state it concerned; before retrying, check whether changes affect the target or evidence |
 
 ## Bundle refreshes at the closeout
 - decision:agent-memory/5: propagate-invalidation
+- decision:harness-engineering/4: retry-only-on-the-cause
 - decision:harness-engineering/8: parallel-tasks-collide-in-shared-files
-Each listed agreed bundle includes an idea whose revision these candidates would change; re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented. With the earlier queue this makes decision:map/1, decision:map/2, decision:agent-boundaries/5, decision:agent-memory/5, decision:harness-engineering/8.
+Each listed agreed bundle includes an idea whose revision these candidates would change; re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented. With the earlier queue this makes decision:map/1, decision:map/2, decision:agent-boundaries/5, decision:agent-memory/5, decision:harness-engineering/4, decision:harness-engineering/8.
