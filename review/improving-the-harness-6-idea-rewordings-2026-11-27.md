@@ -39,7 +39,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## same-tier-turn-penalty (technique; no direct record; evidence/same-tier-turn-penalty.md)
 - Conflict: its statement reads as a rule; it is one unmeasured implementation with a configurable margin and factor.
 - Current (39 words): "Within a rollout group, find the fewest turns among samples at the same reward tier, and halve the reward of any sample at that tier that used more than 8 turns beyond it, so over-exploration among winners earns less."
-- Draft (36 words): "One trainer finds the fewest turns among same-tier samples in a rollout group and halves the reward of any at that tier using more than 8 turns beyond it (unmeasured), so over-exploration among winners earns less."
+- Draft (36 words): "One trainer finds the fewest turns among same-tier samples in a rollout group and halves the reward of any at that tier using more than 8 turns beyond it, so longer runs receive less reward (unmeasured)."
 - Display name: "One trainer halves the reward of a winner that took many more turns than its peers" (slug kept; current "Halve the reward of a winner that took many more turns than its peers")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -93,7 +93,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Checked and left unchanged
 - Findings stated with their settings: monitor-pressure-hides-hacks, pattern-monitor-in-reward-cut-hacks, added-detector-cut-tag-hack, two-hack-detectors-each-missed, fixed-judge-saturated, binary-verdicts-hid-stretches, no-natural-blind-attack-found, weekly-credit-taught-inaction, agents-drove-code-health-to-max (reports a proxy rising, not maintainability); techniques efficiency-advantage-on-edit-turns and invoke-skip-branch-pairs describe one implementation each; unchanged.
-- Incoming relations: passing-code-still-erodes, refine-to-green-overfits, judge-grader-on-anchor-not-downstream and graded-verdicts-when-judge-is-reward's relations to keep-detectors-out-of-the-objective are consistent with the approved policy; test-defenses-against-adaptive-attackers keeps its READ record and its relation is unchanged.
+- Incoming relations: passing-code-still-erodes, refine-to-green-overfits, judge-grader-on-anchor-not-downstream and graded-verdicts-when-judge-is-reward's relations to keep-detectors-out-of-the-objective are consistent with the approved policy; test-defenses-against-adaptive-attackers keeps its READ record exactly; its relation reason is qualified ("can learn around") as a metadata entry, with an item-based evaluation/4 refresh.
 - Inventory: 19 bundle items = 4 ideas (4 drafted), 12 findings (3 drafted), 3 techniques (3 drafted); all 19 preread items read in full, plus the three incoming concepts.
 
 ## Summary table
@@ -111,8 +111,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | call-bonus-drove-overuse | evidence | no direct record | 35 | 37 | In one setup, rewarding successful skill calls drove overuse and cut success |
 
 ## Decision text and bundle impacts at the closeout
-- Item-based: none of the changed items is in an agreed decision bundle.
+- Item-based: decision:evaluation/4 holds test-defenses-against-adaptive-attackers; evaluation/4 is a new item-based refresh at the closeout (test-defenses-against-adaptive-attackers keeps its READ record exactly; its relation reason is a direct metadata edit with History, no proposal).
 - Citation-only text refresh: the title change updated the one citation in verification/6, already queued for refresh by improving-the-harness/1; that one refresh covers this change too, so no new entry.
 - Overlap with the improving-the-harness/1 to /5 queues: none of these items. No field here duplicates a prior field, and those queues stay exactly as accepted.
-- Earlier queues naming these items: graded-verdicts-when-judge-is-reward in review/verification-9-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/evaluation-3-metadata-2026-11-27.json; keep-detectors-out-of-the-objective in review/verification-7-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/verification-7-metadata-2026-11-26.json; keep-detectors-out-of-the-objective in review/verification-9-idea-rewordings-2026-11-26.md. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
-- Cumulative improving-the-harness queue after /6: 71 drafts (12 signed; /6: 1 signed, 9 direct), 44 metadata fields (three of them /6 Implementations annotation repairs), one historical Notes replacement, ten refreshes (unchanged).
+- Earlier queues naming these items: graded-verdicts-when-judge-is-reward in review/verification-9-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/evaluation-3-metadata-2026-11-27.json; keep-detectors-out-of-the-objective in review/verification-7-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/verification-7-metadata-2026-11-26.json; keep-detectors-out-of-the-objective in review/verification-9-idea-rewordings-2026-11-26.md; test-defenses-against-adaptive-attackers in review/evaluation-4-idea-rewordings-2026-11-27.md; test-defenses-against-adaptive-attackers in review/evaluation-4-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
+- Cumulative improving-the-harness queue after /6: 71 drafts (12 signed; /6: 1 signed, 9 direct), 47 metadata fields (three of them /6 Implementations annotation repairs), one historical Notes replacement, eleven refreshes (the earlier ten plus item-based evaluation/4).
