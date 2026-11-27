@@ -175,3 +175,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 62168272; review/codex-review/evaluation-5-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the twelve drafts above (40, 36, 35, 34, 37, 37, 35, 37, 34, 34, 35 and 34 words as listed), with their display names, and the eight typed metadata entries in review/evaluation-5-metadata-2026-11-27.json (the two label-independent-of-compared-systems relations to check-the-scoring-instrument keyed by type).
+- Signed (5; ./sb propose, owner acceptance under the standing recording authorization, export, pull at the closeout; signatures intact until then): check-the-scoring-instrument, label-independent-of-compared-systems, planted-ground-truth, preregister-runs-keep-failures, record-harness-version. Direct edits with History (7): compare-within-one-judge, measure-labeller-agreement, pin-live-answers-in-time, separate-environment-faults, exclude-environment-faults-from-comparisons, count-each-agent-call-once-in-tree, assert-served-model.
+- Review scope: the reviewer's preread covered 73 of 634 items, plus the assert-served-model annotation read during review (74 in all). No bundle refresh from evaluation/5; the cumulative evaluation queue is 62 drafts, 47 unique metadata fields and one bundle refresh (decision:context-engineering/4).
