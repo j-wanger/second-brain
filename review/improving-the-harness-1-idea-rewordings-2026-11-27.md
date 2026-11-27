@@ -29,9 +29,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: unchanged ("Locate the part behind a failure before editing it")
 - Path: ./sb propose and owner acceptance at the theme closeout.
 
-## fix-where-replicates-diverge (principle; no direct record)
+## fix-where-replicates-diverge (technique; no direct record; active file evidence/fix-where-replicates-diverge.md, not the dropped concepts/ archive)
 - Conflict: its statement treats divergence as the point to fix and uniform behaviour as set by the harness; improving-the-harness/1 says run divergence does not itself prove a defect or its cause and identical behaviour can still be wrong.
-- Current (38 words): "Applied to repeated runs of one harness with no answer key: where all runs act alike, the harness already sets the behaviour; where they diverge, it leaves a decision to chance, and that point is what to fix."
+- Current (27 words): "Where all runs act alike, the harness already sets the behaviour; where they diverge, it leaves a decision to chance, and that point is what to fix."
 - Draft (35 words): "Where replicate runs diverge, the harness may leave a decision to chance, making that point a candidate to inspect. Divergence does not prove a defect, and runs that all act alike can still be wrong."
 - Display name: "Inspect where replicate runs diverge" (slug kept; current "Fix the harness where replicate runs diverge")
 - Path: direct statement edit with History at the theme closeout.
@@ -98,7 +98,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | grow-the-harness-from-agent-asks | process | no direct record | 40 | 37 | Grow the agent's verification harness from its asks, judged by need |
 | fix-the-class-at-a-shared-point | principle | signed (agreed 2026-11-17) | 36 | 38 | Fix a shared cause once, where its cases pass through |
 | localize-the-edit-site | process | signed (agreed 2026-11-17) | 38 | 40 | unchanged |
-| fix-where-replicates-diverge | principle | no direct record | 38 | 35 | Inspect where replicate runs diverge |
+| fix-where-replicates-diverge | technique | no direct record | 27 | 35 | Inspect where replicate runs diverge |
 | action-spectrum-fault-localization | technique | no direct record | 38 | 37 | unchanged |
 | recovered-errors-count-as-failure | technique | no direct record | 32 | 32 | unchanged |
 | flaky-suite-runs-fail-together | finding | no direct record | 32 | 39 | unchanged |
