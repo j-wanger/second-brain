@@ -32,7 +32,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## rescore-earlier-tasks-after-evolving (idea; signed (agreed 2026-11-16); concepts/rescore-earlier-tasks-after-evolving.md)
 - Conflict: its statement re-scores every earlier task set after each stage; improving-the-harness/5 chooses coverage and frequency by reach and consequences rather than rerunning every historical set after every step.
 - Current (35 words): "Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ."
-- Draft (40 words): "Applied to an agent improved over a sequence of task types: check relevant earlier capabilities after later stages, choosing coverage and frequency by reach and consequences. Evolving on a new task can erase earlier gains, most when task types differ."
+- Draft (38 words): "Applied to an agent improved over a sequence of task types: check relevant earlier capabilities after later stages, by reach and consequences. In one study, evolving on a new task erased earlier gains, most when task types differed."
 - Display name: "Recheck earlier capabilities after later rounds of self-improvement" (slug kept; current "Re-score earlier task sets after each later round of self-improvement")
 - Path: ./sb propose and owner acceptance at the theme closeout.
 
@@ -54,21 +54,21 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement evaluates every discarded candidate with a fixed probability; improving-the-harness/5 implies no fixed random share and no execution of unsafe rejected candidates.
 - Current (32 words): "Every candidate a filter discards or stops early is fully evaluated anyway with a fixed probability (default 0.3), and those outcomes are marked as explored so they can feed the filter's lessons."
 - Draft (35 words): "One allocator fully evaluates a candidate its filter discards or stops early with a fixed probability (default 0.3), marked as explored to feed the filter's lessons; only candidates safe and permitted to run are eligible."
-- Display name: unchanged ("Fully evaluate skipped candidates at a fixed probability")
+- Display name: "One allocator fully evaluates some skipped candidates at a fixed probability, where safe" (slug kept; current "Fully evaluate skipped candidates at a fixed probability")
 - Path: direct statement edit with History at the theme closeout.
 
 ## paired-replay-every-pair-wins (technique; no direct record; evidence/paired-replay-every-pair-wins.md)
 - Conflict: its statement adopts only if every pair wins; improving-the-harness/5 says no requirement that every pair win applies to every change.
 - Current (37 words): "Replay baseline and candidate from the same pinned commit, task, model route and check commands, alternating arm order; adopt only if every pair (2 to 5, default 2) wins, and stop once one pair shows no gain."
 - Draft (39 words): "One tool replays baseline and candidate under the same pinned commit, task, model and checks, alternating arm order, and adopts only if every pair (2 to 5, default 2) wins; that rule is its choice, not a general requirement."
-- Display name: unchanged ("Replay baseline and candidate from one pinned commit; every pair must win")
+- Display name: "One tool replays baseline and candidate from one pinned commit and requires every pair to win" (slug kept; current "Replay baseline and candidate from one pinned commit; every pair must win")
 - Path: direct statement edit with History at the theme closeout.
 
 ## minimum-edit-size-rule (technique; no direct record; evidence/minimum-edit-size-rule.md)
 - Conflict: its statement rules out single-task edits because their aggregate gain sits below noise; improving-the-harness/5 lets a demonstrated defect and its corrected behaviour justify a narrow fix.
 - Current (30 words): "Each candidate declares the failure clusters it targets, covering at least 2 tasks or 0.06 headroom, since a single-task edit's ceiling of 1/n_tasks sits below run-to-run noise; records are append-only."
 - Draft (38 words): "One loop makes each candidate declare the failure clusters it targets, covering at least 2 tasks or 0.06 headroom, holding that a single-task edit's aggregate gain sits below run-to-run noise; a narrow fix can still be checked directly."
-- Display name: "One loop requires each candidate to target several tasks" (slug kept; current "Each candidate must target enough tasks to be readable")
+- Display name: "One loop requires each candidate to target several tasks or enough headroom" (slug kept; current "Each candidate must target enough tasks to be readable")
 - Path: direct statement edit with History at the theme closeout.
 
 ## gate-consolidation-on-replayed-tasks (technique; signed (agreed 2026-11-18); evidence/gate-consolidation-on-replayed-tasks.md)
@@ -89,7 +89,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement says parameter-only variants almost always regress or tie as fact; the claim is the source's own, unmeasured.
 - Current (37 words): "Tell an agent proposer to build new mechanisms rather than parameter-only variants, which almost always regress or tie, to work in its main session since constraints get lost when delegated, and to report on each past iteration."
 - Draft (40 words): "One loop tells an agent proposer to build new mechanisms rather than parameter-only variants, which it reports mostly regressed or tied (unmeasured), to work in its main session so constraints are not lost in delegation, and to report past iterations."
-- Display name: unchanged ("An agent proposer builds new mechanisms and does not delegate")
+- Display name: "One loop's proposer builds new mechanisms and does not delegate" (slug kept; current "An agent proposer builds new mechanisms and does not delegate")
 - Path: direct statement edit with History at the theme closeout.
 
 ## trial-metric-passively-first (technique; no direct record; evidence/trial-metric-passively-first.md)
@@ -103,7 +103,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement executes the union of both sides' requested evaluations unconditionally; improving-the-harness/5 implies no execution of unsafe rejected candidates.
 - Current (31 words): "Run a challenger policy in shadow beside the incumbent; count only candidates where the two disagree, and execute the union of both sides' requested evaluations so neither side's outcomes are censored."
 - Draft (39 words): "Run a challenger policy in shadow beside the incumbent; count only candidates where the two disagree, and run the union of both sides' requested evaluations so neither side's outcomes are censored, only where each evaluation is safe and permitted."
-- Display name: unchanged ("Judge a challenger policy only where it disagrees with the incumbent")
+- Display name: "Compare a shadow challenger policy where it disagrees with the incumbent" (slug kept; current "Judge a challenger policy only where it disagrees with the incumbent")
 - Path: direct statement edit with History at the theme closeout.
 
 ## Checked and left unchanged
@@ -119,21 +119,21 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | search-on-denser-proxy | idea | signed (agreed 2026-11-16) | 26 | 33 | A denser proxy can guide search; acceptance checks the strict requirements |
 | regularize-search-moves | idea | signed (agreed 2026-11-16) | 38 | 35 | Regulating how a harness search moves can limit overfitting |
 | promote-loosely-select-at-the-end | idea | signed (agreed 2026-11-18) | 40 | 39 | Keep stepping stones in search; apply final requirements at acceptance |
-| rescore-earlier-tasks-after-evolving | idea | signed (agreed 2026-11-16) | 35 | 40 | Recheck earlier capabilities after later rounds of self-improvement |
+| rescore-earlier-tasks-after-evolving | idea | signed (agreed 2026-11-16) | 35 | 38 | Recheck earlier capabilities after later rounds of self-improvement |
 | flat-curve-is-not-convergence | idea | no direct record | 35 | 32 | unchanged |
 | evaluate-some-of-what-the-filter-skips | idea | no direct record | 38 | 39 | Check what a filter skips with permitted sampling or audits |
-| explore-skipped-at-fixed-rate | technique | no direct record | 32 | 35 | unchanged |
-| paired-replay-every-pair-wins | technique | no direct record | 37 | 39 | unchanged |
-| minimum-edit-size-rule | technique | no direct record | 30 | 38 | One loop requires each candidate to target several tasks |
+| explore-skipped-at-fixed-rate | technique | no direct record | 32 | 35 | One allocator fully evaluates some skipped candidates at a fixed probability, where safe |
+| paired-replay-every-pair-wins | technique | no direct record | 37 | 39 | One tool replays baseline and candidate from one pinned commit and requires every pair to win |
+| minimum-edit-size-rule | technique | no direct record | 30 | 38 | One loop requires each candidate to target several tasks or enough headroom |
 | gate-consolidation-on-replayed-tasks | technique | signed (agreed 2026-11-18) | 29 | 39 | Check offline consolidation before staging it, for example on replayed tasks |
 | judge-harness-changes-on-weaker-models | technique | no direct record | 28 | 40 | Where a claim spans models, check a harness change on weaker ones too |
-| proposer-new-mechanisms-no-delegation | technique | no direct record | 37 | 40 | unchanged |
+| proposer-new-mechanisms-no-delegation | technique | no direct record | 37 | 40 | One loop's proposer builds new mechanisms and does not delegate |
 | trial-metric-passively-first | technique | no direct record | 28 | 35 | unchanged |
-| shadow-challenger-on-disagreements | technique | no direct record | 31 | 39 | unchanged |
+| shadow-challenger-on-disagreements | technique | no direct record | 31 | 39 | Compare a shadow challenger policy where it disagrees with the incumbent |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: none of the changed items is in an agreed decision bundle.
 - Citation-only text refreshes (policies unchanged): the title change updated citations in context-engineering/2, /3 and /9, verification/7 and map/3 (new refreshes) and agent-memory/7 (already queued by improving-the-harness/1; that one refresh covers this change too).
-- Overlap with the improving-the-harness/1 to /4 queues: evaluate-some-of-what-the-filter-skips, flat-curve-is-not-convergence, regularize-search-moves. The /3 queue already holds size-search-budget-in-proposals's relation to flat-curve-is-not-convergence (owned by size-search-budget, unchanged here), and the /4 queue leaves regularize-search-moves's relation to optimizer-prompts-omit-measurement unchanged; no field here duplicates a prior field, and those queues stay exactly as accepted.
+- Overlap with the improving-the-harness/1 to /4 queues: evaluate-some-of-what-the-filter-skips, flat-curve-is-not-convergence, regularize-search-moves. The /3 queue already holds size-search-budget-in-proposals's relation to flat-curve-is-not-convergence (owned by size-search-budget, unchanged here), and the /4 queue leaves regularize-search-moves's relation to optimizer-prompts-omit-measurement unchanged; induce-routines-from-successes also appears in the /3 queue, for its different relation to search-memory-as-tested-factors; this queue adds only its relation to select-changes-with-the-deployed-agent, /3's bytes and before-values stay as accepted, and agent-memory/7's single refresh covers both. No field here duplicates a prior field, and those queues stay exactly as accepted.
 - Earlier queues naming these items: search-on-denser-proxy in review/evaluation-6-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/evaluation-4-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/harness-engineering-closeout-metadata-2026-11-26.json; select-changes-with-the-deployed-agent in review/verification-4-idea-rewordings-2026-11-26.md; select-changes-with-the-deployed-agent in review/verification-4-metadata-2026-11-26.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
-- Cumulative improving-the-harness queue after /5: 61 drafts (12 signed), 35 metadata fields, one historical Notes replacement, ten refreshes: two item-based (evaluation/8, harness-engineering/3) and eight whole-bundle citation-only text refreshes (agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
+- Cumulative improving-the-harness queue after /5: 61 drafts (12 signed), 38 metadata fields, one historical Notes replacement, ten refreshes: two item-based (evaluation/8, harness-engineering/3) and eight whole-bundle citation-only text refreshes (agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
