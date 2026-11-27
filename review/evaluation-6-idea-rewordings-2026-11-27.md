@@ -11,7 +11,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## small-n-needs-exact-intervals (principle; signed 2026-11-16T21:08:25.973Z)
 - Conflict: its statement prescribes Wilson or Beta-posterior intervals; evaluation/6 requires a method fitting the metric, sample size and procedure, with assumptions disclosed and no automatic preference for a named method.
 - Current (34 words): "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead."
-- Draft (39 words): "Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially near 0 or N. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions."
+- Draft (40 words): "Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially at zero or full success. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions."
 - Display name: "Small evals need intervals that fit the data, with assumptions stated" (slug kept; current "Small evals need intervals that hold at small N").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -25,7 +25,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## judge-eval-by-signal-to-noise (principle; read)
 - Conflict: its statement raises the ratio by dropping noisy items; evaluation/6 keeps important rare and difficult cases rather than removing them to clean rankings, and the preread bounds its source to pretraining checkpoints.
 - Current (37 words): "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously."
-- Draft (38 words): "Applied to choosing an eval to distinguish options: whether it can rank them depends on the spread between systems against rerun noise. Raise the ratio by reducing noise or scoring validly; all-pass regression or safety checks stay useful."
+- Draft (35 words): "Applied to choosing an eval to distinguish options: assess relevant differences against measurement variation. Improve useful signal without discarding important cases or changing the outcome measured; all-pass regression or safety checks can serve their purpose."
 - Display name: "Judge an eval's power to distinguish options by spread against rerun noise" (slug kept; current "An eval decides only if spread between systems beats rerun noise").
 - Path: direct statement edit with History at the evaluation theme closeout; its READ record (2026-11-16T21:01:53.375Z) and override preserved exactly, with no proposal or invented agreement.
 
@@ -53,7 +53,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## zero-count-bounds-the-rate (principle; read)
 - Conflict: its statement gives about 3/n as the bound and requires it beside every zero; evaluation/6 keeps zero failures from implying zero risk, uses methods fitting the design and reports uncertainty where the claim needs it, not on every number.
 - Current (33 words): "Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero."
-- Draft (38 words): "Applied to a zero count: no events in n trials does not mean no risk. Under a fixed design with independent trials, about 3/n approximates the 95% upper bound; report a suitable bound where the claim needs it."
+- Draft (38 words): "Applied to a zero count: no events in n trials does not mean no risk. With a shared event rate and fixed sample size, about 3/n approximates the 95% upper bound; otherwise use a method fitting the design."
 - Display name: "Zero events in n trials bounds the rate where the design supports it" (slug kept; current "Zero events in n trials bounds the rate, it does not erase it").
 - Path: direct statement edit with History at the evaluation theme closeout; its READ record (2026-11-16T21:07:06.020Z) and override preserved exactly, with no proposal or invented agreement.
 
@@ -89,9 +89,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
 | small-gaps-need-intervals | principle | signed 2026-11-18T14:49:29.404Z | 40 | 33 | Report claim-appropriate spread before ranking |
-| small-n-needs-exact-intervals | principle | signed 2026-11-16T21:08:25.973Z | 34 | 39 | Small evals need intervals that fit the data, with assumptions stated |
+| small-n-needs-exact-intervals | principle | signed 2026-11-16T21:08:25.973Z | 34 | 40 | Small evals need intervals that fit the data, with assumptions stated |
 | report-repeat-success | principle | signed 2026-11-16T21:07:25.658Z | 31 | 34 | Report repeat success where consistency matters |
-| judge-eval-by-signal-to-noise | principle | read | 37 | 38 | Judge an eval's power to distinguish options by spread against rerun noise |
+| judge-eval-by-signal-to-noise | principle | read | 37 | 35 | Judge an eval's power to distinguish options by spread against rerun noise |
 | report-the-tail-beside-the-median | principle | no direct record | 36 | 29 | Report the slow tail where it matters |
 | subset-stratified-by-past-outcome | process | no direct record | 39 | 40 | A stratified subset can estimate a full benchmark's rate |
 | surrogate-scores-cut-eval-labels | pattern | no direct record | 40 | 38 | A corrected cheap surrogate can cut the labels an eval needs |
@@ -121,7 +121,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "small-n-needs-exact-intervals",
-  "draft": "Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially near 0 or N. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions.",
+  "draft": "Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially at zero or full success. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions.",
   "display_name": "Small evals need intervals that fit the data, with assumptions stated"
  },
  {
@@ -131,7 +131,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "judge-eval-by-signal-to-noise",
-  "draft": "Applied to choosing an eval to distinguish options: whether it can rank them depends on the spread between systems against rerun noise. Raise the ratio by reducing noise or scoring validly; all-pass regression or safety checks stay useful.",
+  "draft": "Applied to choosing an eval to distinguish options: assess relevant differences against measurement variation. Improve useful signal without discarding important cases or changing the outcome measured; all-pass regression or safety checks can serve their purpose.",
   "display_name": "Judge an eval's power to distinguish options by spread against rerun noise"
  },
  {
@@ -151,7 +151,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "zero-count-bounds-the-rate",
-  "draft": "Applied to a zero count: no events in n trials does not mean no risk. Under a fixed design with independent trials, about 3/n approximates the 95% upper bound; report a suitable bound where the claim needs it.",
+  "draft": "Applied to a zero count: no events in n trials does not mean no risk. With a shared event rate and fixed sample size, about 3/n approximates the 95% upper bound; otherwise use a method fitting the design.",
   "display_name": "Zero events in n trials bounds the rate where the design supports it"
  },
  {
