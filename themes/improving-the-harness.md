@@ -2,7 +2,7 @@
 name: Improving the harness
 status: agreed
 ---
-Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Accept changes on evidence that fits the configuration and claim, honest about exposure and uncertainty, checking what they could break. Optimize intended outcomes with fit-for-purpose signals and independent outcome evidence; keep safety text out of the optimizer's reach. Put changes into use proportionately, with a way back, and retire each aid per model once its failure stops.
+Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Accept changes on evidence fitting the configuration and claim, honest about exposure and uncertainty, checking what they could break. Optimize intended outcomes with fit-for-purpose signals and independent outcome evidence; keep safety text out of the optimizer's reach. Put changes into use proportionately, with usable stop and recovery, and retire each aid per model once its failure stops.
 
 ## Strategy
 
@@ -32,9 +32,9 @@ Act on a real need, risk or opportunity; fix the actual mechanism at a fitting s
 **Changes when:** evidence shows another gate keeps reliability and benefit at full cost. Accepting every edit beat gating for the strongest target in one confounded, descriptive sweep [[accept-every-edit-beat-gate-strong-model]]; model strength alone does not loosen acceptance.
 
 ### How to put a change live
-**Default:** Activate the exact admitted change through the authorized path, by the simplest rollout managing its consequences: direct use with outcome checks, shadow, limited exposure or gradual expansion [[stage-harness-change-live]]. Keep a usable stop and recovery, and check what is actually running. For a model judge's decision point, use three modes: off, shadow and active [[decision-point-off-shadow-active]].
+**Default:** Activate the exact admitted change through the authorized path, by the simplest rollout managing its consequences: direct use with outcome checks, shadow, limited exposure or gradual expansion [[stage-harness-change-live]]. Keep a usable stop and recovery, and check what is actually running. Off, shadow and active modes are one possible design for a model judge's decision point [[decision-point-off-shadow-active]].
 **Why:** Offline checks missed a live regression in vendor accounts [[postmortem-change-passed-evals-regressed-live]]; a guard metric beside the goal metric gives one rollback trigger, unmeasured [[guard-metric-with-rollback]].
-**Changes when:** applied rollouts show missed regressions or uncontrolled trial effects. Promotion numbers count only across like windows, evaluation's rule [[compare-like-windows]].
+**Changes when:** applied rollouts show missed regressions or uncontrolled trial effects. Promotion numbers need suitable comparisons or qualified conclusions, per evaluation [[compare-like-windows]].
 
 ### When to retire an aid
 **Default:** Record the failure and model each aid addresses, and remove it per model once that failure stops [[scaffolding-expires-with-the-model]]. A one-line "compensates for" note beside each guard makes the removal test cheap when the model changes [[compensates-for-line-per-guard]].
@@ -46,7 +46,7 @@ Act on a real need, risk or opportunity; fix the actual mechanism at a fitting s
 2. **Retiring an aid.** Silent when removal is judged on easy tasks: cuts that looked free there collapsed harder ones [[prompt-cuts-reverse-on-hard-tasks]]. Reversible once the "compensates for" note exists.
 3. **Acceptance.** Noise adoptions and forgotten earlier tasks are silent regressions that stack round on round [[adoptions-on-flat-test-scores]] [[rescore-earlier-tasks-after-evolving]]. Hold proportionate acceptance and relevant rechecks; missing evidence is not a pass.
 4. **Supporting system or model.** Training costs data, compute and upkeep up front, and both trained versions and interacting scaffold edits can be hard to attribute [[improve-scaffold-before-weights]]; record versions and decide on total cost.
-5. **Going live.** Shadow is reversible by design; rollback reverts the harness, not what an active change already did, so the cost sits in the active stage [[decision-point-off-shadow-active]].
+5. **Going live.** Shadow limits harm only where its permitted effects are actually enforced; restoring the harness need not undo what an active change already did, so the cost sits in the active stage [[decision-point-off-shadow-active]].
 6. **Parent rule, proposer inputs, budget.** Cheaper: a wrong rule mainly wastes compute, provided the acceptance above holds; without it, best-of-archive scores climb on noise [[best-of-archive-climbs-on-noise]].
 
 ## What to try next
@@ -91,4 +91,4 @@ Act on a real need, risk or opportunity; fix the actual mechanism at a fitting s
 - 2026-11-27 (improving-the-harness/5 walkthrough): the summary's acceptance sentence, the scoring and acceptance sections' Defaults and the acceptance Changes when (independent acceptance and the agreed cut and control paths kept; gate strength not loosened by model strength), cost lines 1, 3 and 6, and trials 1 and 2 (optional, not run, scoped) aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md); the theme record is re-recorded at the theme closeout.
 - 2026-11-27 (improving-the-harness/6 walkthrough): the summary's objective sentence, the scoring section's detector sentence and Changes when, trial 5 (optional, not run, scoped) and two tensions aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md); the theme record is re-recorded at the theme closeout.
 - 2026-11-27 (improving-the-harness/6 review): the scoring Why, the safeguards cost line and the reward-shaping tension scoped to their studied settings; the second-brain project line marked as an earlier assessment against replaced acceptance policy, not rechecked, with proportionate evidence as the current need (improving-the-harness/5).
-- 2026-11-27 (improving-the-harness/7 walkthrough): the summary's rollout clause and the go-live section's Default, Why and Changes when aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-7-rollout-and-recovery.md); the theme record is re-recorded at the theme closeout.
+- 2026-11-27 (improving-the-harness/7 walkthrough): the summary's rollout clause (usable stop and recovery), the go-live section's Default (off, shadow and active one possible judge design), Why and Changes when (suitable comparisons or qualified conclusions), and cost line 5 (shadow limits harm only where its permitted effects are enforced) aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-7-rollout-and-recovery.md); the theme record is re-recorded at the theme closeout.

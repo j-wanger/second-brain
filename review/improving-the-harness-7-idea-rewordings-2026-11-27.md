@@ -1,17 +1,17 @@
 # improving-the-harness/7: governing-idea rewordings and metadata inventory (2026-11-27)
-Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-7-rollout-and-recovery.md (owner answer "Yes"). Targets are the active items in Coverage().items. Signed status is read from each item's direct record (state agreed and text matching). No item here is currently signed; all are direct statement edits with History at the improving-the-harness theme closeout. Signed and READ records, all live decision bundles, the agreement cache and the improving-the-harness/1 to /6 queues are unchanged; one /1 queued after-value is superseded sequentially below, its bytes kept. Metadata fields are in review/improving-the-harness-7-metadata-2026-11-27.json only.
+Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-7-rollout-and-recovery.md (owner answer "Yes"). Targets are the active items in Coverage().items. Signed status is read from each item's direct record (state agreed and text matching). No item here is currently signed; all are direct statement edits with History at the improving-the-harness theme closeout. Signed and READ records, all live decision bundles, the agreement cache and the improving-the-harness/1 to /6 queues are unchanged; one /1 queued after-value is superseded sequentially below, its bytes kept. Metadata fields are in review/improving-the-harness-7-metadata-2026-11-27.json only. Before values: every entry's "before" is the live text in the repository now (live-before). The one superseding entry also names improving-the-harness/1's queued after-value (post-/1-before), the value it actually replaces when applied in order after /1. The shadow-note entry's "before" is the live Notes line, which /1 does not change (/1 replaces only the capture note), so its live-before and post-/1-before are identical.
 
 ## stage-harness-change-live (idea; no direct record; concepts/stage-harness-change-live.md)
 - Conflict: its statement makes shadow first, promotion on real-session numbers and rollback on a guard metric the sequence; improving-the-harness/7 chooses the simplest rollout that adequately manages the consequences, with no mandatory shadow batch, traffic minimum, A/B test or automatic rollback for every edit.
 - Current (39 words): "Put a harness change live in stages: run it in shadow, logged while the current version acts, promote it only on numbers from real sessions, and roll back when a guard metric such as corrections or tool errors worsens."
 - Draft (38 words): "Put an accepted harness change into use through the authorized path by the simplest rollout that manages its consequences, such as direct use with outcome checks, shadow, limited exposure or gradual expansion, with a usable stop and recovery."
-- Display name: "Put a harness change into use proportionately, with a way back" (slug kept; current "Put a harness change live in stages, with a way back")
+- Display name: "Put a harness change into use proportionately, with usable stop and recovery" (slug kept; current "Put a harness change live in stages, with a way back")
 - Path: direct statement edit with History at the theme closeout.
 
 ## check-own-instructions-current (idea; no direct record; concepts/check-own-instructions-current.md)
 - Conflict: its statement stops a long-lived agent whenever a newer version is published; improving-the-harness/7 says a newer publication does not automatically supersede an admitted version, and work stops or is constrained only when its version is no longer permitted for it.
 - Current (35 words): "A long-lived agent checks at each cycle start whether the instructions it runs have been superseded; if a newer version is published, it stops without acting, so it can be relaunched on the current one."
-- Draft (39 words): "A long-lived agent can check where it matters whether the instructions it runs are still permitted for its work; if not, it stops or constrains that work until brought current, while a merely newer publication need not stop it."
+- Draft (38 words): "A long-lived agent checks where it matters whether the instructions it runs are still permitted for its work; if not, it stops or constrains that work until brought current, while a merely newer publication need not stop it."
 - Display name: "A long-lived agent checks its instructions are still permitted for its work" (slug kept; current "A long-lived agent stops when its own instructions are superseded")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -46,7 +46,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## dry-run-rule-over-history (technique; no direct record; evidence/dry-run-rule-over-history.md)
 - Conflict: its statement makes a historical dry run the step before trusting a rule on live data; it checks a rule's labels, not live behavioural consequences.
 - Current (25 words): "Run a new labelling rule over past records without posting or acting, and explain each label it would change, before trusting it on live data."
-- Draft (26 words): "Replaying a new labelling rule over past records without acting, explaining each label it would change, can check it before live use, not its live consequences."
+- Draft (24 words): "Replaying a labelling rule over past records without acting, explaining changed labels, can check its decisions before live use; live consequences need suitable evidence."
 - Display name: "A labelling rule can be replayed over history before it acts" (slug kept; current "Replay a labelling rule over history before it acts")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -64,12 +64,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Item | Counted words now | After | Cap |
 |---|---|---|---|
 | stage-harness-change-live | 183 | 182 | 250 |
-| check-own-instructions-current | 144 | 161 | 250 |
+| check-own-instructions-current | 144 | 160 | 250 |
 | roll-back-to-shadow-before-kill-switch | 48 | 45 | 150 |
 | serve-new-while-old-runs-for-comparison | 49 | 51 | 150 |
 | canary-mode-lets-only-low-risk-effects-act | 47 | 47 | 150 |
 | shadow-single-turns-canary-sessions | 58 | 56 | 150 |
-| dry-run-rule-over-history | 147 | 148 | 150 |
+| dry-run-rule-over-history | 147 | 146 | 150 |
 | close-the-production-loop (/1 statement and capture note, then /7 shadow note) | 249 | 230 | 250 |
 
 ## Checked and left unchanged
@@ -80,17 +80,17 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## Summary table
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
-| stage-harness-change-live | idea | no direct record | 39 | 38 | Put a harness change into use proportionately, with a way back |
-| check-own-instructions-current | idea | no direct record | 35 | 39 | A long-lived agent checks its instructions are still permitted for its work |
+| stage-harness-change-live | idea | no direct record | 39 | 38 | Put a harness change into use proportionately, with usable stop and recovery |
+| check-own-instructions-current | idea | no direct record | 35 | 38 | A long-lived agent checks its instructions are still permitted for its work |
 | roll-back-to-shadow-before-kill-switch | technique | no direct record | 40 | 37 | One supervisor rolls back to shadow first, then the kill switch |
 | serve-new-while-old-runs-for-comparison | technique | no direct record | 38 | 40 | One rollout serves the new path while the old one still runs for comparison |
 | canary-mode-lets-only-low-risk-effects-act | technique | no direct record | 37 | 37 | One supervisor's canary mode lets only lower-risk effects act |
 | shadow-single-turns-canary-sessions | technique | no direct record | 40 | 38 | For a multi-turn agent, shadow single-turn parts and test whole sessions by other suitable means |
-| dry-run-rule-over-history | technique | no direct record | 25 | 26 | A labelling rule can be replayed over history before it acts |
+| dry-run-rule-over-history | technique | no direct record | 25 | 24 | A labelling rule can be replayed over history before it acts |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: none of the changed items is in an agreed decision bundle.
 - Citation refreshes: none; no other decision cites the old title.
 - Overlap with the improving-the-harness/1 to /6 queues: close-the-production-loop, stage-harness-change-live. close-the-production-loop: /1 queues its statement, display name, io, five relation reasons, the capture-note replacement and a History line; this queue supersedes only /1's controls-follow-cost-level after-value, sequentially and explicitly (current value, /1's queued value, next value in the metadata entry), and adds the stage-harness-change-live relation, the shadow-note replacement and a History line applied after /1's. stage-harness-change-live: /5 queues its relation to select-changes-with-the-deployed-agent, unchanged here. Those queues stay byte-exact.
 - Earlier queues naming these items: close-the-production-loop in review/evaluation-8-idea-rewordings-2026-11-27.md; close-the-production-loop in review/evaluation-8-metadata-2026-11-27.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
-- Cumulative improving-the-harness queue after /7: 78 drafts (12 signed; /7: 0 signed, 7 direct), 54 metadata fields (one a sequential supersession of a /1 field), one historical Notes replacement plus this shadow-note replacement, refreshes: eleven earlier.
+- Counts: /7 has 7 drafts and 7 metadata entries, one of them a sequential supersession of an improving-the-harness/1 field. Cumulative improving-the-harness queue after /7: 78 drafts (12 signed; /7: 0 signed, 7 direct), 54 metadata entries across 53 distinct fields (the superseding entry shares its field with /1's), two historical Notes replacements (/1 capture note, in the /1 drafts file; /7 level B shadow note, also a typed entry in the /7 metadata file), refreshes: eleven earlier.
