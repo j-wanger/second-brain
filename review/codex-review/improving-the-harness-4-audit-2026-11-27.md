@@ -48,3 +48,8 @@ Three typed fields in `review/improving-the-harness-4-metadata-2026-11-27.json`:
 - Root lint after the final theme revision: actual exit 0, 0 errors/99 warnings, 340 ideas, 8,468 evidence items, 19 hubs. Decision structure: 72 files, 303 placements, 34 loose, 3 unhomed, 0 errors. `git diff --check` passes. Helper `/tmp/check-improving-4-review.py`, output `/tmp/improving-4-root-check.txt`, lint `/tmp/improving-4-root-lint.txt`.
 
 Next /5 is unapproved. Its 679-word question is stored in `review/codex-review/improving-the-harness-5-preread-2026-11-27.json` and `/tmp/second-brain-improving5-pending-question.md`, SHA256 `d24a475f7fa2cbd7ce9fb6d9c0e2af942f389849339e9e7a11475ebaaf0edb44`. Preread is targeted: 47 of 149 complete pre-History items (all eight ideas, 27 findings, 12 techniques), five complete existing notes, one previously read EvoAlloc note, SkillOpt Item 4 only, eleven incoming concepts' main/frontmatter/relations and three approved policy main texts. The initial truncated broad listing is not counted as complete reading. No /5 implementation before the actual owner answer.
+
+
+## Audit stamp verified
+
+`f780633e536c019f413134df74e3a45d113c9ab3` changes exactly the decision, draft queue and completion checklist. Only audit changes among frontmatter; main/check and every previous decision line remain. Complete queue/checklist bytes are preserved as prefixes; the appended JSON matches all six reviewed candidates. Theme, delta, metadata and all other files are unchanged. The full helper and `git diff --check` pass after the stamp; the working tree was clean before root bookkeeping. HANDOFF advances to 63 chat approvals, 59 live records, 9 remaining and the exact unapproved /5 question. No live write.
