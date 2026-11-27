@@ -75,7 +75,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement attributes a causal prompt-only gain and generalizes to stronger models; the source compares two frameworks whose other differences confound attribution (notes/items/arxiv-org-abs-2604-02547.md).
 - Current (37 words): "A 16x longer system prompt changed tool choice but not validation effort; it was worth 4 pp for a newer model and about 20 pp for an older one, so prompt steering shrank as models got stronger."
 - Draft (39 words): "Between two frameworks, one with a 16x longer system prompt, tool choice differed but not validation effort; the gap was 4 pp for a newer model and about 20 pp for an older one, other framework differences confounding attribution."
-- Display name: "In one confounded framework comparison, a long prompt's gap was smaller for a newer model" (slug kept; current "A long system prompt mattered less for the stronger model")
+- Display name: "The framework score gap was smaller on a newer model in one confounded comparison" (slug kept; current "A long system prompt mattered less for the stronger model")
 - Path: direct statement edit with History at the theme closeout.
 
 ## replayed-lessons-mostly-inert (evidence; no direct record; evidence/replayed-lessons-mostly-inert.md)
@@ -88,14 +88,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## per-guard-fire-and-precision (technique; no direct record; evidence/per-guard-fire-and-precision.md)
 - Conflict: its statement makes a guard that never fires a removal candidate; improving-the-harness/8 says silence while an aid is active may mean it works, and protected controls keep their own path. Attached to the idea outside the preread's 51; held by the agreed verification/11 bundle (a new refresh). The body is at its cap, so the draft is 20 words.
 - Current (19 words): "Report fires and precision per guard; a guard never firing, or whose fires are overridden, is a removal candidate."
-- Draft (20 words): "Per-guard fires and precision are diagnostics: no firing or overrides prompt review, not proof of no value, protected controls aside."
+- Draft (20 words): "Per-guard fires and precision prompt review; silence or overrides do not establish uselessness. Protected controls retain their separate change path."
 - Display name: "Report each guard's fires and precision as a diagnostic" (slug kept; current "Report each guard's fires and precision, not a bundle score")
 - Path: direct statement edit with History at the theme closeout.
 
 ## searched-workflows-model-specific (evidence; no direct record; evidence/searched-workflows-model-specific.md)
 - Conflict: its statement generalizes one study's transfer loss to every searched workflow. Attached to the idea outside the preread's 51.
 - Current (29 words): "Workflows found by search with one executor model scored lower when run with a different executor, so a searched workflow is specific to the model it was found with."
-- Draft (32 words): "Workflows found by search with one executor model scored lower when run with a different executor in that study; those workflows did not transfer, while other harness changes have transferred across models."
+- Draft (29 words): "In one study, workflows found by search with one executor model scored lower when run with another; this transfer loss does not establish that searched workflows are universally model-specific."
 - Display name: "Workflows searched with one model scored lower on another in one study" (slug kept; current "Workflows searched with one model scored lower on another")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -118,7 +118,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | long-prompt-worth-less-on-stronger-model | 50 | 52 | 150 |
 | replayed-lessons-mostly-inert | 76 | 81 | 150 |
 | per-guard-fire-and-precision | 149 | 150 | 150 |
-| searched-workflows-model-specific | 45 | 48 | 150 |
+| searched-workflows-model-specific | 45 | 45 | 150 |
 
 ## Checked and left unchanged
 - Findings stated with their settings and limits (model, task and configuration effects in both directions, transfer across models, multi-agent and planning results, replay and engagement results); techniques not listed above describe one implementation; unchanged. planning-tool-helped-weak-model-only keeps its statement; its display name is corrected in the metadata file to include the cost reduction for stronger models.
@@ -138,10 +138,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | no-plugin-arm-flags-model-defaults | technique | no direct record | 30 | 34 | One checker flags possible model defaults with a no-instructions arm |
 | prompt-compiled-from-model-profile | technique | no direct record | 37 | 37 | One tool compiles prompt settings from a probed model profile |
 | replay-rule-absent-vs-present | technique | no direct record | 32 | 34 | One method tests a lesson by replaying its task with and without it |
-| long-prompt-worth-less-on-stronger-model | evidence | no direct record | 37 | 39 | In one confounded framework comparison, a long prompt's gap was smaller for a newer model |
+| long-prompt-worth-less-on-stronger-model | evidence | no direct record | 37 | 39 | The framework score gap was smaller on a newer model in one confounded comparison |
 | replayed-lessons-mostly-inert | evidence | no direct record | 32 | 37 | Most replayed lessons showed no outcome change on a newer model, two never triggered |
 | per-guard-fire-and-precision | technique | no direct record | 19 | 20 | Report each guard's fires and precision as a diagnostic |
-| searched-workflows-model-specific | evidence | no direct record | 29 | 32 | Workflows searched with one model scored lower on another in one study |
+| searched-workflows-model-specific | evidence | no direct record | 29 | 29 | Workflows searched with one model scored lower on another in one study |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: decision:context-engineering/2 holds record-why-each-instruction-exists; decision:harness-engineering/3 holds dont-prescribe-the-investigation; decision:harness-engineering/5 holds consolidate-tools-by-task; decision:verification/11 holds per-guard-fire-and-precision. New refreshes: harness-engineering/5, verification/11; the others are already queued.
