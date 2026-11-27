@@ -1,17 +1,17 @@
 ---
-name: Maker and checker agree what done means before work starts
+name: Establish what done means before implementation
 aliases: [sprint contract, acceptance agreed up front]
 kind: process
 parent: independent-verifier
 theme: verification
-io: {input: "a unit of work and a separate checker", operation: "the maker proposes done criteria and how each is checked; the checker reviews until both agree in writing", output: "an agreed contract the checker grades against"}
+io: {input: "a unit of work and a separate checker", operation: "establish the outcome, scope, behaviour to keep and how success is checked, from existing records where adequate", output: "an acceptance basis the result is checked against"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: completeness-query-before-work, type: overlaps, why: "shared: the test for done is fixed before work starts; differs: that one is a query for a change spread over many sites, this one a negotiated contract between two roles"}
-  - {to: checker-sees-intent-not-code, type: supports, why: "the contract is written from intent before any code exists"}
+  - {to: completeness-query-before-work, type: overlaps, why: "shared: the test for done is fixed before work starts; differs: that one is a query for a change spread over many sites, this one the acceptance basis for the task"}
+  - {to: checker-sees-intent-not-code, type: supports, why: "the acceptance basis is grounded in intent"}
 ---
-Applied to defining done: before work starts, the maker proposes what done means and how it will be checked, and the checker reviews it until both agree in writing. The checker then grades against that agreement.
+Applied to defining done: before implementation, establish the outcome, scope, behaviour to keep and how success is checked, from existing records where adequate, then check the result against it. A written maker and checker agreement is optional.
 
 ## Implementations
 - notes/items/anthropic-com-engineering-harness-design-long-running-apps.md: before each sprint the generator proposes done criteria and checks, the evaluator reviews, and they iterate through files until they agree; sprint 3 had 27 criteria (unmeasured)
@@ -44,3 +44,6 @@ Applied to defining done: before work starts, the maker proposes what done means
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
 - 2026-11-18 f-b147: verifier b147 (log 19720): the gh-fix-ci skill approves a fix plan before implementing; it states no done criterion or check, so it is not an instance of agreeing what done means; no held idea covers plan approval before acting; openai__skills line removed; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/1 (sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md); reviewer-accepted wording (review/verification-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): io.operation; io.output; relation why (to completeness-query-before-work); relation why (to checker-sees-intent-not-code)
+- 2026-11-26 verification closeout: statement shortened from the reviewer-accepted draft to meet the 250-word body cap (lint), meaning kept; recorded in review/verification-closeout-reconciliation-2026-11-26.md for review

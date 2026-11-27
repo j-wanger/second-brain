@@ -7,7 +7,7 @@ theme: review-surface
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: review-only-the-anomalies, type: overlaps, why: "shared: reviewer attention is the binding cost; differs: that one sends people only the changes that differ from a pattern, this one routes a machine-made fix only to the party who will act on it"}
+  - {to: review-only-the-anomalies, type: overlaps, why: "shared: reviewer attention is the binding cost; differs: that one lets a reliable check clear in-coverage changes and routes exceptions to people, this one routes a machine-made fix only to the party who will act on it"}
 ---
 Show a machine-made fix only to the party who will act on it, such as the author; others see it on request. A reviewer shown the fix feels bound to vet it and slows review, though reviewers may want previews.
 
@@ -19,3 +19,4 @@ Show a machine-made fix only to the party who will act on it, such as the author
 - 2026-11-17 b82: code-in-review-comment-addressed-more (evidence+) attached; statement unchanged
 - 2026-11-24 b188: reviewers-asked-to-preview-ml-edits (evidence-) attached from Google's ML review edits; statement minimally reworded so the routing is not asserted as settled
 - 2026-11-24 f-b188: reviewers-asked-to-preview-ml-edits narrowed to the uncomfortable reviewers the source names (verifier b188, log 23575); still evidence-; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to review-only-the-anomalies)

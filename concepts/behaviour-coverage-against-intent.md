@@ -9,9 +9,9 @@ hubs:
   - {hub: misleading-scores, role: also}
 relations:
   - {to: score-each-demand, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: here the thing scored is a test suite against documented behaviours, not a task's output"}
-  - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: every stated behaviour must have a test; differs: there the task instruction is also checked for behaviours the tests check but never state"}
+  - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: identify which stated behaviours are checked and which remain unverified; differs: there the task instruction is also checked for behaviours the tests check but never state"}
 ---
-Applied to judging a test suite: list the behaviours its intent documents and check that some test validates each one. Line coverage and mutation score grade against the code, so a suite can max both and leave behaviours untested.
+Applied to judging a test suite: ask which intended behaviours some test actually checks and which remain unverified. Line coverage and mutation score grade against the code, so a suite can score well on both and leave behaviours untested.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-10417.md: bFinder extracts expected behaviours from each method's Javadoc and code and maps each test to the behaviours it validates; untested behaviours are the set difference
@@ -26,3 +26,5 @@ Applied to judging a test suite: list the behaviours its intent documents and ch
 - 2026-11-18 b148: Implementations line from the AutoE2E repo study; statement unchanged
 - 2026-11-18 f-b148: verifier b148 (log 19846): how the crawler orders its exploration does not grade a test suite by intended behaviours; parsaalian__autoe2e line removed; statement unchanged
 - 2026-11-19 f-b170: verifier b170 (log 22924): overlaps relation with task-instruction-matches-hidden-tests added; statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/9 (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md); reviewer-accepted wording (review/verification-9-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to task-instruction-matches-hidden-tests)

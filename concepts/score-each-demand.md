@@ -10,7 +10,7 @@ relations:
   - {to: no-weighted-composite-score, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: here the parts are the demands inside one task, not classes across tasks"}
   - {to: obligations-before-prohibitions, type: supports, why: each demand the agent was given is an obligation scored on its own}
   - {to: surface-unstated-cases-before-done, type: overlaps, why: "shared: requirements silently drop out of what is checked; differs: this one scores stated demands, that one concerns rules the task never states"}
-  - {to: behaviour-coverage-against-intent, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: there the thing scored is a task's output, not a test suite"}
+  - {to: behaviour-coverage-against-intent, type: overlaps, why: "shared: list each stated demand and check it on its own; differs: there the thing scored is a test suite, not a task's output"}
   - {to: flag-unrequested-changes, type: overlaps, why: "both say a pass hides what the task did not satisfy; this one covers dropped demands, that one additions beyond the task"}
   - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: instructed demands must be checked; differs: that one is task construction, this one scores the output"}
 ---
@@ -71,3 +71,4 @@ A task can pass while specific demands given to the agent, such as a rule or a s
 - 2026-11-18 c: measure-rule-compliance-per-turn demoted to technique measure-rule-compliance-per-turn, attached here ('Score each rule at each turn' adds a per-turn setting to 'Score each demand as checked in the output, not only whether the task passed'.)
 - 2026-11-19 b170: overlaps relation to the new idea task-instruction-matches-hidden-tests (consolidation, partial); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to behaviour-coverage-against-intent)

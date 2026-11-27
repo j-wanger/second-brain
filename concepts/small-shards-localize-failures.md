@@ -7,9 +7,9 @@ theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
-  - {to: keep-refactors-apart-from-fixes, type: overlaps, why: "shared: both split a change by part; differs: that one splits by kind of work, refactor against fix"}
+  - {to: keep-refactors-apart-from-fixes, type: overlaps, why: "shared: both can split a change by part; differs: that one separates unrelated refactoring from a fix where that helps review"}
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate parts so one failure does not blur another; differs: that one splits stages of a run, this splits one change"}
-  - {to: small-diffs-for-review, type: overlaps, why: "shared: split a large change into small parts; differs: that one lets review see the bug, this one makes a test failure point to its cause"}
+  - {to: small-diffs-for-review, type: overlaps, why: "shared: a large change can be split into smaller parts where that helps; differs: that one lets review see the bug, this one makes a test failure point to its cause"}
 ---
 Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.
 
@@ -57,3 +57,4 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-17 f-b64: CodeHealth line moved to the new idea keep-refactors-apart-from-fixes (verifier b64, log 9907): the authors' reason does not involve localizing failures; statement unchanged
 - 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs detached, moved to guard-fails-closed (verifier b64, log 9966); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to keep-refactors-apart-from-fixes); relation why (to small-diffs-for-review)

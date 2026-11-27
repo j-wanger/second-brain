@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: time-bound-measures-the-platform, type: overlaps, why: "shared: assert the event, not elapsed time; differs: there the timed window holds process launches, here any wait on asynchronous work"}
 ---
-A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost.
+A test waiting on asynchronous work waits for the relevant state or completion signal, with a bounded deadline and useful failure output. A fixed sleep alone cannot establish completion, and lengthening it can mask a race; justified delays stay valid.
 
 ## Implementations
 - notes/items/uber-com-blog-flaky-tests-overhaul.md: from the 2021 post: reproduce a flaky test alone and under CPU stress, repeated, on the failing OS, before and after the fix; a static check bans timed waits in tests
@@ -52,3 +52,4 @@ A test that waits on asynchronous work by sleeping or a fixed timeout fails when
 - 2026-11-17 b88: refined with the Codeman repo; register-waiter-before-send (technique) attached; statement unchanged
 - 2026-11-17 f-b88: verifier b88 (log 13224): Codeman percentile silence-wait line marked the case to avoid; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/10 (sources/owner/2026-11-26-walkthrough-verification-10-reliable-diagnosable-tests.md); reviewer-accepted wording (review/verification-10-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

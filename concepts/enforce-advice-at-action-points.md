@@ -7,10 +7,10 @@ theme: verification
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
-  - {to: checks-judged-by-action, type: supports, why: "this judges whether a placed check gets acted on"}
+  - {to: checks-judged-by-action, type: supports, why: "this judges a placed check's contribution, including whether it is acted on"}
   - {to: separate-retrieval-from-use, type: supports, why: the gap between having a rule and obeying it is the use half}
   - {to: feedback-names-the-failure, type: supports, why: a failed check returns the broken rule for repair}
-  - {to: merge-gate-placement-by-merge-rate, type: supports, why: "a pre-merge gate is a check at the action point that sends work back to its author"}
+  - {to: merge-gate-placement-by-merge-rate, type: supports, why: "a pre-merge gate is a check at the action point that sends work back to whoever can resolve it"}
 ---
 An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.
 
@@ -356,3 +356,5 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 b165: Implementations line from the claude-context repo study; statement unchanged
 - 2026-11-23 b177: guard-pooled-no-clear-gain-over-prose (evidence-), guard-halved-violations-on-one-model, weak-model-guard-gain-with-noisy-steers and early-guard-batches-split-by-model (mixed) attached from pi-warden; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation why (to merge-gate-placement-by-merge-rate)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action)

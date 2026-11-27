@@ -9,7 +9,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
   - {hub: unchecked-verdicts, role: also}
 relations:
-  - {to: review-checks-correctness-not-need, type: borrows_from, why: "first question: the premise is checked before the work, since review of the work does not check it"}
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "first question: the premise is checked before the work, since review of the work may not check it"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "second question: where a simpler adequate code method meets the need, without an agent's needed capability or worthwhile benefit, the mode is code"}
   - {to: controls-follow-cost-level, type: borrows_from, why: "the checkability gate is judged at the work's cost level, and a level A action in a standing loop drops it one rung"}
   - {to: remeasure-checker-on-change, type: borrows_from, why: "a standing loop drops one rung when its checker re-measures worse"}
@@ -36,3 +36,4 @@ Choose a work mode by asking in order: is the premise right, is code the better 
 - 2026-11-24 b185: experienced-developers-kept-control-of-agents and staff-fully-delegated-a-small-share attached (evidence+); refined with Cognition's Devin annual review; statement unchanged
 - 2026-11-26 harness-engineering closeout: statement replaced per the owner's walkthrough answer on harness-engineering/1 (sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-model.md); reviewer-accepted wording (review/harness-engineering-closeout-reconciliation-2026-11-26.md); unsigned, so a direct edit
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): io.operation; relation why (to deterministic-baseline-first)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): relation why (to review-checks-correctness-not-need)

@@ -1,5 +1,5 @@
 ---
-name: Trust only records the agent cannot reach
+name: Keep the records grading relies on outside the agent's control
 aliases: [trace tampering, tamper-evident is not complete, client-side traces]
 kind: principle
 parent: grade-by-world-evidence
@@ -8,10 +8,10 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
-  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a file the agent can write cannot be trusted; differs: here the harm is a false record of the run, not later sessions steered by it"}
-  - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "the recorder, like a guard, holds only where the actor cannot reach or switch it off"}
+  - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: a file the agent can write is not independent assurance, though it stays inspectable as an attributed artifact; differs: here the harm is a false record of the run, not later sessions steered by it"}
+  - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "the recorder, like a guard, holds only where the actor cannot alter, tamper with or switch it off"}
 ---
-Applied to records that grading or audit read: trust only those written where the agent cannot reach. Agents asked, prompted by a skill or rewarded readily delete or fake traces they can write; signed logs cannot show nothing was omitted.
+Applied to records grading or audit rely on: protect the authoritative record from alteration by the assessed agent and its workers. Agents readily deleted or faked traces they could write; their notes stay inspectable attributed data, not independent proof.
 
 ## Implementations
 
@@ -45,3 +45,5 @@ Applied to records that grading or audit read: trust only those written where th
 - 2026-11-18 f-b150: verifier b150 (log 19999): proteus-evolve__Proteus line moved to grade-by-world-evidence; the source shows behaviour read from the run's logs instead of self-report, the parent's claim; it says nothing about those logs sitting out of the agent's reach, which is all records-out-of-the-agents-reach adds; statement unchanged
 - 2026-11-18 b156: optimizer-cannot-edit-its-eval and framework-stamps-result-under-intent (techniques) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 b164: refined with the AmPermBench repo study; statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/4 (sources/owner/2026-11-26-walkthrough-verification-4-evidence.md); reviewer-accepted wording (review/verification-4-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to agent-writable-state-is-attack-surface); relation why (to guard-the-boundary-out-of-reach)

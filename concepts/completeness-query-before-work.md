@@ -4,7 +4,7 @@ aliases: [zero-match check, completeness query]
 kind: process
 parent: grade-by-world-evidence
 theme: verification
-io: {input: a change spread over many sites, operation: "write a query that returns nothing once every site is changed, before work starts; run it at the end", output: "empty result, or the sites still missed"}
+io: {input: a change spread over many sites, operation: "plan an inventory, search or structural check before implementation and run it at the end, with checks that kept behaviour survived", output: "completeness evidence, or the sites the check still finds"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
@@ -21,3 +21,4 @@ Applied to a change spread over many sites: finding every site is the hard part,
 - 2026-11-16 b30: recall-ceiling-is-thoroughness (evidence+) attached from the LSP-versus-grep study; statement unchanged
 - 2026-11-16 b40: whole-graph-beat-per-symbol-deletion (evidence+) attached from Google's Sensenmann post; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): io.operation; io.output

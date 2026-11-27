@@ -1,5 +1,5 @@
 ---
-name: Verify a change by running it, not by reading it again
+name: Use execution evidence where behaviour must be shown
 aliases: [runtime verification, execute before review, run the product]
 kind: principle
 parent: null
@@ -7,10 +7,10 @@ theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: grade-by-world-evidence, type: overlaps, why: "shared: judge by what happens, not by what is said; differs: that one ranks evidence against an agent's report, this one says a reader of code cannot see runtime behaviour at all"}
-  - {to: union-of-checkers-catches-more, type: supports, why: "running the product is a differently built checker; another static reader of the same kind adds little"}
+  - {to: grade-by-world-evidence, type: overlaps, why: "shared: judge by evidence suited to the claim, not by what is said; differs: that one covers verdicts generally, this one says reading code alone cannot show all runtime behaviour"}
+  - {to: union-of-checkers-catches-more, type: supports, why: "running the product is a differently built checker; another static reader of the same kind adds only what its measured contribution shows"}
 ---
-Reading a change cannot show how it behaves when run. Where the change runs in the product, spend extra verification on running it on real input; static review may cover files the product never runs (CI config, scripts, tests).
+Reading a change cannot show all of how it behaves when run. Where behaviour matters, use execution evidence suited to the claim, without an unsafe or production run merely to verify; static checks still prove bounded claims.
 
 ## Implementations
 - notes/items/heal-dev-benchmark.md: replays 236 real PRs; a runtime hunter drives each product through UI, API and jobs and proves each defect with a failing test, against diff-reading reviewer bots
@@ -63,3 +63,5 @@ Reading a change cannot show how it behaves when run. Where the change runs in t
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 c: stub-only-what-the-agent-sandbox-lacks demoted to technique stub-only-what-the-agent-sandbox-lacks, attached here ('let the build detect that sandbox and stub only the missing step, so the agent can still run the build and its local checks' is one repo's way to keep running the change possible, which run-the-change-to-verify decides ('spend extra verification on running it').)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/4 (sources/owner/2026-11-26-walkthrough-verification-4-evidence.md); reviewer-accepted wording (review/verification-4-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to grade-by-world-evidence); relation why (to union-of-checkers-catches-more)

@@ -1,5 +1,5 @@
 ---
-name: Generated tests fail last at the oracle, so build test generation as a pipeline
+name: Test generation can benefit from a pipeline
 aliases: [LLM test generation pipeline, wrong oracles, test repair loop]
 kind: pattern
 parent: null
@@ -10,7 +10,7 @@ relations:
   - {to: measure-checker-on-a-panel, type: supports, why: "a generated test can run cleanly yet assert a wrong expected value, so its quality has to be measured, not assumed from it passing"}
   - {to: union-of-checkers-catches-more, type: overlaps, why: "shared: the expected value is the weak point of model-generated tests; differs: that one takes the oracle from repaired variants that disagree with the program"}
 ---
-Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.
+In one study, model test generation worked better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2506-02954.md: MutGen summarizes the method's intent, repairs compile and assertion failures with separate prompts, and lists surviving mutants in the prompt for four rounds
@@ -23,3 +23,4 @@ Model test generation works better as a pipeline (intent summary, repair, surviv
 - 2026-11-16 f-fix-b59: overlaps relation to the new repaired-variants-as-differential-oracle (verifier fix-b59, log 9672); statement unchanged
 - 2026-11-17 b94: refined with the CURE repo note; statement unchanged
 - 2026-11-23 b181: refined with the ChatUniTest repo study; statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/2 (sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md); reviewer-accepted wording (review/verification-2-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name

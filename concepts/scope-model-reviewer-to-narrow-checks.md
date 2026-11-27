@@ -1,5 +1,5 @@
 ---
-name: Give a model reviewer narrow checks, not open review
+name: Narrow checks focus a model reviewer; the whole outcome still needs cover
 aliases: [narrow review bot, checklist reviewer]
 kind: principle
 parent: null
@@ -8,7 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
 ---
-Scope a model code reviewer to narrow, named checks rather than an open request to review everything.
+Narrow named checks can focus a model reviewer better than an open request; interactions, completeness and intended outcome still need covering.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-03196.md: a study of review bots on agent pull requests closes with practitioner advice to give review bots narrow checks rather than general review (unmeasured; the study's own comment-quality measure is a keyword proxy)
@@ -30,3 +30,5 @@ Scope a model code reviewer to narrow, named checks rather than an open request 
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
 - 2026-11-18 c: correctness-before-style-in-review demoted to technique correctness-before-style-in-review, attached here ('Make the correctness check an explicit step before any style judgement' is a specific ordering of named checks within scope-model-reviewer-to-narrow-checks' decision 'narrow, named checks rather than an open request'.)
 - 2026-11-18 c: security-review-asks-for-proof-not-attack demoted to technique security-review-asks-for-proof-not-attack, attached here ('Some model providers refuse work they classify as security' makes it a provider workaround; naming 'the defect, the asset, the proof and the boundary' is a way to phrase a reviewer's 'narrow, named checks'.)
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/2 (sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md); reviewer-accepted wording (review/verification-2-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: statement shortened from the reviewer-accepted draft to meet the 250-word body cap (lint), meaning kept; recorded in review/verification-closeout-reconciliation-2026-11-26.md for review

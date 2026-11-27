@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: quote-bound-judgment, type: supports, why: both tie a verdict to evidence code can re-check}
   - {to: score-decisions-as-made, type: supports, why: a verdict belongs to the state it judged}
-  - {to: propagate-invalidation, type: contrasts, why: "that idea invalidates only what depends on a change, so a result can carry across an unrelated one; this one voids it on any write"}
+  - {to: propagate-invalidation, type: overlaps, why: "shared: a result holds only while the evidence it rests on still applies; differs: that idea marks dependent facts stale, this one binds a check to the version and conditions it saw"}
 ---
 Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
 
@@ -186,3 +186,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 b161: refined with the revdiff repo note; statement unchanged
 - 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18731): the idea already counts the same repository's note
 - 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, log 18810), moved from approval-names-head-sha
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation (to propagate-invalidation)

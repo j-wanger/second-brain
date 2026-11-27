@@ -1,5 +1,5 @@
 ---
-name: An approximate check errs toward its cheaper mistake
+name: An approximate check weighs what each error costs in its actual use
 aliases: [under-approximate labels, over-approximate selection]
 kind: principle
 parent: null
@@ -9,9 +9,9 @@ hubs:
 relations:
   - {to: guard-fails-closed, type: overlaps, why: "shared: an imperfect check is built to fail on the safe side; differs: that one covers a guard that cannot compute its input, this one the direction a working approximation errs"}
   - {to: grader-surfaces-uncertainty, type: supports, why: "an approximate label is reported as information, not turned into a pass"}
-  - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a test selector skips work, so it must err toward running tests; differs: that one decides when a selector may skip at all and how its misses are measured"}
+  - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a test selector skips work, so its misses must be accounted for; differs: that one decides when a selector may be relied on and how its misses are assessed against broader checks"}
 ---
-When a check must approximate, choose the direction by what a miss costs: a label that only informs may under-approximate, while anything that skips or waives work must over-approximate, since its miss lets a real failure through.
+When a check must approximate, weigh what each error direction costs in its actual use, with protected guards still failing closed. An informing label's errors still count where they drive consequential decisions.
 
 ## Implementations
 
@@ -65,3 +65,5 @@ When a check must approximate, choose the direction by what a miss costs: a labe
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/9 (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md); reviewer-accepted wording (review/verification-9-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to validate-test-selection-against-full-suite)

@@ -8,7 +8,7 @@ hubs:
   - {hub: missing-information, role: primary}
 relations:
 ---
-Agents fix a named defect far more often than they notice an unnamed one. List the inputs and cases a task leaves unstated before the work is done; asking the builder to list them helped some models, hurt others.
+Agents fix a named defect far more often than they notice an unnamed one. Look for consequential cases a task leaves unstated, in proportion to its stakes; asking the builder to list them helped some models, hurt others.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-01181.md: Foresight-SWE scores whether an agent doing an ordinary task also avoids a defect a later fix exposed, and tests a short appended block that has the agent list inputs the description never names
@@ -21,3 +21,4 @@ Agents fix a named defect far more often than they notice an unnamed one. List t
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 c: test-unstated-invariants demoted to technique test-unstated-invariants, attached here (Naming 'unstated invariants' as their own category in a test plan is a specific way to 'list the inputs and cases a task leaves unstated' from surface-unstated-cases-before-done.)
 - 2026-11-18 c: find-ambiguity-by-divergent-readings demoted to technique find-ambiguity-by-divergent-readings, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/1 (sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md); reviewer-accepted wording (review/verification-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

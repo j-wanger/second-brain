@@ -8,7 +8,7 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: context-budget, role: also}
 relations:
-  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: each entry carries what decides its retirement; differs: that one is an exit condition code checks, this one is the failure behind an instruction and whether it recurred"}
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: each entry carries what decides its retirement; differs: that one is a verified exit condition, this one is the failure behind an instruction and whether it recurred"}
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: record the failure each aid or instruction addresses and remove it once that failure stops; differs: this one keeps the reason out of the agent's view, uses recurrence as the retirement test and explains why instruction files only grow"}
 ---
 Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not.
@@ -30,3 +30,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - 2026-11-17 m-b111: aavetis__PRarena line removed again: f-b110 removed (verifier b110, log 15587) it, and a parallel-lane merge brought it back; statement unchanged
 - 2026-11-17 f-b111: agents.md line marked as the contrary placement (verifier b111, log 15771): its reason is stated in the agent's own file, in the agent's view; unmarked, it read as an instance; statement unchanged
 - 2026-11-17 f-b124: Implementations line from the AgentSight repo study (verifier b124 missed item, one-in-one-out rule); statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to exceptions-retire-by-check)

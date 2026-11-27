@@ -4,12 +4,12 @@ aliases: [known-flake list pruning, skip list staleness, forced retirement]
 kind: process
 parent: note-is-a-bet
 theme: verification
-io: {input: "an exception list (known flakes, known failures, skipped tests, rules)", operation: "state with each entry the condition that retires it, and have code check that condition", output: "a list that shrinks when entries stop holding"}
+io: {input: "an exception list (known flakes, known failures, skipped tests, rules)", operation: "state with each entry its scope and the condition that ends it or triggers reconsideration, and verify that condition, by code where it helps or by review", output: "a list whose entries end when their exit is verified, while justified lasting exclusions stay visible"}
 hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:
-  - {to: checks-judged-by-action, type: overlaps, why: "shared: checked retirement of list entries; differs: that idea retires checks by their measured rate of unacted findings"}
-  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: this covers any exception list, and the exit is checked by code"}
+  - {to: checks-judged-by-action, type: overlaps, why: "shared: retirement rests on stated evidence; differs: that idea judges checks by their contribution, this one verifies an exception's exit"}
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: this covers any exception list, with its exit verified, by code where it helps"}
 ---
 An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.
 
@@ -87,3 +87,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-17 f-b102: Andon warn-first line removed: 'promote once tuned' names no code-checked exit; held as a Sources line on probation-for-new-checks (verifier b102, log 14708); signed-off statement unchanged
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 f-b112: skill-up line moved to a Sources line on probation-for-new-checks (verifier b112, log 15883): promotion after measured reliability names no code-checked exit, as f-b102 ruled for Andon
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action); relation why (to scaffolding-expires-with-the-model); io.operation; io.output

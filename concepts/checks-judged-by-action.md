@@ -1,5 +1,5 @@
 ---
-name: Judge a check by whether its findings get acted on
+name: Judge a check by its contribution, not by action alone
 aliases: [effective false positive, not-useful rate, check probation]
 kind: principle
 parent: note-is-a-bet
@@ -8,10 +8,10 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: repeated-mistakes, role: also}
 relations:
-  - {to: enforce-advice-at-action-points, type: supports, why: "a check placed where work happens is what gets acted on; this judges whether it was"}
-  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: entries in a rule or check list retire by a stated, checked condition; differs: here the condition is the measured rate of unacted findings"}
+  - {to: enforce-advice-at-action-points, type: supports, why: "a check placed where work happens can make action possible; this judges its contribution, action among other signs"}
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: checks and list entries change or retire on stated evidence; differs: here the evidence is a check's contribution, there an exception's verified exit"}
 ---
-Applied to checks: count a finding nobody acts on as a false positive, whether or not it is technically right. Track that rate per check, and reword, demote or retire checks whose findings go unacted.
+Applied to checks: judge a finding's correctness, worth and whether it was acted on apart, beside severity, misses, blocks and effort. An unacted finding is not thereby wrong; weigh repairing a noisy check beside reducing or retiring it.
 
 ## Implementations
 - notes/items/doi-org-10-1145-3188720.md: Google judges each analyzer by defects fixed, not reported; a Not useful click files a bug to the check's owner, and a high not-useful rate puts it on probation
@@ -170,3 +170,5 @@ Applied to checks: count a finding nobody acts on as a false positive, whether o
 - 2026-11-18 f-b159: verifier b159 (log 21169): sources/repos/terzioglub__invoices-api.md line removed: a prompt requiring input, path and harm before a finding does not realize counting unacted findings per check; it realizes material-finding-test-for-reviewer, which is at its body cap, so the instance is left unstored (store_gap); statement unchanged
 - 2026-11-23 b177: replayed-rule-change-cut-false-steers (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-23 b180: tool-tips-half-named-core-tools and intent-mismatch-steers-mostly-requested (evidence+) attached from pi-warden (removal lens); statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/11 (sources/owner/2026-11-26-walkthrough-verification-11-improving-retiring-checks.md); reviewer-accepted wording (review/verification-11-idea-rewordings-2026-11-26.md); its direct READ record (state read) is kept unchanged, so a direct edit with no proposal or agreement; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to enforce-advice-at-action-points); relation why (to exceptions-retire-by-check)

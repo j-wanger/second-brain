@@ -9,7 +9,7 @@ hubs:
   - {hub: unchecked-verdicts, role: also}
 relations:
   - {to: record-harness-version, type: overlaps, why: "shared: a result belongs to one model plus harness; differs: this is about who picks a change, not how results are recorded and compared"}
-  - {to: grade-by-world-evidence, type: supports, why: running the change is the world evidence; a judge reading the log is a report}
+  - {to: grade-by-world-evidence, type: supports, why: running the change yields execution records that can support a judgment; the judge's conclusion stays a claim to check}
 ---
 A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Confirm changes by that agent's own runs, not a stronger model, replay or judge.
 
@@ -79,3 +79,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-18 c: self-improvement-gain-tracks-base-model demoted to finding self-improvement-gain-tracks-base-model, attached here ('the same self-improvement loop can gain more on a larger base model' is one measured self-play result (Absolute-Zero) that supports 'a change's value ... belongs to the agent that will run it: model, prompt ...'; its only Implementations line points to that finding.)
 - 2026-11-18 c: gate-consolidation-on-replayed-tasks demoted to technique gate-consolidation-on-replayed-tasks, attached here ('Replay held-out tasks under old and new text and stage only changes that score better' carries out 'Confirm changes by that agent's own runs' for memory rewrites; its parent capture-now-organize-later does not decide acceptance, but select-changes does.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to grade-by-world-evidence)

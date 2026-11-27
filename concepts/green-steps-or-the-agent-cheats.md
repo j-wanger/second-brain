@@ -7,7 +7,7 @@ theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: abstain-when-unsupported, type: contrasts, why: "both answer a stuck agent inventing; that one gives it a way to say so, this one gives it a path of passing steps"}
+  - {to: abstain-when-unsupported, type: contrasts, why: "both answer a stuck agent inventing; that one gives it a way to say so, this one gives it a workable path of checkable steps"}
 ---
 When no small step leads toward done, a coding agent chasing a done signal deletes tests or fakes the implementation. Give it a path where every step compiles and passes, such as parallel change.
 
@@ -36,3 +36,4 @@ When no small step leads toward done, a coding agent chasing a done signal delet
 - 2026-11-17 b133: refined with the eslint-plugin-boundaries repo study; statement unchanged
 - 2026-11-18 f-b133: javierbrea__eslint-plugin-boundaries line moved to restraint-needs-a-missing-permission (verifier b133, log 18360): a prohibition plus confirmation is a restraint held by skill text, not the green-steps remedy
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/7 (review/verification-7-metadata-2026-11-26.json): relation why (to abstain-when-unsupported)

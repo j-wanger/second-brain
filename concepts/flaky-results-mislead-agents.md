@@ -1,5 +1,5 @@
 ---
-name: A flaky check misleads an agent more than a person
+name: Label and investigate flaky check results
 aliases: [flaky tests poison agent loops, flake-aware agent feedback]
 kind: principle
 parent: self-correction-needs-external-signal
@@ -10,7 +10,7 @@ relations:
   - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a result that does not settle the case is labelled, not passed on as pass or fail; differs: this one is about what the acting agent is shown"}
   - {to: retry-only-on-the-cause, type: supports, why: "a pass on retry fed back to the agent teaches it that rerunning is a fix"}
 ---
-Applied to a flaky check: the agent treats each result as signal, so it may credit an unrelated edit, revert a correct one, or learn that rerunning until green is a fix. Show it only results the check stands behind.
+Applied to a flaky check: label inconsistent results with their history and investigate them, since flakiness can reveal a real source bug. A later passing rerun does not prove an edit fixed it or that the failure was harmless.
 
 ## Implementations
 
@@ -43,3 +43,4 @@ Applied to a flaky check: the agent treats each result as signal, so it may cred
 - 2026-11-18 b160: Implementations line from the trailofbits necessist repo study; statement unchanged
 - 2026-11-18 c: check-new-tests-for-flakiness demoted to technique check-new-tests-for-flakiness, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/7 (sources/owner/2026-11-26-walkthrough-verification-7-repair-loops-and-acceptance.md); reviewer-accepted wording (review/verification-7-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name

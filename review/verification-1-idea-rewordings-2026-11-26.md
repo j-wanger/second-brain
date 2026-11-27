@@ -58,3 +58,6 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Accepted as queued candidates: the five drafts above (40, 40, 38, 37 and 30 words) and the nine metadata entries in review/verification-1-metadata-2026-11-26.json. Nothing is applied or filed now.
 - Signed (./sb propose, owner acceptance, export, pull at the closeout; direct records intact until then): completeness-query-before-work, review-checks-correctness-not-need. Unsigned (direct edits with History at the closeout): agree-done-before-work, surface-unstated-cases-before-done, flag-unrequested-changes.
 - Bundle refreshes at the closeout: the choose-the-work-mode and controls-follow-cost-level relation changes change item revisions in the agreed map/1 and map/2 bundles; re-record both with exact reviewed bundle refreshes, policies unchanged and no new approvals invented.
+
+## Closeout note (2026-11-26)
+- agree-done-before-work: applied at the closeout as "Applied to defining done: before implementation, establish the outcome, scope, behaviour to keep and how success is checked, from existing records where adequate, then check the result against it. A written maker and checker agreement is optional." (37 words), shortened from the draft above to meet the 250-word body cap; reviewer-accepted; review/verification-closeout-reconciliation-2026-11-26.md section 6.

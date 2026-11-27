@@ -1,5 +1,5 @@
 ---
-name: A grader's thresholds need a measured basis before reuse
+name: A check's thresholds need a recorded basis for their use
 aliases: [threshold provenance]
 kind: principle
 parent: null
@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a grader can print a plausible number it has not earned; differs: that idea checks the grading code for silent failure, this one asks where its chosen constants came from"}
 ---
-Do not take a grader's or detector's thresholds as truth: a constant chosen with no measurement shown needs a measured basis or recorded provenance before it is copied into another grader.
+Do not take a check's thresholds as truth: record whether each rests on a measured trade-off, a requirement or a labelled provisional choice. An inherited number, a citation or a stated confidence is not validation.
 
 ## Implementations
 - notes/items/gh-arieslab-jnose.md: JNose's Verbose Test threshold of 30 statements and duplication at 3 statements are chosen constants with no measurement shown in the code (unmeasured)
@@ -25,3 +25,4 @@ Do not take a grader's or detector's thresholds as truth: a constant chosen with
 - 2026-11-17 b128: refined with the pi-deadloop repo study; statement unchanged
 - 2026-11-23 b177: fixed-confidence-cutoff-split-models (evidence+) attached from gbrain; statement unchanged
 - 2026-11-23 b180: hold-cutoff-raised-on-split-corpus (evidence+) attached from pi-warden (removal lens); statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/9 (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md); reviewer-accepted wording (review/verification-9-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name

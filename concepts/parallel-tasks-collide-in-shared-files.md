@@ -10,7 +10,7 @@ hubs:
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers conflict because each acts without the others' changes; differs: separate tasks on one repository, not several agents on one task"}
   - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs may be rebuilt rather than committed; differs: here committing them can cause merge conflicts between parallel changes, so what to commit is decided by need"}
-  - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
+  - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the combination needs the checks or justified evidence that earlier checks still apply"}
   - {to: merge-gate-placement-by-merge-rate, type: overlaps, why: "shared: many agents merging into one repository; differs: this one is about conflicts at merge, that one about where tests run as merges grow"}
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: agents working at once leave a combined result no one checked; differs: this one is textual merge conflicts in a repository, that one read dependencies on live shared state"}
   - {to: agent-per-working-copy, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: this one says their results still conflict at merge, that one fits isolation to the work, with separate copies where they help"}
@@ -131,3 +131,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to note-what-the-record-lacks); relation why (to agent-per-working-copy)
 - 2026-11-26 p: owner accepted proposal parallel-tasks-collide-in-shared-files@he-walkthrough-2026-11-26; statement replaced
 - 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-8-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation why (to bind-check-to-hash)

@@ -9,7 +9,7 @@ hubs:
   - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
   - {to: lethal-trifecta, type: overlaps, why: "shared: an injected agent is contained by cutting its way out; differs: this one says to hold the cut as a fixed boundary instead of a person approving each action"}
-  - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there code clears expected changes and a person reads only the anomalies"}
+  - {to: review-only-the-anomalies, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there a reliable check clears in-coverage changes and a person reads the exceptions and uncertain cases"}
   - {to: guard-the-boundary-out-of-reach, type: overlaps, why: "shared: the limit sits where the agent cannot switch it off; differs: that one checks each irreversible action, this one replaces per-action checks with a boundary"}
   - {to: approval-counts-as-oversight-only-when-tested, type: overlaps, why: "shared: approvals at volume stop being a check; differs: that one keeps the gates and says when an approval counts as oversight, this one replaces approvals with a boundary"}
 ---
@@ -213,3 +213,4 @@ Replace per-action human approval with a fixed boundary the agent runs freely in
 - 2026-11-18 f-b160: verifier b160 (log 21302): sources/repos/trailofbits__claude-code-devcontainer.md line removed: the idea already lists this repository's agent-removable firewall as the case to avoid; a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b160: verifier b160 (log 21303): sources/repos/trailofbits__coop.md line removed: the idea already lists notes/items/gh-trailofbits-coop.md (VM as blast radius); a second study of one repository is not a second source; statement unchanged
 - 2026-11-18 f-b164: Implementations line from the CLR-Bench repo study, moved from test-container-no-network-no-pull (verifier b164, log 21748); statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to review-only-the-anomalies)

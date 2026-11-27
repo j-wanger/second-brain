@@ -7,14 +7,14 @@ theme: agent-boundaries
 hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
 relations:
-  - {to: budget-risk-factors-per-task, type: overlaps, why: "shared: risk is graded before work runs and decides how it is handled; differs: that caps the risk factors one task combines, this maps the cost level of one action to its controls"}
+  - {to: budget-risk-factors-per-task, type: overlaps, why: "shared: risk is graded before work runs and decides how it is handled; differs: that considers the risk factors one task combines when deciding its division and review, this maps the cost level of one action to its controls"}
   - {to: block-only-high-risk-actions, type: borrows_from, why: "keeping level A small: only high-risk actions block or wait for a person"}
   - {to: fixed-boundary-over-approvals, type: borrows_from, why: "keeping level A small: approvers stop reading when asked often"}
   - {to: guard-the-boundary-out-of-reach, type: borrows_from, why: "level A: the guard before an irreversible action sits out of the agent's reach"}
   - {to: consent-names-the-dangerous-step, type: borrows_from, why: "level A: the person consents to the named step, not to the outcome it serves"}
-  - {to: remeasure-checker-on-change, type: borrows_from, why: "level B: the independent checker is re-measured whenever what it was measured on changes"}
-  - {to: review-only-the-anomalies, type: borrows_from, why: "human attention goes to anomalies, not routine changes"}
-  - {to: review-checks-correctness-not-need, type: borrows_from, why: "human attention goes to the premise at plan time, which review of the work does not check"}
+  - {to: remeasure-checker-on-change, type: borrows_from, why: "level B: the independent checker is re-measured when it changes and reassessed when its use or conditions change enough to affect validity"}
+  - {to: review-only-the-anomalies, type: borrows_from, why: "human attention goes to exceptions and uncertain cases, while a reliable check clears routine ones within its coverage"}
+  - {to: review-checks-correctness-not-need, type: borrows_from, why: "human attention goes to the premise at plan time, which review of the work may not check"}
   - {to: no-silent-failure, type: borrows_from, why: "silence is not a level: every level must signal its failures"}
 ---
 Control an agent action by its cost level. Irreversible actions, so classed by a rule outside the agent, need consent naming the step and an out-of-reach guard; compounding ones an independent, re-measured check; reversible ones a default and measured outcome.
@@ -37,3 +37,6 @@ Control an agent action by its cost level. Irreversible actions, so classed by a
 - 2026-11-24 b182: refined with the Claude Code system-prompts archive (reversibility and blast radius decide confirmation; a user setting moves merge below the ask line); statement unchanged
 - 2026-11-24 b182: refined with the OpenAI Codex repo study; statement unchanged
 - 2026-11-25 b191: Notes moved verbatim to sources/owner/2026-11-25-controls-follow-cost-level-notes.md and linked, per owner answer notes-and-word-cap (b), to free room under the word cap; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): relation why (to review-checks-correctness-not-need)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to budget-risk-factors-per-task); relation why (to review-only-the-anomalies)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to remeasure-checker-on-change)

@@ -8,7 +8,7 @@ hubs:
   - {hub: context-budget, role: primary}
 relations:
   - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: a harness aid's effect depends on model strength; differs: this one removes aids a stronger model no longer needs, that one picks which models reveal an aid's effect"}
-  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit"}
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: that idea covers any exception list with a verified exit"}
   - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}
   - {to: record-why-each-instruction-exists, type: overlaps, why: "shared: record the failure behind each aid or instruction and retire it once that failure stops; differs: that one keeps reasons where maintainers, not the agent, see them and tests recurrence"}
@@ -136,3 +136,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-18 b145: refined with the AutoCodeRover repo study; statement unchanged
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 f-b160: refined with the trailofbits skills repo study (verifier b160, log 21320): verification scaffolding written for older models now hurts and can be removed at no cost, this idea's claim; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to exceptions-retire-by-check)

@@ -1,5 +1,5 @@
 ---
-name: Rank flaky tests by impact and fix the few at the head
+name: Prioritize flaky tests by their consequences
 aliases: [flake long tail, manage flakiness, flake impact ranking]
 kind: principle
 parent: null
@@ -7,10 +7,10 @@ theme: verification
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
-  - {to: retry-only-on-the-cause, type: overlaps, why: "shared: a labelled retry keeps a flaky failure from blocking work; differs: this one decides which flaky tests get fixed, that one when a retry is allowed"}
-  - {to: fix-the-class-at-a-shared-point, type: supports, why: "a ranked list replaces case-by-case flake fixes with one recurring pass over the worst offenders"}
+  - {to: retry-only-on-the-cause, type: overlaps, why: "shared: a labelled retry keeps a flaky failure from blocking work; differs: this one prioritizes flaky tests by their consequences, that one when a retry is allowed"}
+  - {to: fix-the-class-at-a-shared-point, type: supports, why: "a consequence-based ranking can group flake fixes at a shared point where that helps, alongside case-by-case fixes"}
 ---
-Flaky failures concentrate in a few tests. Rank tests by how often they flip and how much work they block, and fix the top ones instead of every flaky test; labelled retries alone may not contain the rest.
+Prioritize flaky tests by severity, recurrence, exposure, blocked work and investigation cost; an infrequent serious defect can outweigh a frequent nuisance. Distinguish repair from mitigation, quarantine and removal, since a passing rerun does not prove a fix.
 
 ## Implementations
 - notes/items/2020-icse-conferences-org-details-icse-2020-software-engineering-in-practice-2-m.md: rank by flaked-version counts with the denominator shown rather than a fixed flip-rate threshold, which moved 21% between folds (the note's proposal)
@@ -49,3 +49,5 @@ Flaky failures concentrate in a few tests. Rank tests by how often they flip and
 - 2026-11-18 c: reproduce-flake-before-fixing demoted to technique reproduce-flake-before-fixing, attached here ("Reproduce a flaky failure ... before fixing it" is generic test practice with no agent angle; it is a step in carrying out fix-the-flaky-head's "fix the top ones", and its five attached evidence items keep it from a drop.)
 - 2026-11-18 c: flaky-defect-sits-in-the-test demoted to finding flaky-defect-sits-in-the-test, attached here (A measured result ('commits that fix flakiness mostly change only test code'), not a rule; it tells the fixer of fix-the-flaky-head's 'top ones' where to look.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/10 (sources/owner/2026-11-26-walkthrough-verification-10-reliable-diagnosable-tests.md); reviewer-accepted wording (review/verification-10-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/10 (review/verification-10-metadata-2026-11-26.json): relation why (to retry-only-on-the-cause); relation why (to fix-the-class-at-a-shared-point)

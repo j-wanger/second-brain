@@ -7,7 +7,7 @@ theme: context-engineering
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
-  - {to: enforce-advice-at-action-points, type: supports, why: "an instruction that conflicts with training is one reason advice held only as prompt text is not followed, so it needs a check where it applies"}
+  - {to: enforce-advice-at-action-points, type: supports, why: "an instruction that conflicts with training is one reason advice held only as prompt text is not followed, so it may need a check where it applies"}
 ---
 An instruction that conflicts with what the model was trained to do is a failure of its own: the prompt fights the weights. Repetition and all-caps in a system prompt are the signal.
 
@@ -23,3 +23,4 @@ An instruction that conflicts with what the model was trained to do is a failure
 - 2026-11-16 f-b61: Pragmatic Engineer stack-choice line removed (verifier b61, log 9400): choosing a stack the model knows involves no instruction conflicting with training; statement unchanged
 - 2026-11-17 b114: Implementations line from the anthropics/skills repo study; statement unchanged
 - 2026-11-17 f-b114: anthropics/skills prompt-audit line moved to scaffolding-expires-with-the-model (verifier b114, log 16073): the mechanism is over-obedience by steerable models, not an instruction conflicting with training; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/6 (review/verification-6-metadata-2026-11-26.json): relation why (to enforce-advice-at-action-points)

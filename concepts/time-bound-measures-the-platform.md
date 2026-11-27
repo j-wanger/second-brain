@@ -1,5 +1,5 @@
 ---
-name: A time bound around process launches measures the platform, not the code
+name: A time bound around process launches can measure the platform, not the code
 aliases: [launch cost in timed tests, wall-clock bound measures the OS]
 kind: principle
 parent: null
@@ -10,7 +10,7 @@ relations:
   - {to: wait-on-the-condition-not-time, type: overlaps, why: "shared: assert the event, not elapsed time; differs: there any wait on asynchronous work, here the platform's launch cost inside a timed window"}
   - {to: tests-own-their-data, type: overlaps, why: "shared: a failing test should name the change that broke it, not its surroundings; differs: there the confound is shared seed data, here the platform's launch cost inside a timed window"}
 ---
-A test that bounds wall-clock time around process launches measures the operating system, not the code under test. Assert the event instead of elapsed time, or take the launches out of the timed window.
+A wall-clock bound around process launches can measure the platform, not the code. Where launch or cold-start cost is part of a promised startup, latency or deadline, test it under appropriate conditions; elsewhere, asserting the event can isolate the code.
 
 ## Implementations
 - notes/items/gregoryszorc-com-blog-2021-04-06-surprisingly-slow.md: triage each flaky timed test by asking whether its bound measures the code or the operating system; launch costs differ by platform (2021 estimates of 10 to 30 ms per Windows launch, not re-measured) (the note's inference)
@@ -36,3 +36,4 @@ A test that bounds wall-clock time around process launches measures the operatin
 - 2026-11-17 b78: count-launches-and-io-per-test (technique) attached from Node issue 66584; statement unchanged
 - 2026-11-17 b78: refined with Node PR 64698; statement unchanged
 - 2026-11-17 b101: hook-forks-blew-timeout (evidence+) attached from the planning-with-files repo; statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/10 (sources/owner/2026-11-26-walkthrough-verification-10-reliable-diagnosable-tests.md); reviewer-accepted wording (review/verification-10-idea-rewordings-2026-11-26.md); its direct READ record (state read) is kept unchanged, so a direct edit with no proposal or agreement; display name changed to the reviewer-accepted name

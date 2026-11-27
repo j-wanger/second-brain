@@ -8,7 +8,7 @@ hubs:
   - {hub: agent-oversteps-its-limits, role: primary}
   - {hub: agent-changes-what-steers-it, role: also}
 relations:
-  - {to: independent-verifier, type: supports, why: "the agent does not decide its own limits, as the maker does not judge its own work"}
+  - {to: independent-verifier, type: supports, why: "the agent does not decide its own limits, as the maker's own checks do not replace required independent acceptance"}
   - {to: agent-predicts-own-remaining-cost, type: contrasts, why: "shared: both govern an agent's spend; differs: there the agent predicts its own remaining cost, here the budget is held by something it cannot change"}
   - {to: bound-helper-process-footprint, type: overlaps, why: "shared: a limit held by the host, not the agent; differs: this one is the agent's spend and stop switch, that one what helper processes its tools start keep open"}
 ---
@@ -242,3 +242,4 @@ An agent that can schedule its own next task needs its budget and stop switch he
 - 2026-11-23 b178: refined with OpenClaw's dropped opt-in unknown-tool loop guard (removal lens, the case to avoid); statement unchanged
 - 2026-11-24 b185: refined with the Ralph loop plugin README; statement unchanged
 - 2026-11-24 b189: refined with the AI Scientist paper's self-extended time limit and self-relaunch (the case to avoid); statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/2 (review/verification-2-metadata-2026-11-26.json): relation why (to independent-verifier)

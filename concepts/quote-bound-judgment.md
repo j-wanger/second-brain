@@ -7,7 +7,7 @@ theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: deterministic-baseline-first, type: supports, why: code verifies the quotes and computes ordering verdicts; the model only finds evidence}
+  - {to: deterministic-baseline-first, type: supports, why: code confirms citations resolve and computes ordering verdicts; whether evidence supports the conclusion is still checked}
 ---
 Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.
 
@@ -89,3 +89,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-18 b148: Implementations line from the Continuous-Claude-v3 repo study; statement unchanged
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b158: HedwigCLI citation-gate line added; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to deterministic-baseline-first)

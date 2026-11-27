@@ -1,5 +1,5 @@
 ---
-name: A pass on one platform says nothing about another
+name: A pass on one platform may not hold on another
 aliases: [platform-hidden bug, local green, target-only failure]
 kind: principle
 parent: null
@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: holdout-matches-the-claim, type: borrows_from, why: "a pass supports a claim only as wide as the environments it ran in, as a score supports one only as wide as its held-out set"}
 ---
-A pass on one platform does not show the code works on another: a wrong form can be valid where it was checked and fail only on the target. Check on each target, or make the local platform fail alike.
+A pass on one platform supports only the claim its evidence warrants: a form valid where it was checked can fail on the target. Check relevant targets where their behaviour matters; a simulation tests one mechanism, not the product.
 
 ## Implementations
 - notes/items/gh-nodejs-node-issues-31710.md: a raw absolute path is a valid relative URL on macOS and Linux, so path imports pass there and fail only on Windows; one repo lost four rounds to it
@@ -32,3 +32,4 @@ A pass on one platform does not show the code works on another: a wrong form can
 - 2026-11-17 f-b77: verifier b77 (log 11842): uv runner-layout line moved to the new idea hosted-runner-layout-not-a-contract; one platform changing is not one platform differing from another; statement unchanged
 - 2026-11-17 b83: refined with Node DEP0190; statement unchanged
 - 2026-11-18 c: hosted-runner-layout-not-a-contract demoted to technique hosted-runner-layout-not-a-contract, attached here ("A hosted runner's layout, such as a drive ... can be removed and later restored by its provider" is one vendor's quirk; "probe for it at run time and keep a fallback" is a way to carry out "check on each target" from pass-on-one-platform-not-another.)
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/10 (sources/owner/2026-11-26-walkthrough-verification-10-reliable-diagnosable-tests.md); reviewer-accepted wording (review/verification-10-idea-rewordings-2026-11-26.md); unsigned, so a direct edit; display name changed to the reviewer-accepted name

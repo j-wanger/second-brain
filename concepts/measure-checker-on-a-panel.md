@@ -1,5 +1,5 @@
 ---
-name: Measure a checker on right and wrong candidates, not one reference
+name: Check what a checker accepts and rejects, not one reference
 aliases: [test suite validity, over-specified tests, valid-alternative panel]
 kind: principle
 parent: independent-verifier
@@ -11,7 +11,7 @@ relations:
   - {to: obligations-before-prohibitions, type: overlaps, why: "shared: a one-sided check has a trivial pass; differs: here the checker itself is scored on both sides"}
   - {to: task-instruction-matches-hidden-tests, type: overlaps, why: "shared: tests that check unstated details reject valid work; differs: there the instruction is checked against the tests, here the checker is run on candidates"}
 ---
-Applied to a test suite or other checker: passing one reference and failing the unfixed state overrates it. Score it on hidden valid alternatives it must accept and wrong candidates it must reject, or over-specified and under-checking tests pass.
+Applied to a test suite or other checker: passing one reference solution is not enough by itself. Check what it accepts and rejects on legitimate alternatives and relevant defects, with expected answers set independently of the check.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestPrism scores each generated suite on a hidden per-task panel: initial state, reference, four valid alternatives, five invalid agent candidates
@@ -340,3 +340,4 @@ Applied to a test suite or other checker: passing one reference and failing the 
 - 2026-11-19 b170: overlaps relation to the new idea task-instruction-matches-hidden-tests (consolidation, partial); statement unchanged
 - 2026-11-23 b177: rule-judge-bench-catches-and-false-alarms (evidence+) attached from pi-warden; statement unchanged
 - 2026-11-23 b177: static-verifier-failed-reference-fixes (evidence+) attached from codex-verify; statement unchanged
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/9 (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md); reviewer-accepted wording (review/verification-9-idea-rewordings-2026-11-26.md); its direct READ record (state read) is kept unchanged, so a direct edit with no proposal or agreement; display name changed to the reviewer-accepted name

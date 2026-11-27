@@ -9,7 +9,7 @@ hubs:
   - {hub: wasted-model-calls, role: also}
 relations:
   - {to: isolate-the-retry, type: overlaps, why: "shared: both govern retrying a failure; differs: this one bases a retry on the evidence after rechecking the target, that one protects the recovery record from the component that may crash"}
-  - {to: bind-check-to-hash, type: borrows_from, why: "a failure belongs to the state it was about; a retry after that state moved acts on a void result"}
+  - {to: bind-check-to-hash, type: borrows_from, why: "a failure belongs to the state it concerned; before retrying, check whether changes affect the target or evidence"}
   - {to: limits-outside-the-agent, type: bounds, why: "a retry budget caps a loop that causes its own failures but does not fix it"}
   - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about choosing continuation, reset or restart from evidence"}
 ---
@@ -235,3 +235,4 @@ Base an automatic retry on the evidence, not a status word, and recheck the curr
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to isolate-the-retry); relation why (to spend-before-the-run)
 - 2026-11-26 p: owner accepted proposal retry-only-on-the-cause@he-walkthrough-2026-11-26; statement replaced
 - 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-4-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation why (to bind-check-to-hash)

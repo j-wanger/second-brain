@@ -7,7 +7,7 @@ theme: agent-memory
 hubs:
   - {hub: stale-or-conflicting-facts, role: primary}
 relations:
-  - {to: bind-check-to-hash, type: contrasts, why: "that idea voids a result on any write in between; this one invalidates only what depends on the change, so a result can carry across an unrelated change"}
+  - {to: bind-check-to-hash, type: overlaps, why: "shared: a result holds only while what it rests on still applies; differs: that idea binds a check to the version and conditions it saw, this one marks dependent facts stale"}
 ---
 A change or deletion can invalidate what depends on it: an injury changes the commute; a deleted fact survives in summaries built from it. Record dependencies; mark dependents stale, or unknown when nothing replaces them.
 
@@ -47,3 +47,4 @@ A change or deletion can invalidate what depends on it: an injury changes the co
 - 2026-11-18 f-b141: verifier b141 (log 19273): Implementations line from the lage repo study, moved from the merged-away carry-verification-across-changes; statement unchanged
 - 2026-11-18 b147: rename-rewrites-references (technique) attached from the Serena repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation (to bind-check-to-hash)

@@ -8,7 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: hybrid-retrieval, type: overlaps, why: "shared: signals that miss different items are combined rather than one tuned; differs: that one ranks retrieved memory, this one finds failures in work"}
-  - {to: independent-verifier, type: supports, why: "a union of checkers lowers how often wrong work passes every check"}
+  - {to: independent-verifier, type: supports, why: "a union of checkers can lower how often wrong work passes every check"}
   - {to: rerun-one-checker-and-merge, type: overlaps, why: "shared: combining finders that miss different cases catches more; differs: that one reruns one checker on the same input, this one combines checkers built by different methods"}
 ---
 Checkers built by different methods, such as test writers or reviewers, miss different cases, so their union catches more than the best one alone. Run several built differently and combine their findings, rather than only tuning one.
@@ -72,3 +72,4 @@ Checkers built by different methods, such as test writers or reviewers, miss dif
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 c: repaired-variants-as-differential-oracle demoted to technique repaired-variants-as-differential-oracle, attached here ('have the model write repaired variants of it and use them as a differential oracle' is one specific, single-study way to add a differently built checker to a passing suite, which union-of-checkers-catches-more covers ('Run several built differently and combine').)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/2 (review/verification-2-metadata-2026-11-26.json): relation why (to independent-verifier)

@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: score-each-demand, type: overlaps, why: "both say a pass hides what the task did not satisfy; this one covers additions beyond the task, that one dropped demands"}
 ---
-Agents make changes the task did not ask for, such as reverting or reformatting unrelated code. Grade it deterministically by counting diff lines outside the declared file set.
+Agents make changes the task did not ask for, such as reverting or reformatting unrelated code. Comparing the diff with a predicted file set exposes surprises but proves neither scope nor permission; unrelated changes still need justification.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-07261.md: NP-Bench measures scope leakage from git alone by comparing each branch's diff against its declared write scope after the build; 0 of 5 live runs leaked
@@ -58,3 +58,4 @@ Agents make changes the task did not ask for, such as reverting or reformatting 
 - 2026-11-18 b158: Temporal AGENTS.md line added; statement unchanged
 - 2026-11-18 f-b158: verifier b158 (logs 20971, 21035): microsandbox and temporalio sdk-python lines moved out; they are instructions, not diff-scope checks; the first to scope-permission-wording, the second to keep-refactors-apart-from-fixes; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 verification closeout: statement replaced per the owner's walkthrough answer on verification/1 (sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md); reviewer-accepted wording (review/verification-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

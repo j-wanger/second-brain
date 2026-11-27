@@ -7,7 +7,7 @@ theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: measure-checker-on-a-panel, type: supports, why: "a checker built from the code passes the code; a panel with wrong candidates exposes it"}
+  - {to: measure-checker-on-a-panel, type: supports, why: "a checker built from the code can encode the code's mistakes; a panel with wrong candidates exposes it"}
 ---
 A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help.
 
@@ -148,3 +148,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-18 f-b154: Implementations line from the proven repo study, moved from refine-to-green-overfits (verifier b154, log 20468); statement unchanged
 - 2026-11-18 c: brief-generators-by-fault-family demoted to technique brief-generators-by-fault-family, attached here ('per fault family, say why it survives and what input exposes it' refines how to brief a test generator, whose inputs checker-sees-intent-not-code decides ('Give it intent and interface').)
 - 2026-11-18 c: checker-states-input-domain demoted to technique checker-states-input-domain, attached here ('state which inputs are valid as well as what the output must be' is an extra condition on writing a spec or test from intent, the choice checker-sees-intent-not-code decides ('Give it intent and interface').)
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to measure-checker-on-a-panel)

@@ -4,12 +4,12 @@ aliases: [side-effect grading, evidence-first judge]
 kind: process
 parent: independent-verifier
 theme: verification
-io: {input: a finished run and its environment, operation: "check external side effects first, then command strings, then phrase matching as a last fallback", output: "pass, fail or unclear"}
+io: {input: a finished run and its environment, operation: "use evidence suited to the claim, distinguishing what the agent reports, the actions recorded and the effects verified", output: "pass, fail or unclear"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: select-changes-with-the-deployed-agent, type: supports, why: running a change with the deployed agent is world evidence; a judge reading the log is a report}
-  - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence ladder cannot settle is marked unclear}
+  - {to: select-changes-with-the-deployed-agent, type: supports, why: running a change with the deployed agent yields execution records that can support a judgment; the judge's conclusion stays a claim to check}
+  - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence cannot settle is marked unclear}
 ---
 Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.
 
@@ -397,3 +397,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-23 b180: page-end-text-called-broken-checkout-met (evidence+) attached from Reticle (removal lens); statement unchanged
 - 2026-11-24 b186: refined with OpenAI's Codex launch post; statement unchanged
 - 2026-11-25 b191: pi-subagents bound line (b178) replaced by the finding wording-guessed-edit-guard-failed-tasks (evidence-), per owner answer single-report-is-a-finding (a): one user's reproduction is a reported observation, n=1, unverified; statement unchanged
+- 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): io.operation; relation why (to grader-surfaces-uncertainty); relation why (to select-changes-with-the-deployed-agent)
