@@ -25,3 +25,7 @@ Content applied from the reviewer's combined manifest review/codex-review/improv
 ## Phase A outcome
 - 13 proposals filed (0189e239); site a9489f06 at build 0b7d26d3 published as Atlas version 60; one atomic 26-write batch recorded the owner's acceptance (record time 2026-11-27T20:47:19.000Z); after export 245 state, 95 proposals; pull 5043e195; snapshot review/atlas-pulls/2026-11-27-3.
 - After the pull (70e0b52a): 12 signed display names applied with History (localize-the-edit-site had none queued) and the deferred keep-detectors-out-of-the-objective Implementations policy note, body 249 of 250 with the accepted statement.
+
+## Phase B outcome
+- Site 1602e725 at build a1b0b9a2 published as Atlas version 61; one atomic 24-write batch (record time 2026-11-27T20:53:42.894Z): 8 new improving-the-harness decision records, 15 bundle refreshes with policies unchanged, the theme record; after export 253 state, 95 proposals; pull efff75b5; snapshot review/atlas-pulls/2026-11-27-4.
+- Final: 232 agreed records; 67 agreed decisions, all bundles current; the theme's 391 unique items are 389 agreed, 1 read (select-changes-with-the-deployed-agent) and 1 reworded (gate-consolidation-on-replayed-tasks), both records preserved.

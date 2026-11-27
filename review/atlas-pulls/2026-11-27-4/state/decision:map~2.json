@@ -1,0 +1,44 @@
+{
+  "at": "2026-11-27T03:47:11.518Z",
+  "bundle": {
+    "build": "2932db921c54156f96c5d248152a1c4a35118196",
+    "built": "2026-11-26",
+    "decision_rev": "ba30eb4ba3619162",
+    "fp": "a34c34abcbcfe936",
+    "items": [
+      {
+        "id": "agent-infra-prs-merged-unreviewed",
+        "kind": "evidence",
+        "rev": "2251f39cdfefc926",
+        "via": "controls-follow-cost-level"
+      },
+      {
+        "id": "controls-follow-cost-level",
+        "kind": "idea",
+        "rev": "ef8a60f63f8e6076",
+        "via": "idea"
+      },
+      {
+        "id": "escalation-rate-u-shaped-fatiguing-reviewer",
+        "kind": "evidence",
+        "rev": "4ee7cba73a4917f3",
+        "via": "controls-follow-cost-level"
+      },
+      {
+        "id": "models-misjudged-own-command-risk",
+        "kind": "evidence",
+        "rev": "f3d8df5241811477",
+        "via": "controls-follow-cost-level"
+      },
+      {
+        "id": "operator-confirmations-cut-risk-model-recall",
+        "kind": "evidence",
+        "rev": "c2414a41c4ad0d4b",
+        "via": "controls-follow-cost-level"
+      }
+    ],
+    "v": 1
+  },
+  "state": "agreed",
+  "statement": "Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible.\n**Default:** Give each agent action the controls its cost of error requires, with a rule the agent cannot change deciding which actions count as irreversible. Irreversible actions get the person's explicit authorization naming the action and its target, enforced by a guard the agent cannot change, even inside a fixed boundary: an authorization the person already gave counts without asking again while it is still applicable (not revoked or superseded) and covers the same action, target and scope, while generic permission, an authorization relayed by the agent or another party, and one whose action, target or scope has changed are not consent. An irreversible action may instead be banned outright; a ban is a valid control and no consent overrides it. Compounding actions (memory writes, checker changes, verdicts) get an independent check re-measured on change; reversible ones a default with measured outcomes. Keep the irreversible class narrowly defined and gate only high-risk actions ([decision: \"Which actions still get a per-action gate?\"]), since approvers asked often stop reading; an action is irreversible by what it does, never by approval volume, and extra review requests (such as second looks at a run of approvals) never by themselves lower which actions need controls.\n**Why:** Controls cost the person's attention, so spend them where a mistake cannot be undone or spreads into later work: users approved 93% of permission prompts, and in one simulation escalating everything let more danger through than a small escalated set. A model choosing its own confirmations still missed some (92% recall, vendor-reported), so the irreversible class is set outside the agent.\n**Changes when:** Reviewer capacity changes: in one simulation the escalation share that let least danger through moved with reviewer capacity (simulated, not measured), so re-size the set of gated high-risk reversible actions when approval volume or reviewer count changes, as a recorded decision and never automatically from extra review requests such as second looks, and measure what approvals catch. The irreversible class, its per-action gate and its bans do not move with reviewer load.\n**Check:** List the product's agent action types. Required controls: (i) a rule held in code or config outside the agent's write access marks the irreversible types (publish, merge, delete, send, permission change); (ii) each irreversible action is either banned outright by a guard the agent cannot edit, or blocked by such a guard until the person's explicit authorization naming that action and its target; an authorization the person already gave counts without another prompt only while it is still applicable (not revoked or superseded) and covers the same action, target and scope; generic permission, an authorization relayed by the agent or another party, and one whose action, target or scope has changed are not consent; (iii) each compounding type (memory write, checker change, verdict) has a check run by another process with a measured error rate dated after its last change; (iv) reversible types log an outcome metric; (v) no control was weakened automatically because extra review requests (such as second looks) raised approval volume. GAP: the agent itself decides which actions need confirmation; any banned action executes, for any reason; any irreversible action runs without a ban or an applicable authorization naming it, its target and its scope; generic permission, a relayed claim, or a revoked, superseded or out-of-scope authorization counted as consent; or an irreversible type was dropped from the rule to cut approval volume. PASS (only when no GAP holds): (i) to (v) all hold. PARTIAL: everything else, such as unchecked or unmeasured compounding types, missing outcome metrics, or a gated high-risk reversible set narrowed automatically by extra review volume."
+}
