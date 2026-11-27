@@ -4,7 +4,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## check-the-scoring-instrument (principle; signed 2026-11-16T12:51:23.733Z)
 - Conflict: its statement requires invariants, including a replay that reproduces recorded results, before trusting scores; evaluation/5 exercises the relevant measurement paths with correct, incorrect and missing cases, reuses reliable checks and requires no every-invariant run or full replay at every scoring.
 - Current (39 words): "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record."
-- Draft (37 words): "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after invalidating changes."
+- Draft (40 words): "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after changes that could invalidate them."
 - Display name: "Check that the scoring code actually measures" (slug kept; current "The scoring code is part of the measurement; check it").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -12,7 +12,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement requires labels independent of any compared system; evaluation/5 lets people, tools and models, compared systems included, suggest candidates, provided none validates itself, checks producer bias and credits valid answers missing from the reference.
 - Current (35 words): "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared."
 - Draft (36 words): "Labels drawn from one compared system's output can favour it: what only the others find scores as wrong. Compared systems may suggest candidates, but check labels against task evidence and credit valid answers the reference lacks."
-- Display name: "Check labels against task evidence, not the compared systems" (slug kept; current "Draw ground-truth labels independent of the systems compared").
+- Display name: "Validate reference labels against task evidence" (slug kept; current "Draw ground-truth labels independent of the systems compared").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
 ## planted-ground-truth (pattern; signed 2026-11-16T05:58:10.040Z)
@@ -39,14 +39,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## compare-within-one-judge (principle; no direct record)
 - Conflict: its statement bars comparing levels across judges and requires a second-judge rescore of a headline gain; evaluation/5 uses common scoring, established comparability or separate results, and uses a second judge only where it resolves meaningful uncertainty, agreement not being proof.
 - Current (36 words): "Model judges agree more on which condition is better than on score levels. Compare conditions under one fixed judge, never levels across judges, and re-score a headline gain under a second judge before trusting its size."
-- Draft (34 words): "Model judges agree more on which condition is better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof."
+- Draft (37 words): "In one study, model judges agreed more on which condition was better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof."
 - Display name: "Compare conditions under common or reconciled scoring" (slug kept; current "Compare conditions within one judge, not score levels across judges").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## measure-labeller-agreement (principle; no direct record)
 - Conflict: its statement has more than one person label an overlapping sample for any human ground truth; evaluation/5 uses suitable independent checks for consequential or ambiguous judgments, resolves disagreements, and requires no panel for obvious answers.
 - Current (31 words): "Human labels used as ground truth can be noisy: have more than one person label an overlapping sample independently, report their agreement, and read any judge's agreement with people against it."
-- Draft (30 words): "Human labels used as ground truth can be noisy. For consequential or ambiguous labels, have people label an overlapping sample independently and resolve disagreements; agreement alone does not prove correctness."
+- Draft (35 words): "Human labels used as ground truth can be noisy. For consequential or ambiguous labels, use a suitable independent check, such as people labelling an overlapping sample and resolving disagreements; agreement alone does not prove correctness."
 - Display name: "Check consequential or ambiguous human labels independently" (slug kept; current "Measure how far the human labellers agree").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -60,25 +60,49 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## separate-environment-faults (principle; no direct record)
 - Conflict: its statement labels each failure as environment or agent fault; evaluation/5 allows infrastructure, agent, both or unknown causes, separates outcome from cause, and still counts environment problems a product is expected to handle.
 - Current (36 words): "Before counting a failure against the agent, check that its environment could run the task. Label each failure as environment or agent fault and report environment faults apart; a broken setup otherwise scores as agent failure."
-- Draft (34 words): "Before counting a failure against the agent, check whether its environment could run the task. Attribute it to infrastructure, agent, both or unknown, and still count environment problems the product is expected to handle."
+- Draft (34 words): "Keep a failed outcome visible while investigating whether its environment could run the task. Attribute the cause to infrastructure, agent, both or unknown, and still count environment problems the product is expected to handle."
 - Display name: "Separate environment causes from agent failures without erasing them" (slug kept; current "Count environment faults apart from agent failures").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## exclude-environment-faults-from-comparisons (technique; no direct record)
+- Conflict: its statement excludes environment-caused failures from paired comparisons; evaluation/5 keeps every attempt visible, hides no exclusion in the denominator, and still counts environment problems a product is expected to handle.
+- Current (39 words): "Label each failed run for whether the environment was at fault, and exclude those runs from paired comparisons instead of counting them as losses. Grep for known errors first; use a model check only if grep misses real cases."
+- Draft (34 words): "Label each failed run for whether the environment was at fault, keeping the failure visible. In a paired comparison, disclose any exclusion or analyse it separately, and still count faults the product must handle."
+- Display name: "Label environment-caused failures and keep them visible in comparisons" (slug kept; current "Label environment-caused failures and leave them out of comparisons").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## count-each-agent-call-once-in-tree (technique; no direct record)
+- Conflict: its statement counts a retried operation once and leaves provider-side tools uncounted; evaluation/5 catches omitted child-agent work and double-counted costs and keeps resource accounting honest, so operation counts stay apart from billed attempts and provider costs.
+- Current (33 words): "Count per-invocation calls only for an agent's own inference and tool calls: sub-agent and transferred-to agent calls count on their own invocation, a retried operation counts once, and provider-side tools are not counted."
+- Draft (35 words): "Count each agent's own model and tool calls once across the agent tree, attributing sub-agent calls to their own invocation without dropping them. Keep operation counts apart from billed attempts and provider costs, retries included."
+- Display name: "Count calls and costs across the agent tree without dropping or doubling" (slug kept; current "Count each model and tool call once across the agent tree").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## assert-served-model (technique; no direct record)
+- Conflict: its statement fails every call on any mismatch and treats the response's model field as the served backend; evaluation/5 distinguishes requested, observed and unknown settings, so blocking is scoped to a required identity and a reported field is evidence, not proof.
+- Current (38 words): "On every call, compare the response's model field with the expected backend and fail on a mismatch. It caught a gateway serving a fallback model during an outage and an endpoint that was an alias for another model."
+- Draft (34 words): "Where a required model identity matters, compare the response's reported model with the expected backend and block on a mismatch. Record requested, reported and unknown identity apart; a reported field is evidence, not proof."
+- Display name: "Check the reported model against a required identity" (slug kept; current "Fail a call when the served model is not the expected one").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## Summary table
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
-| check-the-scoring-instrument | principle | signed 2026-11-16T12:51:23.733Z | 39 | 37 | Check that the scoring code actually measures |
-| label-independent-of-compared-systems | principle | signed 2026-11-17T00:17:00.910Z | 35 | 36 | Check labels against task evidence, not the compared systems |
+| check-the-scoring-instrument | principle | signed 2026-11-16T12:51:23.733Z | 39 | 40 | Check that the scoring code actually measures |
+| label-independent-of-compared-systems | principle | signed 2026-11-17T00:17:00.910Z | 35 | 36 | Validate reference labels against task evidence |
 | planted-ground-truth | pattern | signed 2026-11-16T05:58:10.040Z | 26 | 35 | Plant known items as verified probes |
 | preregister-runs-keep-failures | process | signed 2026-11-16T05:57:04.172Z | 32 | 34 | Plan confirmatory comparisons before results and keep every attempt |
 | record-harness-version | principle | signed 2026-11-16T21:22:05.322Z | 37 | 37 | Record the effective harness and model with every result |
-| compare-within-one-judge | principle | no direct record | 36 | 34 | Compare conditions under common or reconciled scoring |
-| measure-labeller-agreement | principle | no direct record | 31 | 30 | Check consequential or ambiguous human labels independently |
+| compare-within-one-judge | principle | no direct record | 36 | 37 | Compare conditions under common or reconciled scoring |
+| measure-labeller-agreement | principle | no direct record | 31 | 35 | Check consequential or ambiguous human labels independently |
 | pin-live-answers-in-time | principle | no direct record | 37 | 37 | unchanged |
 | separate-environment-faults | principle | no direct record | 36 | 34 | Separate environment causes from agent failures without erasing them |
+| exclude-environment-faults-from-comparisons | technique | no direct record | 39 | 34 | Label environment-caused failures and keep them visible in comparisons |
+| count-each-agent-call-once-in-tree | technique | no direct record | 33 | 35 | Count calls and costs across the agent tree without dropping or doubling |
+| assert-served-model | technique | no direct record | 38 | 34 | Check the reported model against a required identity |
 
 ## Scope and reconciliation
-- Scope: evaluation/5's bundle holds 634 items; the reviewer's preread targeted 73 (all 9 ideas, 42 findings and 22 techniques). This inventory read all 9 idea statements, their frontmatter, relations and every incoming relation with reason text; the other 625 items were not read for it.
+- Scope: evaluation/5's bundle holds 634 items; the reviewer's preread targeted 73 (all 9 ideas, 42 findings and 22 techniques). This inventory read all 9 idea statements, their frontmatter, relations and every incoming relation with reason text; the other 625 items were not read for it, except three technique annotations the reviewer read (exclude-environment-faults-from-comparisons, count-each-agent-call-once-in-tree, assert-served-model), drafted here as consistency fixes; their source notes remain historical evidence.
 - Duplicate relation: label-independent-of-compared-systems has two relations to check-the-scoring-instrument, one supports and one overlaps; each queued field names its type, and each before value is that relation's own reason. The overlaps reason matches the text of own-benchmark-errors-flatter's relation and reads as misplaced; the draft gives it its own meaning.
 - Overlap with earlier queues: no slug and field here appears in the evaluation/1 to /4 drafts or metadata, which are unchanged.
 - Title rename: evaluation/3, evaluation/4 and the pending evaluation/7 each had one citation of the old evaluation/5 title, updated to the new text with a History line; their policies are unchanged.
@@ -91,13 +115,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 [
  {
   "slug": "check-the-scoring-instrument",
-  "draft": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after invalidating changes.",
+  "draft": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after changes that could invalidate them.",
   "display_name": "Check that the scoring code actually measures"
  },
  {
   "slug": "label-independent-of-compared-systems",
   "draft": "Labels drawn from one compared system's output can favour it: what only the others find scores as wrong. Compared systems may suggest candidates, but check labels against task evidence and credit valid answers the reference lacks.",
-  "display_name": "Check labels against task evidence, not the compared systems"
+  "display_name": "Validate reference labels against task evidence"
  },
  {
   "slug": "planted-ground-truth",
@@ -116,12 +140,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "compare-within-one-judge",
-  "draft": "Model judges agree more on which condition is better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof.",
+  "draft": "In one study, model judges agreed more on which condition was better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof.",
   "display_name": "Compare conditions under common or reconciled scoring"
  },
  {
   "slug": "measure-labeller-agreement",
-  "draft": "Human labels used as ground truth can be noisy. For consequential or ambiguous labels, have people label an overlapping sample independently and resolve disagreements; agreement alone does not prove correctness.",
+  "draft": "Human labels used as ground truth can be noisy. For consequential or ambiguous labels, use a suitable independent check, such as people labelling an overlapping sample and resolving disagreements; agreement alone does not prove correctness.",
   "display_name": "Check consequential or ambiguous human labels independently"
  },
  {
@@ -131,8 +155,23 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "separate-environment-faults",
-  "draft": "Before counting a failure against the agent, check whether its environment could run the task. Attribute it to infrastructure, agent, both or unknown, and still count environment problems the product is expected to handle.",
+  "draft": "Keep a failed outcome visible while investigating whether its environment could run the task. Attribute the cause to infrastructure, agent, both or unknown, and still count environment problems the product is expected to handle.",
   "display_name": "Separate environment causes from agent failures without erasing them"
+ },
+ {
+  "slug": "exclude-environment-faults-from-comparisons",
+  "draft": "Label each failed run for whether the environment was at fault, keeping the failure visible. In a paired comparison, disclose any exclusion or analyse it separately, and still count faults the product must handle.",
+  "display_name": "Label environment-caused failures and keep them visible in comparisons"
+ },
+ {
+  "slug": "count-each-agent-call-once-in-tree",
+  "draft": "Count each agent's own model and tool calls once across the agent tree, attributing sub-agent calls to their own invocation without dropping them. Keep operation counts apart from billed attempts and provider costs, retries included.",
+  "display_name": "Count calls and costs across the agent tree without dropping or doubling"
+ },
+ {
+  "slug": "assert-served-model",
+  "draft": "Where a required model identity matters, compare the response's reported model with the expected backend and block on a mismatch. Record requested, reported and unknown identity apart; a reported field is evidence, not proof.",
+  "display_name": "Check the reported model against a required identity"
  }
 ]
 ```
