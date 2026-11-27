@@ -39,3 +39,29 @@ Body caps simulated with scripts/store.Doc on the composed files: concepts/shape
 - prescribing-rose-over-clinic-session: Sources line (sources/web/jamanetwork-com-journals-jamainternalmedicine-fullarticle-1910546.md)
 - decisions-lean-against-the-previous: Sources line (sources/web/nber-org-papers-w22026.md)
 - reviewers-habituate-to-agent-prs: Sources line (notes/items/arxiv-org-abs-2606-22721.md; first)
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "shape-review-queue-for-reviewer-state",
+  "draft": "Order and size a review queue by consequences, urgency, dependencies and available capacity, keeping related work together and deferred work visible. Reviewer-state signals such as long sessions or approval streaks are clues for a closer look, not proof of impairment.",
+  "display_name": "Prioritize a review queue by consequences and capacity; treat reviewer-state signals as clues"
+ },
+ {
+  "slug": "rotate-and-audit-approval-streaks",
+  "draft": "One study recommends, untested, rotating reviewers, flagging long approval runs for a second look and showing reviewers their approval trend beside defect data; these are options where suitable, not rules.",
+  "display_name": "One study recommends, untested, rotating reviewers and auditing approval streaks"
+ },
+ {
+  "slug": "planted-dangerous-prompt-caught-rarely",
+  "draft": "In Anthropic's coding study, 1,053 paid testers who knew they were evaluated caught a planted dangerous permission prompt 13.6% of the time: about 17% for testers meeting it early, about 5% for those meeting it after 50+ prompts.",
+  "display_name": "In Anthropic's study of 1,053 paid testers who knew they were evaluated, a planted dangerous permission prompt was caught 13.6% of the time, less often when it came late"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 85e5c8ef; review/codex-review/review-surface-3-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the review-surface theme closeout only: the 3 statement drafts above, with their display names, and the 9 typed metadata entries in review/review-surface-3-metadata-2026-11-27.json, including the reviewers-habituate-to-agent-prs pooled-decile and no-within-session-fatigue qualification.
+- Direct edits with History (3; no direct record): shape-review-queue-for-reviewer-state, rotate-and-audit-approval-streaks, planted-dangerous-prompt-caught-rarely.
+- Refreshes: agent-boundaries/3 (reviewers-habituate-to-agent-prs item revision) and verification/8 (renamed review-surface/2 and /3 citations, review-only-the-anomalies and rotate-and-audit-approval-streaks item revisions). The review-surface/1 and /2 queues are unchanged. Cumulative review-surface queue: 12 direct drafts, 36 typed metadata entries across 22 files, two refreshes.
