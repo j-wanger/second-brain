@@ -36,3 +36,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - decision:harness-engineering/4: retry-only-on-the-cause
 - decision:harness-engineering/8: parallel-tasks-collide-in-shared-files
 Each listed agreed bundle includes an idea whose revision these candidates would change; re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented. With the earlier queue this makes decision:map/1, decision:map/2, decision:agent-boundaries/5, decision:agent-memory/5, decision:harness-engineering/4, decision:harness-engineering/8.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at dab66858; review/codex-review/verification-5-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the two drafts above (36 and 37 words) and the six metadata entries in review/verification-5-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct record intact until then): bind-check-to-hash. Unsigned (direct edit with History at the closeout): merge-gate-placement-by-merge-rate.
+- Bundle refreshes at the closeout: decision:agent-memory/5, decision:harness-engineering/4 and decision:harness-engineering/8 from verification/5; with map/1, map/2 and agent-boundaries/5 from earlier decisions, six in total.
