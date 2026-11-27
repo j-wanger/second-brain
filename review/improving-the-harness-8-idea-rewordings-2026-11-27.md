@@ -72,10 +72,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the theme closeout.
 
 ## long-prompt-worth-less-on-stronger-model (evidence; no direct record; evidence/long-prompt-worth-less-on-stronger-model.md)
-- Conflict: its statement generalizes from two models to models getting stronger.
+- Conflict: its statement attributes a causal prompt-only gain and generalizes to stronger models; the source compares two frameworks whose other differences confound attribution (notes/items/arxiv-org-abs-2604-02547.md).
 - Current (37 words): "A 16x longer system prompt changed tool choice but not validation effort; it was worth 4 pp for a newer model and about 20 pp for an older one, so prompt steering shrank as models got stronger."
-- Draft (32 words): "A 16x longer system prompt changed tool choice but not validation effort; it was worth 4 pp for a newer model and about 20 pp for an older one in that setting."
-- Display name: "A long system prompt mattered less for one newer model" (slug kept; current "A long system prompt mattered less for the stronger model")
+- Draft (39 words): "Between two frameworks, one with a 16x longer system prompt, tool choice differed but not validation effort; the gap was 4 pp for a newer model and about 20 pp for an older one, other framework differences confounding attribution."
+- Display name: "In one confounded framework comparison, a long prompt's gap was smaller for a newer model" (slug kept; current "A long system prompt mattered less for the stronger model")
 - Path: direct statement edit with History at the theme closeout.
 
 ## replayed-lessons-mostly-inert (evidence; no direct record; evidence/replayed-lessons-mostly-inert.md)
@@ -86,17 +86,17 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the theme closeout.
 
 ## per-guard-fire-and-precision (technique; no direct record; evidence/per-guard-fire-and-precision.md)
-- Conflict: its statement makes a guard that never fires a removal candidate; improving-the-harness/8 says silence while an aid is active may mean it works, and protected controls keep their own path. Attached to the idea outside the preread's 51.
+- Conflict: its statement makes a guard that never fires a removal candidate; improving-the-harness/8 says silence while an aid is active may mean it works, and protected controls keep their own path. Attached to the idea outside the preread's 51; held by the agreed verification/11 bundle (a new refresh). The body is at its cap, so the draft is 20 words.
 - Current (19 words): "Report fires and precision per guard; a guard never firing, or whose fires are overridden, is a removal candidate."
-- Draft (20 words): "Report fires and precision per guard; a never-firing or overridden guard is a review candidate; silence may mean it works."
-- Display name: unchanged ("Report each guard's fires and precision, not a bundle score")
+- Draft (20 words): "Per-guard fires and precision are diagnostics: no firing or overrides prompt review, not proof of no value, protected controls aside."
+- Display name: "Report each guard's fires and precision as a diagnostic" (slug kept; current "Report each guard's fires and precision, not a bundle score")
 - Path: direct statement edit with History at the theme closeout.
 
 ## searched-workflows-model-specific (evidence; no direct record; evidence/searched-workflows-model-specific.md)
 - Conflict: its statement generalizes one study's transfer loss to every searched workflow. Attached to the idea outside the preread's 51.
 - Current (29 words): "Workflows found by search with one executor model scored lower when run with a different executor, so a searched workflow is specific to the model it was found with."
-- Draft (29 words): "Workflows found by search with one executor model scored lower when run with a different executor in that study, so a searched workflow may not transfer to another model."
-- Display name: unchanged ("Workflows searched with one model scored lower on another")
+- Draft (32 words): "Workflows found by search with one executor model scored lower when run with a different executor in that study; those workflows did not transfer, while other harness changes have transferred across models."
+- Display name: "Workflows searched with one model scored lower on another in one study" (slug kept; current "Workflows searched with one model scored lower on another")
 - Path: direct statement edit with History at the theme closeout.
 
 ## Implementations annotation repair (typed entry; source notes unchanged)
@@ -115,14 +115,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | no-plugin-arm-flags-model-defaults | 58 | 62 | 150 |
 | prompt-compiled-from-model-profile | 51 | 51 | 150 |
 | replay-rule-absent-vs-present | 77 | 79 | 150 |
-| long-prompt-worth-less-on-stronger-model | 50 | 45 | 150 |
+| long-prompt-worth-less-on-stronger-model | 50 | 52 | 150 |
 | replayed-lessons-mostly-inert | 76 | 81 | 150 |
 | per-guard-fire-and-precision | 149 | 150 | 150 |
-| searched-workflows-model-specific | 45 | 45 | 150 |
+| searched-workflows-model-specific | 45 | 48 | 150 |
 
 ## Checked and left unchanged
 - Findings stated with their settings and limits (model, task and configuration effects in both directions, transfer across models, multi-agent and planning results, replay and engagement results); techniques not listed above describe one implementation; unchanged. planning-tool-helped-weak-model-only keeps its statement; its display name is corrected in the metadata file to include the cost reduction for stronger models.
-- Incoming relations: exceptions-retire-by-check, pull-status-not-pushed-nudges and record-harness-version fit the approved policy; consolidate-tools-by-task, dont-prescribe-the-investigation, gates-erode-redundant-safeguards and record-why-each-instruction-exists are revised in the metadata file. The dropped healthy-code-breaks-less and judge-harness-changes-on-weaker-models archives are not edited; their active evidence/ versions carry no relation to the idea.
+- Incoming relations: exceptions-retire-by-check, pull-status-not-pushed-nudges and record-harness-version fit the approved policy; consolidate-tools-by-task, dont-prescribe-the-investigation, gates-erode-redundant-safeguards and record-why-each-instruction-exists are revised in the metadata file. record-why-each-instruction-exists' relation to exceptions-retire-by-check (applied at the verification closeout) is also revised to enough rationale and applicable reconsideration conditions, its live value being the before value. The dropped healthy-code-breaks-less and judge-harness-changes-on-weaker-models archives are not edited; their active evidence/ versions carry no relation to the idea.
 - Inventory: the idea plus 56 items attached to it in any position = 1 idea, 47 findings (3 drafted), 9 techniques (9 drafted), plus the incoming record-why-each-instruction-exists (drafted, homed in context-engineering). Items attached to the idea but outside the 51 preread: fix-cards-raised-every-backbone, fresh-start-helped-weak-models, per-guard-fire-and-precision, prompt-cuts-reverse-on-hard-tasks, searched-workflows-model-specific, weak-model-ignored-loaded-prose; each checked by statement: per-guard-fire-and-precision and searched-workflows-model-specific are drafted, the others are stated with their settings and left unchanged.
 
 ## Summary table
@@ -138,14 +138,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | no-plugin-arm-flags-model-defaults | technique | no direct record | 30 | 34 | One checker flags possible model defaults with a no-instructions arm |
 | prompt-compiled-from-model-profile | technique | no direct record | 37 | 37 | One tool compiles prompt settings from a probed model profile |
 | replay-rule-absent-vs-present | technique | no direct record | 32 | 34 | One method tests a lesson by replaying its task with and without it |
-| long-prompt-worth-less-on-stronger-model | evidence | no direct record | 37 | 32 | A long system prompt mattered less for one newer model |
+| long-prompt-worth-less-on-stronger-model | evidence | no direct record | 37 | 39 | In one confounded framework comparison, a long prompt's gap was smaller for a newer model |
 | replayed-lessons-mostly-inert | evidence | no direct record | 32 | 37 | Most replayed lessons showed no outcome change on a newer model, two never triggered |
-| per-guard-fire-and-precision | technique | no direct record | 19 | 20 | unchanged |
-| searched-workflows-model-specific | evidence | no direct record | 29 | 29 | unchanged |
+| per-guard-fire-and-precision | technique | no direct record | 19 | 20 | Report each guard's fires and precision as a diagnostic |
+| searched-workflows-model-specific | evidence | no direct record | 29 | 32 | Workflows searched with one model scored lower on another in one study |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: decision:context-engineering/2 holds record-why-each-instruction-exists; decision:harness-engineering/3 holds dont-prescribe-the-investigation; decision:harness-engineering/5 holds consolidate-tools-by-task; decision:verification/11 holds per-guard-fire-and-precision. New refreshes: harness-engineering/5, verification/11; the others are already queued.
 - Citation-only text refresh: the title change updated the one citation in map/3, already queued for a title-citation refresh by improving-the-harness/5; that one refresh covers this change too.
 - Overlap with the improving-the-harness/1 to /7 queues: gates-erode-redundant-safeguards. No field here is queued by an earlier queue (gates-erode-redundant-safeguards' statement was checked and left unchanged under /5; no /5 field touches its relations), so every before value is the current live text and those queues stay byte-exact.
 - Earlier queues naming these items: consolidate-tools-by-task in review/harness-engineering-5-idea-rewordings-2026-11-26.md; consolidate-tools-by-task in review/harness-engineering-closeout-metadata-2026-11-26.json; dont-prescribe-the-investigation in review/harness-engineering-3-idea-rewordings-2026-11-26.md; dont-prescribe-the-investigation in review/harness-engineering-closeout-metadata-2026-11-26.json; record-why-each-instruction-exists in review/verification-11-idea-rewordings-2026-11-26.md; record-why-each-instruction-exists in review/verification-11-metadata-2026-11-26.json; scaffolding-expires-with-the-model in review/harness-engineering-closeout-metadata-2026-11-26.json; scaffolding-expires-with-the-model in review/verification-11-idea-rewordings-2026-11-26.md; scaffolding-expires-with-the-model in review/verification-11-metadata-2026-11-26.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
-- Counts: /8 has 14 drafts (1 signed, 13 direct) and 9 metadata entries. Cumulative improving-the-harness queue after /8: 94 drafts (13 signed, 81 direct), 63 metadata entries across 62 distinct fields, two historical Notes replacements, 15 refreshes.
+- Counts: /8 has 14 drafts (1 signed, 13 direct) and 10 metadata entries. Cumulative improving-the-harness queue after /8: 94 drafts (13 signed, 81 direct), 64 metadata entries across 63 distinct fields, two historical Notes replacements, 15 refreshes.
