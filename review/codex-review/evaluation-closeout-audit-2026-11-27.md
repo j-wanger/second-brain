@@ -1,0 +1,35 @@
+# Evaluation closeout independent audit
+
+Reviewer: Codex. PASS for content consistency, publication, delegated recording and current coverage, through 660b12c2. This does not establish runtime recovery, evaluation effectiveness or product benefit. No new browser-behaviour test or runtime experiment was run; scripts and the Atlas template were unchanged. Authority: the nine exact owner walkthrough answers, their independent review receipts, and sources/owner/2026-11-25-walkthrough-recording-authorization.md.
+
+## Content
+All 115 final statements, reviewed display names and 68 active typed metadata fields match evaluation-closeout-candidates-2026-11-27.json. Independently compared 126 files, with 125 item files changed; original source annotations and History preserved. Two accepted body-cap shortenings retain meaning: subset-stratified-by-past-outcome 39 words and underpowered-is-no-verdict 22. Earlier review queues remain as history.
+
+One of 69 originally queued metadata entries was excluded: own-benchmark-errors-flatter's relation belongs to its dropped archival concept, not the active evidence record. Both remain unchanged. Full-object repairs remove malformed null keys in judge-part-changes-by-whole-run relations and measure-oversight-in-deployment io. Relation selection distinguishes duplicate targets by type where required. Signed statements changed only through accepted proposals; all four READ records attached to revised items are preserved, without manufactured agreement.
+
+All nine Evaluation decision policies, checks and frontmatter remain exact to the reviewed /9 stamp. Open/History notes clarify that former pending references to other Evaluation decisions are historical, while remaining themes stay pending. Theme closeout repairs align attribution, real-case evidence, uncertain first-step labels, version provenance and historical project grades with the approved policies. The subset-rate qualifier and the process-finding qualifier remain. Full theme body unchanged after that review; pull status/History changes only. Eighteen cumulative delta blocks reconstruct exactly from da0191ad after both pulls. Final theme SHA-256 0104e50317e25682cdcc42c43870ce60ff737ab4e35b56177c2e353fd4d098b1.
+
+## Phase A
+Build 0f232db6a6f8dc6c5a43ac62ef5e00b021cab46b; site f89ac208; Atlas version 58 (1795794599-848b). Actual served SHA-256 d4bc917818be3facab382a9470e8372d686515fce3b86e8b8a72220df8d2fe31, with the exact local page contained in the readback. Same Atlas URL and publication capabilities retained.
+
+Run /Users/jwang/second-brain-lanes/evaluation-closeout-a; plan SHA-256 91c8fc978eedff9e708ba92c663a0009feba9d371fd7c074ae612f692c3bb07f. Actual complete before listings: 236 state, 54 proposals, byte-identical to snapshot 2026-11-26-8. All 28 served proposals matched reviewed before/after text and live signed records. Exact record shapes, existing versions and preserved originals checked.
+
+The service's 50-write limit required two atomic batches of 28 writes, with every proposal/state pair kept together. Both actual calls matched the approved plan ranges and version guards. After: 236 state, 82 proposals; exactly 28 state replacements and 28 accepted proposals added, every payload equal to plan and every other record byte-identical. The old repo-only f-assess proposal for judge-part-changes-by-whole-run remains in append-only history; the new approved wording retains its downstream-cost point.
+
+Pull 19686436 applied all 28 proposals. Snapshot 2026-11-27-1 and 25 changed signed display names committed in 28e6e371; three names stayed unchanged. Snapshot read_at initially contained an incorrect future time; corrected in ef9d64cf to the actual last export tool-result timestamp, 2026-11-27T15:52:17.988Z. No live payload needed changing. Snapshot payloads exactly match actual exports, with only 50 proven decision filenames normalized.
+
+## Phase B
+Build ef9d64cf48dfb6fc974cd453838ab2f5ef14667f; site fd7fb314; Atlas version 59 (1795794876-262f). Actual served SHA-256 c5a43a4570e11c498b7679699fa0d12f041b85e2a13dda9320c77086cde24b70, with the exact local page contained in the readback.
+
+Run /Users/jwang/second-brain-lanes/evaluation-closeout-b; plan SHA-256 8e4e1098735d90dce3103ed48859cbc5214e439aee3bed6baeae5295860d6db7. Actual complete before listings: 236 state, 82 proposals, exactly matching phase A. Independently regenerated all fourteen decision records from served DATA and matched local coverage, reviewed statements, item revisions and fingerprints. Nine new Evaluation bundles hold 177, 32, 315, 254, 634, 350, 437, 9 and 16 items respectively (2,224 unique). All nine audits pass.
+
+The actual atomic batch exactly matched all fifteen planned writes: nine new decisions, five existing bundles refreshed with unchanged policies, and the theme's full served body. Refreshes: agent-memory/1, agent-memory/3, context-engineering/4, harness-engineering/6 and map/1. Existing-version guards were checked against actual listings. After: 245 state, 82 proposals; exactly nine new and six replaced state records, every planned payload exact, every other state record and all proposals byte-identical. Pull a22d60e1; snapshot/checklist/reconciliation/delta commit 660b12c2. Snapshot 2026-11-27-2 matches actual export payloads, with only 59 proven decision filenames normalized. Its clock-recorded export time follows actual export completion.
+
+## Final checks
+- All 59 agreed decision bundles valid and current. All 2,224 Evaluation item revisions and placements current: 2,218 effectively agreed, five READ and one reworded.
+- READ exceptions: bound-eval-sandbox-by-information, judge-eval-by-signal-to-noise, judge-run-monitors-within-task, test-defenses-against-adaptive-attackers and zero-count-bounds-the-rate. Reworded: vary-noise-sources-across-repeats. All six explicit records unchanged; all twelve raw READ records across the full cache unchanged.
+- Complete agreement cache equals the prior cache plus exactly the planned state mutations: 236 records, 224 agreed and 12 read. No speculative or test signatures. The remaining thirteen decisions are not approved.
+- Root final lint actual exit 0: zero errors, 96 warnings, 340 live ideas, 8,468 evidence items, 19 hubs. Structural check: 72 files, 303 placements, 34 loose, three unhomed, zero errors. Diff check clean. No source code or template change.
+- Independent helpers: /tmp/verify-evaluation-closeout-content.py, /tmp/verify-evaluation-phase-a.py, /tmp/verify-evaluation-phase-b.py, /tmp/verify-evaluation-phase-after.py and /tmp/verify-evaluation-final.py. Tool evidence: /tmp/evaluation-phase-{a,b}-tool-evidence.json. Final output: /tmp/evaluation-final-root-check.txt and /tmp/evaluation-closeout-root-lint.txt. Durable snapshots, exact candidates and lane plans retain the compared payloads.
+
+Next: Improving the harness/1, unapproved. Its complete 596-word inline question is at /tmp/second-brain-improving1-pending-question.md and in improving-the-harness-1-preread-2026-11-27.json. Save the actual answer before implementation; do not infer approval from completion of Evaluation.
