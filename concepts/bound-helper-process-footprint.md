@@ -1,5 +1,5 @@
 ---
-name: Bound what helper processes started for an agent hold
+name: Bound what helper processes hold
 aliases: [language server memory management, helper process idle shutdown]
 kind: pattern
 parent: null
@@ -22,3 +22,4 @@ Helper processes an agent's tools start, such as language servers, keep holding 
 - 2026-11-24 b182: per-call-language-servers-cold-kotlin-missed attached as mixed from the pi-extensions repo study; statement unchanged
 - 2026-11-24 f-b181: verifier b181 (log 23293): the macOS no-ceiling clause split out of the KiroCrew Implementations line into its own bound line; statement unchanged
 - 2026-11-26 p: owner accepted proposal bound-helper-process-footprint@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-10-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

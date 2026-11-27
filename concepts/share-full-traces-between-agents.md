@@ -1,5 +1,5 @@
 ---
-name: Agents on one task share full traces, not just messages
+name: Give a receiving agent what its role needs
 aliases: [share full agent traces]
 kind: principle
 parent: null
@@ -85,3 +85,4 @@ When an agent helps with or takes over existing work, give it what its role need
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to single-writer-agents); relation why (to shared-work-view-carries-coordination)
 - 2026-11-26 p: owner accepted proposal share-full-traces-between-agents@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-11-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

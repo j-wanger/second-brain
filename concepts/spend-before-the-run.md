@@ -1,5 +1,5 @@
 ---
-name: Let a live run continue rather than kill and cold-restart it
+name: Choose continuation, reset or restart from evidence
 aliases: [continue over restart, no kill-and-restart]
 kind: principle
 parent: null
@@ -43,3 +43,4 @@ Decide whether a live run continues, resets or restarts from evidence of what ha
 - 2026-11-23 b181: refined with the Hermes Agent repo study; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to retry-only-on-the-cause); relation why (to limits-outside-the-agent); relation why (to match-compute-to-difficulty)
 - 2026-11-26 p: owner accepted proposal spend-before-the-run@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-4-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

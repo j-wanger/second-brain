@@ -1,5 +1,5 @@
 ---
-name: Answers that code reads go through a typed tool call
+name: Answers that drive software get a validated contract
 aliases: [verdict as a tool call, structured output over parsed prose]
 kind: pattern
 parent: deterministic-baseline-first
@@ -156,3 +156,4 @@ Use an explicit validated contract for model answers software acts on: suitable 
 - 2026-11-16 p: owner accepted proposal answers-code-reads-go-through-typed-tools@f-b87; statement replaced
 - 2026-11-23 b177: native-tool-calls-beat-text-actions (evidence+) attached from SimGlot; statement unchanged
 - 2026-11-26 p: owner accepted proposal answers-code-reads-go-through-typed-tools@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-2-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

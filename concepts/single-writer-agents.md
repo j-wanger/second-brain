@@ -1,5 +1,5 @@
 ---
-name: One agent writes; other agents only inform it
+name: Make responsibility for each change explicit
 aliases: [single-threaded writes, intelligence not actions, no parallel writers]
 kind: pattern
 parent: null
@@ -96,3 +96,4 @@ When several agents work on one task, make responsibility for each change explic
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deliver-messages-when-agent-idle); relation why (to share-full-traces-between-agents); relation why (to independent-verifier); relation why (to concurrent-agents-conflict-through-reads); relation why (to shared-work-view-carries-coordination)
 - 2026-11-26 p: owner accepted proposal single-writer-agents@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-7-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

@@ -1,5 +1,5 @@
 ---
-name: Parallel agent tasks in one repository collide at merge, in source and in shared bookkeeping files
+name: Parallel tasks collide at merge; coordinate shared files
 aliases: [concurrent agent pull requests, lane merge conflicts]
 kind: pattern
 parent: null
@@ -130,3 +130,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-23 b180: refined with gbrain's dropped autostash commit in a shared checkout (removal lens, note item 48); statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to note-what-the-record-lacks); relation why (to agent-per-working-copy)
 - 2026-11-26 p: owner accepted proposal parallel-tasks-collide-in-shared-files@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-8-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

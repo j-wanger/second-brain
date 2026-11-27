@@ -1,5 +1,5 @@
 ---
-name: Choose how to spend inference compute by task difficulty
+name: Spend inference compute by what earns its cost
 aliases: [compute-optimal test-time scaling, adaptive inference strategy]
 kind: tradeoff
 parent: null
@@ -57,3 +57,4 @@ The best way to spend extra inference compute (parallel samples, verifier search
 - 2026-11-16 p: owner accepted proposal match-compute-to-difficulty@b112; statement replaced
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to small-model-for-narrow-helpers); relation why (to spend-before-the-run); relation why (to coverage-then-selection)
 - 2026-11-26 p: owner accepted proposal match-compute-to-difficulty@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-6-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

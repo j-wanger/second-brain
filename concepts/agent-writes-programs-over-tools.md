@@ -1,5 +1,5 @@
 ---
-name: Let the agent write a small program over its tools each turn
+name: Let the agent script its tool calls when it helps
 aliases: [code as action, tool combinators, model out of the hot loop]
 kind: pattern
 parent: null
@@ -33,3 +33,4 @@ Let an agent combine tool calls in a small program or batch when that improves t
 - 2026-11-18 f-b138: langfuse__langfuse line removed (verifier b138, log 18855): the source demands one command per Bash call, which points away from combining calls in one program
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to tool-interface-is-context)
 - 2026-11-26 p: owner accepted proposal agent-writes-programs-over-tools@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-5-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

@@ -1,5 +1,5 @@
 ---
-name: Retry on the failure's cause, and only if the world has not moved
+name: Retry from the evidence, after rechecking the target
 aliases: [retry classification, superseded-run guard, self-inflicted retry loop]
 kind: principle
 parent: null
@@ -234,3 +234,4 @@ Base an automatic retry on the evidence, not a status word, and recheck the curr
 - 2026-11-24 b182: refined with the compound-engineering repo study; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to isolate-the-retry); relation why (to spend-before-the-run)
 - 2026-11-26 p: owner accepted proposal retry-only-on-the-cause@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-4-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

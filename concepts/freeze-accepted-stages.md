@@ -1,5 +1,5 @@
 ---
-name: Freeze each accepted stage so a retry redoes only the failing one
+name: Keep accepted stages so a retry redoes only what failed
 aliases: [checkpoint accepted work, stage checkpointing]
 kind: pattern
 parent: null
@@ -51,3 +51,4 @@ In a chained agent pipeline, check each stage when it finishes and keep it once 
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to fork-state-per-stage)
 - 2026-11-26 p: owner accepted proposal freeze-accepted-stages@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-4-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

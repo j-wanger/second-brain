@@ -1,5 +1,5 @@
 ---
-name: Offer a few task-shaped tools, not one per API endpoint
+name: Offer clear, task-shaped tools, not one per endpoint
 aliases: [fewer tools, consolidated tools, distinct tool purposes]
 kind: principle
 parent: tool-interface-is-context
@@ -63,3 +63,4 @@ Offer clear, task-shaped tools with the least powerful suitable capability, remo
 - 2026-11-24 b185: refined with Spotify's background-agent context-engineering post; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to scaffolding-expires-with-the-model)
 - 2026-11-26 p: owner accepted proposal consolidate-tools-by-task@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-5-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)

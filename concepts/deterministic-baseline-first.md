@@ -1,5 +1,5 @@
 ---
-name: "Deterministic first: code before model judgment"
+name: Choose code or a model by what the step needs
 aliases: [rule before LM, deterministic first]
 kind: principle
 parent: null
@@ -343,3 +343,4 @@ Use code for clear rules it performs reliably, and models for needed capability 
 - 2026-11-23 b177: shared-weight-expansion-still-below-plain (evidence+) attached from gbrain; statement unchanged
 - 2026-11-23 b180: gbrain Implementations line extended with its dropped prompt-only slug rule (removal lens, note item 49); statement unchanged
 - 2026-11-26 p: owner accepted proposal deterministic-baseline-first@he-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-1-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)
