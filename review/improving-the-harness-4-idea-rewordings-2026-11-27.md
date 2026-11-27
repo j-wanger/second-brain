@@ -18,7 +18,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## label-each-text-with-its-role (idea; no direct record; concepts/label-each-text-with-its-role.md)
 - Conflict: its statement attaches a role description to every text; improving-the-harness/4 makes role, origin and scope clear where it matters, with labels neither a universal format nor proof of enforcement, and no authority by label or placement.
 - Current (30 words): "When a model optimizes or reads several pieces of text, give each one a short description of its role, so the optimizer or agent knows what that text is for."
-- Draft (40 words): "When a model optimizes or reads several pieces of text, make each one's role, origin and scope clear where it matters, such as by a short role description; a label helps interpretation but neither grants authority nor enforces a boundary."
+- Draft (40 words): "When a model optimizes or reads several pieces of text, make each one's role, origin and scope clear where it matters, such as by a role description; a label may help interpretation but neither grants authority nor enforces a boundary."
 - Display name: "Make each optimized text's role and origin clear where it matters" (slug kept; current "Give each optimized text a stated role")
 - Path: direct statement edit with History at the theme closeout.
 
