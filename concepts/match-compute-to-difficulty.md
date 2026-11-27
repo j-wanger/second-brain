@@ -12,7 +12,7 @@ relations:
   - {to: spend-before-the-run, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea is about choosing continuation, reset or restart from evidence, this one about how extra inference compute is spent"}
   - {to: coverage-then-selection, type: overlaps, why: "shared: how extra inference compute pays; differs: this one picks the compute method by what earns its cost, that one splits any sampling gain into coverage and selection"}
 ---
-The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty on unseen tasks and choose per task.
+The best way to spend extra inference compute (parallel samples, verifier search, sequential revision) can depend on how hard the task is for that model. Use a fixed method or per-task choice by which earns its cost on representative work.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2408-03314.md: Snell et al. bin MATH questions by the base model's own pass rate and pick beam search, best-of-N or revision per bin, with the pick cross-validated
@@ -56,3 +56,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-18 c: thinking-can-eat-the-reply-cap demoted to technique thinking-can-eat-the-reply-cap, attached here ("For short structured calls, turn thinking off" is a narrower setting of match-compute-to-difficulty's choice of how much inference compute a call gets ("one fixed method wastes budget ... choose per task"), with a failure (empty reply) as its reason.)
 - 2026-11-16 p: owner accepted proposal match-compute-to-difficulty@b112; statement replaced
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to small-model-for-narrow-helpers); relation why (to spend-before-the-run); relation why (to coverage-then-selection)
+- 2026-11-26 p: owner accepted proposal match-compute-to-difficulty@he-walkthrough-2026-11-26; statement replaced

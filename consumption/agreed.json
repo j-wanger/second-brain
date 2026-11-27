@@ -40,14 +40,14 @@
   "statement": "Persistent state an agent both loads and writes lets one poisoned write act in later sessions. Every write path counts, including compaction summaries and skill creation; state that runs as code bypasses text defenses."
  },
  "agent-writes-programs-over-tools": {
-  "at": "2026-11-18T16:09:12.079Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop."
+  "statement": "Let an agent combine tool calls in a small program or batch when that improves the work, respecting dependencies and required inspection or authorization, keeping limits and stops effective, and preserving each call's failure or unknown outcome."
  },
  "answers-code-reads-go-through-typed-tools": {
-  "at": "2026-11-18T14:49:53.770Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "When code consumes an agent's short answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure."
+  "statement": "Use an explicit validated contract for model answers software acts on: suitable typed fields, structured output or constrained text. Check meaning, target and authority; neither valid formatting nor a keyword in prose establishes approval or completion."
  },
  "append-only-memory": {
   "at": "2026-11-18T14:49:20.365Z",
@@ -95,9 +95,9 @@
   "statement": "A guard working on input an attacker can shape bounds its own cost, with scans linear in input length, and pins the worst case in a test, since crafted input can stall the guard."
  },
  "bound-helper-process-footprint": {
-  "at": "2026-11-22T18:02:09.749Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "Helper processes an agent's tools start, such as language servers, keep holding memory and files after the agent moves on. Cap what each holds, close idle parts, and shut them down after inactivity, restarting on demand."
+  "statement": "Helper processes an agent's tools start, such as language servers, keep holding memory and files after the agent moves on. Bound what they hold, clean them up safely, and stop idle ones unless correctness, latency or cost justifies keeping them."
  },
  "build-on-the-surviving-parent": {
   "at": "2026-11-16T21:21:18.126Z",
@@ -155,9 +155,9 @@
   "statement": "Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts."
  },
  "consolidate-tools-by-task": {
-  "at": "2026-11-18T16:06:34.568Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools can distract the agent."
+  "statement": "Offer clear, task-shaped tools with the least powerful suitable capability, removing confusing duplicates where that helps but keeping alternatives that serve different needs; neither a fixed small count nor one tool per endpoint is the goal."
  },
  "content-keeps-its-trust-tier": {
   "at": "2026-11-16T21:25:14.116Z",
@@ -16306,9 +16306,9 @@
   "statement": "Anything derived, such as a note, summary or view, points back to its origin and never replaces it, so it can be checked and corrected later, not only when written."
  },
  "deterministic-baseline-first": {
-  "at": "2026-11-16T05:55:50.816Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step."
+  "statement": "Use code for clear rules it performs reliably, and models for needed capability or worthwhile benefit. Compare simpler adequate alternatives proportionately on quality and total costs; put reliable useful checks before costly work."
  },
  "drop-stale-before-exposure": {
   "at": "2026-11-18T14:49:42.918Z",
@@ -16376,9 +16376,9 @@
   "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another."
  },
  "freeze-accepted-stages": {
-  "at": "2026-11-16T21:12:54.720Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing."
+  "statement": "In a chained agent pipeline, check each stage when it finishes and keep it once accepted, so a retry redoes only what failed; reopen an accepted stage when its requirements, inputs, dependencies or environment change."
  },
  "freeze-memory-before-scoring": {
   "at": "2026-11-16T05:57:10.545Z",
@@ -16576,9 +16576,9 @@
   "statement": "When many variants are compared, in one round, across rounds, or by rechecking each until it looks good, chance wins add up, so the best looks better than it is. A test sized for one comparison does not cover this."
  },
  "match-compute-to-difficulty": {
-  "at": "2026-11-18T14:49:57.330Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty on unseen tasks and choose per task."
+  "statement": "The best way to spend extra inference compute (parallel samples, verifier search, sequential revision) can depend on how hard the task is for that model. Use a fixed method or per-task choice by which earns its cost on representative work."
  },
  "measure-checker-on-a-panel": {
   "at": "2026-11-16T21:22:53.866Z",
@@ -16641,9 +16641,9 @@
   "statement": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test."
  },
  "parallel-tasks-collide-in-shared-files": {
-  "at": "2026-11-17T00:18:58.604Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result."
+  "statement": "When agents work on separate tasks in one repository at once, their changes often conflict at merge, in source and in shared bookkeeping files. Decide what generated files to commit by need, coordinate their updates, and check the combined result."
  },
  "passing-code-still-erodes": {
   "at": "2026-11-16T20:54:55.600Z",
@@ -16761,9 +16761,9 @@
   "statement": "Most agents follow rules that add a step (verify, disclose) far more readily than restraint rules that undo their work (refuse, withdraw, hand off). Text moves restraint unevenly across models; hold it with a missing permission or a refusing tool."
  },
  "retry-only-on-the-cause": {
-  "at": "2026-11-17T12:17:06.906Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop."
+  "statement": "Base an automatic retry on the evidence, not a status word, and recheck the current target first. Keep an unknown cause labelled unknown; a bounded, safe, informative diagnostic retry may help, but never repeat an unchanged deterministic failure blindly."
  },
  "return-what-the-agent-would-forget": {
   "at": "2026-11-18T16:25:58.312Z",
@@ -16856,14 +16856,14 @@
   "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes."
  },
  "share-full-traces-between-agents": {
-  "at": "2026-11-18T14:49:36.111Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out."
+  "statement": "When an agent helps with or takes over existing work, give it what its role needs: relevant decisions, status, blockers and a path to the originals. A brief, summary, excerpts or full trace can serve if meaning and force survive."
  },
  "single-writer-agents": {
-  "at": "2026-11-16T21:08:47.008Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results."
+  "statement": "When several agents work on one task, make responsibility for each change explicit: one active writer per shared part is a useful default, while others inform it. Concurrent changes need coordination preventing unintended overwrites and stale acceptance."
  },
  "small-always-loaded-layer": {
   "at": "2026-11-18T14:49:07.487Z",
@@ -16891,9 +16891,9 @@
   "statement": "Before an action that discards current work, such as a restore that resets the branch and cleans files, save a checkpoint of the current state first, so the action itself can be undone."
  },
  "spend-before-the-run": {
-  "at": "2026-11-16T21:25:43.539Z",
+  "at": "2026-11-27T00:10:52.197Z",
   "state": "agreed",
-  "statement": "Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget."
+  "statement": "Decide whether a live run continues, resets or restarts from evidence of what happened, its valid state and cost, within the hard cap. A prediction alone does not prove restarting helps; a cold restart can lose useful exploration and budget."
  },
  "state-precedence-between-instruction-files": {
   "at": "2026-11-18T14:49:44.448Z",

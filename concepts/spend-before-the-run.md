@@ -11,7 +11,7 @@ relations:
   - {to: limits-outside-the-agent, type: bounds, why: "a hard cap still holds; this says a prediction alone does not prove restarting helps inside that cap"}
   - {to: match-compute-to-difficulty, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea chooses how extra inference compute is spent by what earns its cost"}
 ---
-Do not stop a live run on a predicted failure to cold-restart it; within a hard cap, let it continue or recover with its state kept. A cold restart discards the exploration done and gets only the leftover budget.
+Decide whether a live run continues, resets or restarts from evidence of what happened, its valid state and cost, within the hard cap. A prediction alone does not prove restarting helps; a cold restart can lose useful exploration and budget.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-35971.md: plain continuation is compared with learned and matched-random kill-and-restart under a shared token cap; the authors point to state-preserving recovery (keeping edits and test output) as what works (unmeasured)
@@ -42,3 +42,4 @@ Do not stop a live run on a predicted failure to cold-restart it; within a hard 
 - 2026-11-17 f-b118: pi-subagent-manager repo line removed (verifier b118: the b14 note line already records the same report-only timeouts); statement unchanged
 - 2026-11-23 b181: refined with the Hermes Agent repo study; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to retry-only-on-the-cause); relation why (to limits-outside-the-agent); relation why (to match-compute-to-difficulty)
+- 2026-11-26 p: owner accepted proposal spend-before-the-run@he-walkthrough-2026-11-26; statement replaced

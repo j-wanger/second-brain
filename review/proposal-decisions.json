@@ -1,7 +1,17 @@
 {
+ "agent-writes-programs-over-tools@he-walkthrough-2026-11-26": {
+  "after": "Let an agent combine tool calls in a small program or batch when that improves the work, respecting dependencies and required inspection or authorization, keeping limits and stops effective, and preserving each call's failure or unknown outcome.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
  "answers-code-reads-go-through-typed-tools@f-b87": {
   "after": "When code consumes an agent's short answer (a verdict, a question with options), take it through a tool call with typed fields instead of parsing a text format. Text formats drift: extra sentences, dropped options, abandoned structure.",
   "at": "2026-11-18T14:49:53.770Z",
+  "decision": "accepted"
+ },
+ "answers-code-reads-go-through-typed-tools@he-walkthrough-2026-11-26": {
+  "after": "Use an explicit validated contract for model answers software acts on: suitable typed fields, structured output or constrained text. Check meaning, target and authority; neither valid formatting nor a keyword in prose establishes approval or completion.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "append-only-memory@f-b92": {
@@ -9,9 +19,24 @@
   "at": "2026-11-18T14:49:20.365Z",
   "decision": "accepted"
  },
+ "bound-helper-process-footprint@he-walkthrough-2026-11-26": {
+  "after": "Helper processes an agent's tools start, such as language servers, keep holding memory and files after the agent moves on. Bound what they hold, clean them up safely, and stop idle ones unless correctness, latency or cost justifies keeping them.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
  "build-on-what-the-workspace-holds@f-b52": {
   "after": "When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.",
   "at": "2026-11-18T14:49:34.546Z",
+  "decision": "accepted"
+ },
+ "consolidate-tools-by-task@he-walkthrough-2026-11-26": {
+  "after": "Offer clear, task-shaped tools with the least powerful suitable capability, removing confusing duplicates where that helps but keeping alternatives that serve different needs; neither a fixed small count nor one tool per endpoint is the goal.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
+ "deterministic-baseline-first@he-walkthrough-2026-11-26": {
+  "after": "Use code for clear rules it performs reliably, and models for needed capability or worthwhile benefit. Compare simpler adequate alternatives proportionately on quality and total costs; put reliable useful checks before costly work.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "drop-stale-before-exposure@f-b52": {
@@ -22,6 +47,11 @@
  "fixed-boundary-over-approvals@b25": {
   "after": "Replace per-action human approval with a fixed boundary the agent runs freely inside: people asked to approve often stop reading, while a boundary can contain even a successful injection. It needs both filesystem and network limits.",
   "at": "2026-11-17T00:16:56.579Z",
+  "decision": "accepted"
+ },
+ "freeze-accepted-stages@he-walkthrough-2026-11-26": {
+  "after": "In a chained agent pipeline, check each stage when it finishes and keep it once accepted, so a retry redoes only what failed; reopen an accepted stage when its requirements, inputs, dependencies or environment change.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "hybrid-retrieval@b102": {
@@ -49,9 +79,19 @@
   "at": "2026-11-18T14:49:57.330Z",
   "decision": "accepted"
  },
+ "match-compute-to-difficulty@he-walkthrough-2026-11-26": {
+  "after": "The best way to spend extra inference compute (parallel samples, verifier search, sequential revision) can depend on how hard the task is for that model. Use a fixed method or per-task choice by which earns its cost on representative work.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
  "own-unchecked-output-compounds@b52": {
   "after": "An agent that conditions on its own earlier output before anything has checked it can carry that output's errors into later work. An outside check with one repair round cut the compounding in a controlled test.",
   "at": "2026-11-18T14:49:49.902Z",
+  "decision": "accepted"
+ },
+ "parallel-tasks-collide-in-shared-files@he-walkthrough-2026-11-26": {
+  "after": "When agents work on separate tasks in one repository at once, their changes often conflict at merge, in source and in shared bookkeeping files. Decide what generated files to commit by need, coordinate their updates, and check the combined result.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "promote-loosely-select-at-the-end@f-b56": {
@@ -84,9 +124,24 @@
   "at": "2026-11-18T14:44:32.260Z",
   "decision": "accepted"
  },
+ "retry-only-on-the-cause@he-walkthrough-2026-11-26": {
+  "after": "Base an automatic retry on the evidence, not a status word, and recheck the current target first. Keep an unknown cause labelled unknown; a bounded, safe, informative diagnostic retry may help, but never repeat an unchanged deterministic failure blindly.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
  "share-full-traces-between-agents@b59": {
   "after": "When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.",
   "at": "2026-11-18T14:49:36.111Z",
+  "decision": "accepted"
+ },
+ "share-full-traces-between-agents@he-walkthrough-2026-11-26": {
+  "after": "When an agent helps with or takes over existing work, give it what its role needs: relevant decisions, status, blockers and a path to the originals. A brief, summary, excerpts or full trace can serve if meaning and force survive.",
+  "at": "2026-11-27T00:10:52.197Z",
+  "decision": "accepted"
+ },
+ "single-writer-agents@he-walkthrough-2026-11-26": {
+  "after": "When several agents work on one task, make responsibility for each change explicit: one active writer per shared part is a useful default, while others inform it. Concurrent changes need coordination preventing unintended overwrites and stale acceptance.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "small-always-loaded-layer@b130": {
@@ -97,6 +152,11 @@
  "small-gaps-need-intervals@f-fix-b123": {
   "after": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.",
   "at": "2026-11-18T14:49:29.404Z",
+  "decision": "accepted"
+ },
+ "spend-before-the-run@he-walkthrough-2026-11-26": {
+  "after": "Decide whether a live run continues, resets or restarts from evidence of what happened, its valid state and cost, within the hard cap. A prediction alone does not prove restarting helps; a cold restart can lose useful exploration and budget.",
+  "at": "2026-11-27T00:10:52.197Z",
   "decision": "accepted"
  },
  "state-precedence-between-instruction-files@b52": {

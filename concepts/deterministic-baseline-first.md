@@ -8,7 +8,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
 relations: []
 ---
-Where code can do a step, use code rather than model judgment. Build the rule-based version first and add a model call only if it beats that baseline; where both run, cheap code checks gate the paid model step.
+Use code for clear rules it performs reliably, and models for needed capability or worthwhile benefit. Compare simpler adequate alternatives proportionately on quality and total costs; put reliable useful checks before costly work.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2409-07429.md: AWM rule-based workflow induction (dedupe by action sequence) nearly tied LM induction on one benchmark
@@ -342,3 +342,4 @@ Where code can do a step, use code rather than model judgment. Build the rule-ba
 - 2026-11-18 f-old: testdesiderata tail gloss regains its limit (rules are proxies that can punish legitimate tests) and '(unmeasured)'; earendil tail gloss regains its reason (judges' random-looking scores, preferences flipped under renaming) and '(unmeasured)' (verifier b12, logs 1151 and 1227; cut again by an f-b15 trim); statement unchanged
 - 2026-11-23 b177: shared-weight-expansion-still-below-plain (evidence+) attached from gbrain; statement unchanged
 - 2026-11-23 b180: gbrain Implementations line extended with its dropped prompt-only slug rule (removal lens, note item 49); statement unchanged
+- 2026-11-26 p: owner accepted proposal deterministic-baseline-first@he-walkthrough-2026-11-26; statement replaced

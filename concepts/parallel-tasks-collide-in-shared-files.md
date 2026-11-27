@@ -15,7 +15,7 @@ relations:
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: agents working at once leave a combined result no one checked; differs: this one is textual merge conflicts in a repository, that one read dependencies on live shared state"}
   - {to: agent-per-working-copy, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: this one says their results still conflict at merge, that one fits isolation to the work, with separate copies where they help"}
 ---
-When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
+When agents work on separate tasks in one repository at once, their changes often conflict at merge, in source and in shared bookkeeping files. Decide what generated files to commit by need, coordinate their updates, and check the combined result.
 
 ## Implementations
 - bound: notes/items/nx-dev-docs-concepts-sync-generators.md: commit a derived file when a foreign tool reads it from disk; generate on read only when your own tools read it
@@ -129,3 +129,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b180: refined with gbrain's dropped autostash commit in a shared checkout (removal lens, note item 48); statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to note-what-the-record-lacks); relation why (to agent-per-working-copy)
+- 2026-11-26 p: owner accepted proposal parallel-tasks-collide-in-shared-files@he-walkthrough-2026-11-26; statement replaced

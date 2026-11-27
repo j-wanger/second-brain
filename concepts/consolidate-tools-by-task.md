@@ -10,7 +10,7 @@ hubs:
 relations:
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: removing tools can help; differs: that one removes aids a stronger model outgrew, this one removes confusing duplicates while keeping alternatives that serve different needs"}
 ---
-Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools can distract the agent.
+Offer clear, task-shaped tools with the least powerful suitable capability, removing confusing duplicates where that helps but keeping alternatives that serve different needs; neither a fixed small count nor one tool per endpoint is the goal.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2403-17134.md: RepairAgent shows a different small tool list per phase (understand 3, collect 7, fix 5), because a free GPT-3.5 agent "frequently got lost in aimless exploration"
@@ -62,3 +62,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-24 b185: refined with Spotify's background-agent context-engineering post; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to scaffolding-expires-with-the-model)
+- 2026-11-26 p: owner accepted proposal consolidate-tools-by-task@he-walkthrough-2026-11-26; statement replaced

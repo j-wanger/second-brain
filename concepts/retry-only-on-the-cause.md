@@ -13,7 +13,7 @@ relations:
   - {to: limits-outside-the-agent, type: bounds, why: "a retry budget caps a loop that causes its own failures but does not fix it"}
   - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about choosing continuation, reset or restart from evidence"}
 ---
-An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop.
+Base an automatic retry on the evidence, not a status word, and recheck the current target first. Keep an unknown cause labelled unknown; a bounded, safe, informative diagnostic retry may help, but never repeat an unchanged deterministic failure blindly.
 
 ## Implementations
 
@@ -233,3 +233,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 c: generic-continue-prompts-do-not-rescue demoted to finding generic-continue-prompts-do-not-rescue, attached here ("A generic 'please continue' prompt ... marks a run that is failing; it does not rescue it" is an observed result from one transcript analysis; it supports retry-only-on-the-cause's "classifies the failure from the evidence" against cause-blind nudges.)
 - 2026-11-24 b182: refined with the compound-engineering repo study; statement unchanged
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to isolate-the-retry); relation why (to spend-before-the-run)
+- 2026-11-26 p: owner accepted proposal retry-only-on-the-cause@he-walkthrough-2026-11-26; statement replaced

@@ -10,7 +10,7 @@ relations:
   - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one carries what the receiving role needs, that one makes responsibility for each change explicit"}
   - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's relevant work; differs: that one gives parallel writers a current view, this one carries what a receiving role needs in sequence"}
 ---
-When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.
+When an agent helps with or takes over existing work, give it what its role needs: relevant decisions, status, blockers and a path to the originals. A brief, summary, excerpts or full trace can serve if meaning and force survive.
 
 ## Implementations
 - bound: notes/items/cognition-ai-blog-dont-build-multi-agents.md: the same vendor's follow-up reports its reviewer works best with a clean context that reads only the diff, against sharing full traces
@@ -84,3 +84,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-16 p: owner accepted proposal share-full-traces-between-agents@b59; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to single-writer-agents); relation why (to shared-work-view-carries-coordination)
+- 2026-11-26 p: owner accepted proposal share-full-traces-between-agents@he-walkthrough-2026-11-26; statement replaced

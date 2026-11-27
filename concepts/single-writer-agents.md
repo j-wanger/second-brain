@@ -14,7 +14,7 @@ relations:
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: concurrent writers break each other's assumptions; differs: this one makes responsibility for each change explicit, that one tracks what each writer read"}
   - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: this one makes responsibility for each change explicit, that one gives writers a current view of each other's work"}
 ---
-When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
+When several agents work on one task, make responsibility for each change explicit: one active writer per shared part is a useful default, while others inform it. Concurrent changes need coordination preventing unintended overwrites and stale acceptance.
 
 ## Implementations
 - bound: notes/items/anthropic-com-engineering-building-c-compiler.md: 16 parallel writers with lock files and standing roles (dedupe, speed, design critique, docs) built a compiler, yet on one shared bug they overwrote each other (unmeasured)
@@ -95,3 +95,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-18 f-assess: subagent-gains-only-on-longest-tasks and parallel-writers-built-a-compiler (evidence-) attached (assessment item 6): parallel writers paid off on the longest tasks and on split work; statement unchanged, rewording proposed
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deliver-messages-when-agent-idle); relation why (to share-full-traces-between-agents); relation why (to independent-verifier); relation why (to concurrent-agents-conflict-through-reads); relation why (to shared-work-view-carries-coordination)
+- 2026-11-26 p: owner accepted proposal single-writer-agents@he-walkthrough-2026-11-26; statement replaced

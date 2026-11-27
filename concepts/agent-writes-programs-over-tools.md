@@ -10,7 +10,7 @@ hubs:
 relations:
   - {to: tool-interface-is-context, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: this one lets the agent combine calls in a program or batch when that helps"}
 ---
-Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop.
+Let an agent combine tool calls in a small program or batch when that improves the work, respecting dependencies and required inspection or authorization, keeping limits and stops effective, and preserving each call's failure or unknown outcome.
 
 ## Implementations
 - sources/repos/BoundaryML__baml.md: proposes giving the agent combinators over tools (sequence, forEach, bind) so it emits a small program per turn instead of one call per loop iteration (unmeasured)
@@ -32,3 +32,4 @@ Let an agent write and run a small program over its tools each turn, sequencing,
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 f-b138: langfuse__langfuse line removed (verifier b138, log 18855): the source demands one command per Bash call, which points away from combining calls in one program
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to tool-interface-is-context)
+- 2026-11-26 p: owner accepted proposal agent-writes-programs-over-tools@he-walkthrough-2026-11-26; statement replaced
