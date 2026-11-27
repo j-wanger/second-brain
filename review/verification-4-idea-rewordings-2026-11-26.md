@@ -66,3 +66,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to nine entries).
+
+## Closeout queue (reviewer-accepted 2026-11-26 at f5f04478; review/codex-review/verification-4-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the six drafts above (37, 39, 37, 39, 36 and 37 words) and the 12 metadata entries in review/verification-4-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct records intact until then): grade-by-world-evidence, grader-surfaces-uncertainty, quote-bound-judgment. Unsigned (direct edits with History at the closeout): records-out-of-the-agents-reach, run-the-change-to-verify, vary-what-should-not-matter-to-a-judge. select-changes-with-the-deployed-agent: relation reason only; its READ record and statement untouched.
+- No bundle refresh from verification/4; the queued refreshes remain map/1, map/2 and agent-boundaries/5.
