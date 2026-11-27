@@ -44,17 +44,22 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct edit with History at the theme closeout.
 
 ## Compatible, unchanged
-- grade-by-world-evidence's io.output (pass, fail or unclear) and its relations to select-changes-with-the-deployed-agent and grader-surfaces-uncertainty; records-out-of-the-agents-reach's relations; run-the-change-to-verify's relation to union-of-checkers-catches-more; vary-what-should-not-matter-to-a-judge's relations; and the incoming relations listed in the reading (including guard-fails-closed and check-the-scoring-instrument, whose own subjects are a guard and scoring code) are descriptive and compatible.
+- grade-by-world-evidence's io.output (pass, fail or unclear); records-out-of-the-agents-reach's and the other ideas' remaining relations; vary-what-should-not-matter-to-a-judge's relation to measure-checker-on-a-panel; and the incoming relations listed in the reading (including guard-fails-closed and check-the-scoring-instrument, whose own subjects are a guard and scoring code) are descriptive and compatible.
+- select-changes-with-the-deployed-agent has a direct READ record; only its relation reason is a metadata candidate, and its statement and record are untouched.
 
-## Metadata inventory (exact before and after, each before string verified once in its file)
+## Metadata inventory (exact before and after, each before string verified once in its file; repaired on review 2026-11-26)
 
 | idea | field | before | after |
 |---|---|---|---|
-| grade-by-world-evidence | io.operation | check external side effects first, then command strings, then phrase matching as a last fallback | check the relevant state and effects, using commands run and the agent's words as leads, not proof |
-| run-the-change-to-verify | relation why (to grade-by-world-evidence) | this one says a reader of code cannot see runtime behaviour at all | this one says reading code alone cannot show all runtime behaviour |
-| grader-surfaces-uncertainty | relation why (to guard-fails-closed) | a broken setup must fail loudly, not fall back to a pass | a broken setup must be surfaced loudly, not fall back to a pass |
-| grader-surfaces-uncertainty | relation why (to check-the-scoring-instrument) | a broken setup must fail loudly, not fall back; differs: that one covers | a broken setup must be surfaced loudly, not fall back; differs: that one covers |
-| quote-bound-judgment | relation why (to deterministic-baseline-first) | code verifies the quotes and computes ordering verdicts; the model only finds evidence | code confirms citations resolve and computes ordering verdicts; whether evidence supports the conclusion is still checked |
+| grade-by-world-evidence | io.operation | check external side effects first, then command strings, then phrase matching as a last fallback | use evidence suited to the claim, distinguishing what the agent reports, the actions recorded and the effects verified |
+| grade-by-world-evidence | relation why (to grader-surfaces-uncertainty) | what the evidence ladder cannot settle is marked unclear | what the evidence cannot settle is marked unclear |
+| grade-by-world-evidence | relation why (to select-changes-with-the-deployed-agent) | running a change with the deployed agent is world evidence; a judge reading the log is a report | running a change with the deployed agent yields execution records that can support a judgment; the judge's conclusion stays a claim to check |
+| select-changes-with-the-deployed-agent | relation why (to grade-by-world-evidence) | running the change is the world evidence; a judge reading the log is a report | running the change yields execution records that can support a judgment; the judge's conclusion stays a claim to check |
+| records-out-of-the-agents-reach | relation why (to agent-writable-state-is-attack-surface) | a file the agent can write cannot be trusted | a file the agent can write is not independent assurance, though it stays inspectable as an attributed artifact |
+| records-out-of-the-agents-reach | relation why (to guard-the-boundary-out-of-reach) | holds only where the actor cannot reach or switch it off | holds only where the actor cannot alter, tamper with or switch it off |
+| run-the-change-to-verify | relation why (to grade-by-world-evidence) | shared: judge by what happens, not by what is said; differs: that one ranks evidence against an agent's report, this one says a reader of code cannot see runtime behaviour at all | shared: judge by evidence suited to the claim, not by what is said; differs: that one covers verdicts generally, this one says reading code alone cannot show all runtime behaviour |
+| run-the-change-to-verify | relation why (to union-of-checkers-catches-more) | another static reader of the same kind adds little | another static reader of the same kind adds only what its measured contribution shows |
+| vary-what-should-not-matter-to-a-judge | relation why (to independent-verifier) | this one controls every cue unrelated to correctness, including order and length | this one probes cues unrelated to correctness, such as order and length, in proportion to risk |
 
 ## Bundle refreshes at the closeout
-- None: no agreed decision bundle includes these ideas.
+- None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to nine entries).
