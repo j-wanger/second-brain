@@ -19,14 +19,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement says judge the result on tests the loop never saw; verification/7 keeps acceptance broader than the repair target (review, regression suite, properties, fresh cases or held-out tests), with hidden tests not mandatory for every task.
 - Current (39 words): "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw."
 - Draft (37 words): "Applied to the stop rule: a loop that revises work until a given test passes can fit that test while missing requirements or regressions. Accept on the intended outcome, beyond the repair target, with the required independence."
-- Display name: kept.
+- Display name: "A repair loop can overfit its check" (slug kept; current "A loop that revises until its test passes fits that test").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## self-correction-needs-external-signal (signed 2026-11-16T03:46:21.946Z)
 - Conflict: its statement makes an outside check decide what the agent learns from and says that without one it gets worse, a universal mechanism; verification/7 grounds claimed verified improvements in checked evidence, keeps useful failed attempts and partial findings with their status, and keeps the required independent acceptance.
 - Current (39 words): "When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons."
 - Draft (32 words): "When an agent revises or learns from its own runs, ground any claimed verified improvement in checked evidence. Keep useful failures and hypotheses labelled with their status; required independent acceptance still applies."
-- Display name: kept.
+- Display name: "Claimed self-improvements rest on checked evidence" (slug kept; current "Self-correction needs an external signal").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## revise-self-tests-or-code (unsigned; no direct record, not covered by any agreed bundle)
