@@ -43,6 +43,20 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: unchanged ("Generate synthetic eval inputs from dimension tuples, then phrase them").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
+## activation-code-proves-read (technique; no direct record)
+- Conflict: its name and statement say a returned code proves the body was read and shows the right body was in context; evaluation/1 treats an activation message or copied identifier as a clue, not proof that the agent received the full text or used it correctly.
+- Current (28 words): "Plant a random activation code in each instruction body and require the task answer to include it, so a correct answer shows the right body was in context."
+- Draft (39 words): "Plant a random activation code in each instruction body and require the task answer to include it. A returned code is a clue that the marker was available, not proof the full body was delivered, read or correctly used."
+- Display name: "A returned activation code shows the marker reached the agent" (slug kept; current "A planted activation code proves the body was read").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## final-context-only-from-read-files (technique; no direct record)
+- Conflict: its statement gives one source benchmark's contract (at least 3 reads, unread final files rejected) as a general imperative; evaluation/1 separates finding, receiving and using information and treats a file-open event as possibly partial delivery, not proof the needed text arrived.
+- Current (39 words): "Refuse the agent's final action until it has read at least 3 files, and reject any final file it never read, moving it to a separate suggested-unread list, so the answer context is a subset of what was read."
+- Draft (37 words): "In one source benchmark's contract, the agent's final action waits until it has read at least 3 files, and an unread final file moves to a suggested-unread list. Reads show access, not that needed text was delivered."
+- Display name: "One benchmark limits the final answer to files the agent read" (slug kept; current "The final answer may cite only files the agent read").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
 ## approved-observation-to-regression-case (technique; no direct record)
 - Conflict: its statement makes a user's approval of each observation the condition for a regression case; evaluation/1 lets capture, drafting and maintenance proceed within existing authority, with no owner approval for every case, while keeping uncertain observations as candidates.
 - Current (27 words): "Capture real skill use as observations and turn each into a candidate regression case, written only after the user approves the specific observation and the shown candidate."
@@ -59,12 +73,15 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | bad-runs-become-regression-cases | principle | no direct record | 21 | 39 | Turn confirmed bad runs into regression cases |
 | structured-synthetic-eval-inputs | principle | no direct record | 31 | 29 | Build synthetic eval inputs over chosen dimensions |
 | two-step-synthetic-inputs | technique | no direct record | 34 | 32 | unchanged |
+| activation-code-proves-read | technique | no direct record | 28 | 39 | A returned activation code shows the marker reached the agent |
+| final-context-only-from-read-files | technique | no direct record | 39 | 37 | One benchmark limits the final answer to files the agent read |
 | approved-observation-to-regression-case | technique | no direct record | 27 | 39 | Real use becomes a regression case once confirmed |
 
 ## Flagged, not drafted
 - Implementation lines quoting sources (e.g. error-analysis-before-evaluators' hook-bypass and push-protection lines, label-first-unrecoverable-step's fixed-category benchmarks) report what sources do; they are not rewritten.
 - Aliases "failure taxonomy" (error-analysis-before-evaluators) and "root-cause localization" (label-first-unrecoverable-step) name search terms, not requirements; kept.
-- The other 16 attached techniques are options conditional under evaluation/1, not mandates; their statements do not conflict (final-context-only-from-read-files and activation-code-proves-read describe specific harness designs; cannot-determine-over-speculative-cause and failure-record-with-rejected-label already allow an unknown cause).
+- Scope: evaluation/1's bundle holds 177 items (5 ideas, 101 techniques, 71 evidence); the reviewer's preread targeted 46 of them (the 5 ideas, 18 techniques and 23 evidence items). This inventory reads all 5 ideas, the 18 targeted techniques and the incoming relations of the 5 ideas; the other 83 techniques and 48 evidence items were not read for this inventory.
+- The other 14 techniques in the targeted preread are options conditional under evaluation/1, not mandates, and their statements were read without a conflict found (cannot-determine-over-speculative-cause and failure-record-with-rejected-label already allow an unknown cause).
 - grow-the-harness-from-agent-asks is homed in improving-the-harness/1 (pending); only its relation text toward error-analysis-before-evaluators is queued, its statement and that decision's policy untouched.
 
 ## Bundle impacts (agreed decision records whose bundle holds a changed item)
@@ -102,6 +119,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
   "slug": "two-step-synthetic-inputs",
   "draft": "One optional recipe for synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Its source claims, unmeasured, that one-step generation repeats phrasing.",
   "display_name": null
+ },
+ {
+  "slug": "activation-code-proves-read",
+  "draft": "Plant a random activation code in each instruction body and require the task answer to include it. A returned code is a clue that the marker was available, not proof the full body was delivered, read or correctly used.",
+  "display_name": "A returned activation code shows the marker reached the agent"
+ },
+ {
+  "slug": "final-context-only-from-read-files",
+  "draft": "In one source benchmark's contract, the agent's final action waits until it has read at least 3 files, and an unread final file moves to a suggested-unread list. Reads show access, not that needed text was delivered.",
+  "display_name": "One benchmark limits the final answer to files the agent read"
  },
  {
   "slug": "approved-observation-to-regression-case",
