@@ -2,7 +2,7 @@
 name: Review surface
 status: proposed
 ---
-How agent work is presented to the person overseeing it: what a person sees to make an informed review or approval, what a reviewer sees first and how they reach more detail, how a review queue is prioritized and kept manageable, how a running agent reports its state, and how a review surface is tested (by reviewers' accuracy on planted errors). Reading not yet written.
+How agent work is presented to the person overseeing it: what a person sees to make an informed review or approval, what a reviewer sees first and how they reach more detail, how a review queue is prioritized and kept manageable, how an agent keeps a person informed while work is running, and how a review surface is tested (by reviewers' accuracy on planted errors). Reading not yet written.
 
 ## Strategy
 
@@ -14,9 +14,11 @@ Also settled ([decision: "What should a reviewer see first, and how should they 
 
 Also settled ([decision: "How should a review queue be prioritized and kept manageable?"], owner-approved 2026-11-27): order review by the consequences of a mistake or delay, urgency, dependencies and benefit, keeping deferred work discoverable and reconsidered; group related work without hiding distinct decisions, dependencies, the combined effect or required checks; fit the workload to the review needed and the capacity available, deferred, unread or timed-out work never becoming approved by default. Reviewer-state signals such as long sessions or approval streaks are clues, not proof, and breaks, rotation, spacing or second looks are options. Judge changes by mistakes caught and missed, wrongful rejections, delay, rework and effort with proportionate evidence; no compulsory logs, monitoring, session limit or experiment, and observation stays within access, privacy, consent and retention rules. Review efficiency never changes authority, and extra review volume never automatically lowers controls.
 
+Also settled ([decision: "How should an agent keep a person informed while work is running?"], owner-approved 2026-11-27): show enough truthful, timely information for the person to understand the work, intervene and know the outcome without watching every step. Represent actual state and freshness from suitable observations, update when it helps with reasonably based estimates, show intermediate work where useful with plans, actions and checked outcomes kept distinct, make needed input and the existing ways to steer, pause or stop clear (silence is not approval, and a stop request is not a confirmed stop), and report actual completion and reconcile state on reconnection under the agreed message-delivery rules. No universal states, full transcript, constant monitoring or fixed cadence follows; trust or satisfaction alone does not establish correctness or oversight.
+
 ## Tensions and open questions
 
-Reading not yet written. Open conflicts are listed on the decisions themselves. The other two review-surface decisions (running-state updates and testing the review surface) remain pending; this stub's one-line descriptions of them are not settled policy.
+Reading not yet written. Open conflicts are listed on the decisions themselves. The remaining review-surface decision (testing the review surface) remains pending; this stub's one-line description of it is not settled policy.
 
 ## Where our projects stand
 
@@ -27,3 +29,4 @@ Reading not yet written.
 - 2026-11-27: aligned with review-surface/1 only (sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md; owner answer "Yes"): summary scope phrase for the approved question, a settled-so-far paragraph in Strategy and a pending note in Tensions; the other four decisions remain pending; reading otherwise not yet written.
 - 2026-11-27: aligned with review-surface/2 (sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the three remaining decisions; reading otherwise not yet written.
 - 2026-11-27: aligned with review-surface/3 (sources/owner/2026-11-27-walkthrough-review-surface-3-queue-priorities-and-capacity.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the two remaining decisions; reading otherwise not yet written.
+- 2026-11-27: aligned with review-surface/4 (sources/owner/2026-11-27-walkthrough-review-surface-4-progress-and-completion.md; owner answer "Yes"): summary scope phrase for the approved question, a third also-settled paragraph in Strategy, and the Tensions pending note narrowed to the one remaining decision; reading otherwise not yet written.
