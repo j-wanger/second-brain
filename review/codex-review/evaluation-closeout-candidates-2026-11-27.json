@@ -1,0 +1,1947 @@
+{
+  "build": "e78c306c1efba0af923ebdb7e8a9d5e9f617b3a5",
+  "drafts": [
+    {
+      "slug": "error-analysis-before-evaluators",
+      "kind": "idea",
+      "path": "concepts/error-analysis-before-evaluators.md",
+      "before": "Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain.",
+      "after": "Before turning failures into rules or checks, read enough of each record to establish what went wrong, what was expected and what remains uncertain. Group recurring patterns where that helps prioritize, weighing severity and exposure; fix clear bugs when authorized.",
+      "display_name": "Read failures before turning them into rules",
+      "direct": {
+        "at": "2026-11-16T12:50:38.981Z",
+        "state": "agreed",
+        "statement": "Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain."
+      },
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "label-first-unrecoverable-step",
+      "kind": "idea",
+      "path": "concepts/label-first-unrecoverable-step.md",
+      "before": "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause.",
+      "after": "Applied to one failed run: explain the failure from cited events, keeping the first mistake, first visible symptom and point beyond recovery apart. Allow several, disputed or unknown causes, and check a label's reliability before consequential reliance.",
+      "display_name": "Diagnose a failed run from its cited events",
+      "direct": {
+        "at": "2026-11-18T14:49:46.662Z",
+        "state": "agreed",
+        "statement": "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause."
+      },
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "separate-retrieval-from-use",
+      "kind": "idea",
+      "path": "concepts/separate-retrieval-from-use.md",
+      "before": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes.",
+      "after": "When information matters to a task, check as relevant whether the agent found it, received it, used it correctly and benefited. A citation or file-open event is a clue, not proof of use, and following remembered advice can harm.",
+      "display_name": "Judge finding, receiving, using and benefiting apart",
+      "direct": {
+        "at": "2026-11-16T05:56:41.205Z",
+        "state": "agreed",
+        "statement": "When an agent fails, check first whether it found the needed information and then whether it used it. \"Never read\" and \"read and ignored\" need different fixes."
+      },
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "bad-runs-become-regression-cases",
+      "kind": "idea",
+      "path": "concepts/bad-runs-become-regression-cases.md",
+      "before": "Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them.",
+      "after": "Where feasible, turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions. Keep uncertain observations as candidates; familiar replays alone do not establish broader claims.",
+      "display_name": "Turn confirmed bad runs into regression cases",
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "structured-synthetic-eval-inputs",
+      "kind": "idea",
+      "path": "concepts/structured-synthetic-eval-inputs.md",
+      "before": "Build synthetic eval inputs over dimensions chosen to target failures, not by asking a model for test queries. Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter.",
+      "after": "Build synthetic eval inputs over meaningful dimensions, boundaries and combinations that real records do not cover, and check their realism and expected outcomes. A model can help draft them.",
+      "display_name": "Build synthetic eval inputs over chosen dimensions",
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "two-step-synthetic-inputs",
+      "kind": "technique",
+      "path": "evidence/two-step-synthetic-inputs.md",
+      "before": "Generate synthetic eval inputs in two steps: first tuples over dimensions chosen to target failures, then a separate prompt that turns each tuple into a query. Generating both in one step gives repetitive phrasing.",
+      "after": "One optional recipe for synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Its source claims, unmeasured, that one-step generation repeats phrasing.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "activation-code-proves-read",
+      "kind": "technique",
+      "path": "evidence/activation-code-proves-read.md",
+      "before": "Plant a random activation code in each instruction body and require the task answer to include it, so a correct answer shows the right body was in context.",
+      "after": "Plant a random activation code in each instruction body and require the task answer to include it. A returned code is a clue that the marker was available, not proof the full body was delivered, read or correctly used.",
+      "display_name": "A returned activation code is a clue to availability",
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "final-context-only-from-read-files",
+      "kind": "technique",
+      "path": "evidence/final-context-only-from-read-files.md",
+      "before": "Refuse the agent's final action until it has read at least 3 files, and reject any final file it never read, moving it to a separate suggested-unread list, so the answer context is a subset of what was read.",
+      "after": "In one source benchmark's contract, the agent's final action waits until it has read at least 3 files, and an unread final file moves to a suggested-unread list. Reads show access, not that needed text was delivered.",
+      "display_name": "One benchmark limits the final answer to files the agent read",
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "approved-observation-to-regression-case",
+      "kind": "technique",
+      "path": "evidence/approved-observation-to-regression-case.md",
+      "before": "Capture real skill use as observations and turn each into a candidate regression case, written only after the user approves the specific observation and the shown candidate.",
+      "after": "Capture real skill use as observations and keep each as a candidate regression case now. Treat it as established only once the failure is confirmed and its expected outcome is grounded in the requirements; per-case user approval is optional.",
+      "display_name": "Real use becomes a regression case once confirmed",
+      "direct": null,
+      "draft_file": "review/evaluation-1-idea-rewordings-2026-11-26.md"
+    },
+    {
+      "slug": "keep-eval-tasks-comparable-in-size",
+      "kind": "idea",
+      "path": "concepts/keep-eval-tasks-comparable-in-size.md",
+      "before": "Keep the tasks in an evaluation comparable in size. On a task much larger than the rest, a score mostly measures its size, such as how many options the tests cover, rather than the skill being evaluated.",
+      "after": "Compare tasks of comparable size for the question asked, or describe the size differences and limit the conclusion. On a task much larger than the rest a score can mostly measure its size; keep relevant large cases visible.",
+      "display_name": "Keep size differences from distorting comparisons",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "success-decays-with-horizon",
+      "kind": "idea",
+      "path": "concepts/success-decays-with-horizon.md",
+      "before": "On a task that chains dependent steps, success falls fast as steps are added, often close to per-step reliability raised to the step count. A benchmark sampled at short horizons overstates success on long workflows.",
+      "after": "On tasks chaining dependent steps, success fell as steps were added in one synthetic study, close to a geometric decline in most cells. Test the longer workflows the product needs rather than extrapolating from short tasks; no universal law follows.",
+      "display_name": "Success can fall with the number of dependent steps",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "check-difficulty-labels-against-outcomes",
+      "kind": "idea",
+      "path": "concepts/check-difficulty-labels-against-outcomes.md",
+      "before": "Task difficulty labels that authors assign only roughly track how hard tasks are for agents. Check each label tier against measured outcomes, such as success, turns and cost, before reporting results by it.",
+      "after": "Author difficulty labels can help select tasks but may not match how hard tasks are for agents. State what a label means and check it against relevant agent outcomes before relying on it as agent difficulty.",
+      "display_name": "Author difficulty labels are a starting point to check against agent outcomes",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "human-time-is-a-chosen-difficulty-scale",
+      "kind": "idea",
+      "path": "concepts/human-time-is-a-chosen-difficulty-scale.md",
+      "before": "Task difficulty measured as human completion time depends on which humans set it, by several-fold, and misses how messy a task is. Label the reference humans as a choice; agent scores on one scale do not carry to another.",
+      "after": "Human completion time depends on the reference people and conditions, and on whether it was measured or estimated. It is a legitimate measure of human effort; using it as agent difficulty needs calibration against relevant agent outcomes.",
+      "display_name": "Human completion time is a chosen scale, still useful for human effort",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "understanding-not-editing-limits-agents",
+      "kind": "idea",
+      "path": "concepts/understanding-not-editing-limits-agents.md",
+      "before": "For tool-using coding agents, understanding code, not editing it, is the hard part: lines edited can be a poor gauge of difficulty, and size alone is often scripted around. The measured link to failure is weak so far.",
+      "after": "For tool-using coding agents, understanding code can be harder than editing it: lines edited can misgauge difficulty and size alone is sometimes scripted around. Static size and patch features predicted failure in other studies.",
+      "display_name": "Understanding code, not editing it, can limit coding agents",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "task-hardness-by-spent-budget",
+      "kind": "idea",
+      "path": "concepts/task-hardness-by-spent-budget.md",
+      "before": "Judge a benchmark task's difficulty by the budget a serious attempt spent, not by failure alone. A quick exit, such as a refusal, a clarification request or a setup error, settles nothing about difficulty.",
+      "after": "A failed attempt alone does not prove a task hard: record the budget and conditions it ran under. Keep refusals, clarifications, setup errors and capped runs visible as outcomes; a quick failure can still expose a weakness.",
+      "display_name": "Read a failed attempt with the budget and conditions it ran under",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "time-horizon-logistic-fit",
+      "kind": "technique",
+      "path": "evidence/time-horizon-logistic-fit.md",
+      "before": "Rate tasks by skilled-human completion time, fit per agent a logistic of binary success on log2 human minutes, and invert it at a success rate such as 50%. The fit is unreliable at high success rates and with few points.",
+      "after": "Optionally fit per agent a logistic of success on log2 skilled-human minutes, read at a stated success rate. It gives a human task length, not agent elapsed time or evidence at another reliability; sparse or extrapolated fits are weak.",
+      "display_name": "Fit a human task-length horizon at a stated success rate",
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "sample-eval-tasks-from-commit-history",
+      "kind": "technique",
+      "path": "evidence/sample-eval-tasks-from-commit-history.md",
+      "before": "Sample eval tasks from git history: code excludes bulk (over 60 files) and trivial (under 15 lines) commits, a no-tool model labels the rest from subject and body only, and a seeded per-commit hash order fixes the sample.",
+      "after": "One source samples eval tasks from git history: bulk (over 60 files) and trivial (under 15 lines) commits are excluded, a no-tool model labels the rest from subject and body only, and a seeded order fixes the sample. State exclusions.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-2-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "obligations-before-prohibitions",
+      "kind": "idea",
+      "path": "concepts/obligations-before-prohibitions.md",
+      "before": "Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition.",
+      "after": "Measure what a system must accomplish and what it must preserve or avoid; safety and permission requirements stay binding. Empty work earns no credit where useful work was required, though a warranted refusal or no action can succeed.",
+      "display_name": "Doing nothing must not pass when useful work was required",
+      "direct": {
+        "at": "2026-11-16T05:57:35.143Z",
+        "state": "agreed",
+        "statement": "Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "no-weighted-composite-score",
+      "kind": "idea",
+      "path": "concepts/no-weighted-composite-score.md",
+      "before": "Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.",
+      "after": "Report results by relevant group or requirement where a total would hide a weakness or trade-off. A weighted score can help if its purpose, components and weights are justified and visible and no mandatory requirement is traded away.",
+      "display_name": "Show the parts a combined score would hide",
+      "direct": {
+        "at": "2026-11-16T05:57:30.634Z",
+        "state": "agreed",
+        "statement": "Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "open-output-over-multiple-choice",
+      "kind": "idea",
+      "path": "concepts/open-output-over-multiple-choice.md",
+      "before": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.",
+      "after": "Score the agent on the kind of output it gives in real use. Offered options can hint at the answer, so they suit real discrete decisions or scoped diagnostics, not claims about open-ended or broader work.",
+      "display_name": "Score the output form real use has",
+      "direct": {
+        "at": "2026-11-16T05:57:39.820Z",
+        "state": "agreed",
+        "statement": "Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-final-state",
+      "kind": "idea",
+      "path": "concepts/score-final-state.md",
+      "before": "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.",
+      "after": "In a multi-turn run, judge what holds in the delivered result; an earlier pass does not show it works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase; ordinary revision is not failure.",
+      "display_name": "Score the delivered state and keep intermediate harms",
+      "direct": {
+        "at": "2026-11-16T05:57:25.874Z",
+        "state": "agreed",
+        "statement": "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-decisions-as-made",
+      "kind": "idea",
+      "path": "concepts/score-decisions-as-made.md",
+      "before": "When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it.",
+      "after": "When a system decides as a stream goes by, grade each decision on the information available then, apart from the outcome learned later. Later evidence must not pass as known then; label simulated outcomes with their assumptions.",
+      "display_name": null,
+      "direct": {
+        "at": "2026-11-16T05:57:19.383Z",
+        "state": "agreed",
+        "statement": "When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "count-feedback-rounds",
+      "kind": "idea",
+      "path": "concepts/count-feedback-rounds.md",
+      "before": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.",
+      "after": "Where effort matters, count the correction rounds an agent needs, keeping failed and unfinished attempts, not only whether it ends correct. A final pass hides costly back-and-forth, but fewer rounds alone do not prove better work.",
+      "display_name": "Count feedback rounds where effort matters",
+      "direct": {
+        "at": "2026-11-16T05:57:47.525Z",
+        "state": "agreed",
+        "statement": "Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "passing-code-still-erodes",
+      "kind": "idea",
+      "path": "concepts/passing-code-still-erodes.md",
+      "before": "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.",
+      "after": "Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, assess it suitably; structure measures are optional proxies, validated and with limits visible.",
+      "display_name": null,
+      "direct": {
+        "at": "2026-11-16T20:54:55.600Z",
+        "state": "agreed",
+        "statement": "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "trivial-baseline-beside-skewed-scores",
+      "kind": "idea",
+      "path": "concepts/trivial-baseline-beside-skewed-scores.md",
+      "before": "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate.",
+      "after": "When one label dominates, a classifier can score high accuracy or F1 by always giving it. Show a suitable trivial baseline and the consequential misses and false alarms beside such rates.",
+      "display_name": "Show a trivial baseline and the misses beside skewed scores",
+      "direct": {
+        "at": "2026-11-16T21:07:49.858Z",
+        "state": "agreed",
+        "statement": "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "evaluate-memory-over-time",
+      "kind": "idea",
+      "path": "concepts/evaluate-memory-over-time.md",
+      "before": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.",
+      "after": "Test the memory lifecycle stages relevant to the claim, such as adding, retrieving, updating and retiring knowledge, including existing records and changed facts. A single case, such as one new fact carried across sessions, shows only that case.",
+      "display_name": "Test the memory stages a claim relies on",
+      "direct": {
+        "at": "2026-11-16T05:58:20.412Z",
+        "state": "agreed",
+        "statement": "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale."
+      },
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "pass-rate-hides-code-efficiency",
+      "kind": "idea",
+      "path": "concepts/pass-rate-hides-code-efficiency.md",
+      "before": "Code that passes its tests can still be slow, and a pass rate does not show it. Score the efficiency of passing code separately from correctness.",
+      "after": "Code that passes its tests can still be slow, and a pass rate does not show it. Where performance is part of the intended result, evaluate it as a requirement; otherwise measure it as a diagnostic where useful.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "penalise-each-defect-once",
+      "kind": "idea",
+      "path": "concepts/penalise-each-defect-once.md",
+      "before": "When a rubric scores several dimensions, assign each kind of defect to exactly one of them, so one flaw is not penalised twice.",
+      "after": "When a rubric scores several dimensions, avoid duplicating the same penalty or treating correlated evidence as independent. One defect may legitimately affect several dimensions; explain those effects rather than forcing it into one.",
+      "display_name": "Avoid duplicating one defect's penalty across rubric dimensions",
+      "direct": null,
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-decisions-with-probabilities",
+      "kind": "idea",
+      "path": "concepts/score-decisions-with-probabilities.md",
+      "before": "Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a probability over the options. Then compare models on accuracy and calibration.",
+      "after": "Where an agent's discrete sub-decisions matter, one option poses them as typed questions answered with probabilities over the options and compares models on accuracy and calibration. Probability output is not required for every agent.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-process-from-the-log",
+      "kind": "idea",
+      "path": "concepts/score-process-from-the-log.md",
+      "before": "Two runs with the same outcome can differ a lot in waste and looping. Score process defects from the agent's log, such as duplicate or unused steps, beside the outcome, as a diagnostic, not a replacement for outcome grading.",
+      "after": "Two runs with the same outcome can differ in waste and looping. Process signals in the agent's log, such as duplicate or unused steps, can diagnose beside the outcome; repeated reads or calls are clues, not proof of waste.",
+      "display_name": "Read how an agent worked from its log, beside the outcome",
+      "direct": null,
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "state-the-score-definition",
+      "kind": "idea",
+      "path": "concepts/state-the-score-definition.md",
+      "before": "Before reporting or comparing a score, write down its definition: what is counted, the counting unit, the denominator, the match rule and the scoring tool and version. Numbers computed under different definitions are not comparable.",
+      "after": "Before reporting or comparing a score, state what is counted, the unit, denominator, match rule and tool or rubric version, and how partial, skipped, failed and missing results count. Reconcile changed definitions or limit comparisons.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-3-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "holdout-matches-the-claim",
+      "kind": "idea",
+      "path": "concepts/holdout-matches-the-claim.md",
+      "before": "Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.",
+      "after": "Back a claim with evidence as general as it: broader claims need independent cases covering relevant differences such as projects, task types or domains. Regression or practice results support narrower claims; repeated tuning on a hidden score can fit it.",
+      "display_name": "Evidence is as general as the claim it supports",
+      "direct": {
+        "at": "2026-11-16T21:00:37.568Z",
+        "state": "agreed",
+        "statement": "Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well."
+      },
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "benchmark-contamination",
+      "kind": "idea",
+      "path": "concepts/benchmark-contamination.md",
+      "before": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.",
+      "after": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Public availability and training dates are clues, not proof; probe where useful, and keep possible exposure, observed use and demonstrated impact apart.",
+      "display_name": null,
+      "direct": {
+        "at": "2026-11-16T21:06:52.241Z",
+        "state": "agreed",
+        "statement": "A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score."
+      },
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "freeze-memory-before-scoring",
+      "kind": "idea",
+      "path": "concepts/freeze-memory-before-scoring.md",
+      "before": "Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.",
+      "after": "Keep unintended answers and future information out of scored decisions through memory, helpers, simulated users, tools or feedback. A simulated user may know more than the agent if its help fits the role; report learning sequences as sequences.",
+      "display_name": "Keep unintended answers and future information out of what is scored",
+      "direct": {
+        "at": "2026-11-16T05:57:10.545Z",
+        "state": "agreed",
+        "statement": "Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such."
+      },
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "judge-run-monitors-within-task",
+      "kind": "idea",
+      "path": "concepts/judge-run-monitors-within-task.md",
+      "before": "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty.",
+      "after": "Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; a pooled score can mostly reflect task difficulty, as in one study.",
+      "display_name": "Judge a run-success monitor for the decision it serves",
+      "direct": {
+        "at": "2026-11-16T21:07:42.484Z",
+        "state": "read",
+        "statement": "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty."
+      },
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "test-defenses-against-adaptive-attackers",
+      "kind": "idea",
+      "path": "concepts/test-defenses-against-adaptive-attackers.md",
+      "before": "Judge a defense against injection, jailbreaks or sandbox escape by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.",
+      "after": "Test a defense against the adversary its claim covers, with access, knowledge and resources specified, adapting when the claim is resistance to an adapting attacker. Fixed attack sets catch regressions but do not prove general safety.",
+      "display_name": "Test a defense against the adversary its claim covers",
+      "direct": {
+        "at": "2026-11-16T21:08:07.615Z",
+        "state": "read",
+        "statement": "Judge a defense against injection or jailbreaks by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves."
+      },
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "close-easier-paths-to-the-goal",
+      "kind": "idea",
+      "path": "concepts/close-easier-paths-to-the-goal.md",
+      "before": "If an eval environment also offers an easier route to the goal than the skill it names, agents take it and the pass rate measures that route. Close such routes, and record any that cannot be closed.",
+      "after": "If an eval environment offers a route that bypasses the skill claimed or violates requirements, agents can pass without that skill. Close such routes and record those left open, allowing legitimate simpler solutions such as caching.",
+      "display_name": "An eval measures its named skill only if bypass routes are closed",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "verify-arm-isolation",
+      "kind": "idea",
+      "path": "concepts/verify-arm-isolation.md",
+      "before": "Before comparing experiment arms, verify from the trajectories that each arm received only the context it was meant to have, such as no aid reachable from the baseline, and fail or rerun contaminated trials.",
+      "after": "Before comparing arms, check setup, access and trajectories for whether each arm got only intended context; a clean scan is not proof. Repair and rerun, exclude transparently or narrow an affected result that cannot support its claim, keeping the original.",
+      "display_name": "Check that each experiment arm got only its intended context",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "minimize-eval-to-production-gap",
+      "kind": "idea",
+      "path": "concepts/minimize-eval-to-production-gap.md",
+      "before": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names.",
+      "after": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues; its source shows no measured behaviour benefit.",
+      "display_name": "Check how an eval differs from production, since a tested agent may act differently",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "plan-benchmark-retirement",
+      "kind": "idea",
+      "path": "concepts/plan-benchmark-retirement.md",
+      "before": "A fixed benchmark wears out with age: its top systems converge within its noise and its items leak into training data. Write refresh and retirement criteria when building it, date its items, and refresh or retire it when they trigger.",
+      "after": "A reused benchmark can lose usefulness through exposure, repeated tuning, saturation or changing product needs. Revisit it when these weaken it, and refresh, supplement or retire it as justified; age alone does not invalidate it.",
+      "display_name": "Revisit a reused benchmark when its usefulness weakens",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-under-meaning-preserving-changes",
+      "kind": "idea",
+      "path": "concepts/score-under-meaning-preserving-changes.md",
+      "before": "An accuracy measured on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Re-run under such changes and report accuracy as a ratio to the baseline.",
+      "after": "An accuracy on one fixed wording of tasks and tools does not show how the agent copes when they change but mean the same. Check relevant variations, verifying each preserves the task; no fixed robustness formula is required.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "simulated-attackers-pass-when-goal-fails",
+      "kind": "idea",
+      "path": "concepts/simulated-attackers-pass-when-goal-fails.md",
+      "before": "Test an agent with simulated users who pursue a hidden goal, including attacker personas. An attacker's test passes only when its goal is not achieved, and code rules back up a lenient model judge.",
+      "after": "Simulated users with hidden goals, attacker personas included, are one way to test an agent. Check whether the attack exercised the boundary, whether the protected outcome held and whether legitimate work remained possible.",
+      "display_name": "Simulated attackers are one way to test an agent's boundaries",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "task-instruction-matches-hidden-tests",
+      "kind": "idea",
+      "path": "concepts/task-instruction-matches-hidden-tests.md",
+      "before": "Before scoring agents on a task, check its instruction against its hidden tests: every behaviour and interface the tests check is stated, and every stated requirement is tested. Repair or drop mismatched tasks, or failures measure guessing, not skill.",
+      "after": "Before scoring on a task, check that what its hidden tests expect follows from the accessible task, project contract and relevant conventions. Correct mistaken instructions, tests or references, and keep material gaps and dropped cases visible.",
+      "display_name": "Check that a task's hidden tests follow from what the agent can see",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "pretraining-familiarity-need-not-help",
+      "kind": "idea",
+      "path": "concepts/pretraining-familiarity-need-not-help.md",
+      "before": "A codebase's likely presence in a model's pretraining data need not make the model's work on it more useful, so do not assume familiarity helps on open code.",
+      "after": "A codebase's likely presence in pretraining data need not make a model's work on it more useful; one two-organization comparison found no significant advantage. Do not assume familiarity helps or hurts without evidence.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "simulated-user-via-real-client",
+      "kind": "technique",
+      "path": "evidence/simulated-user-via-real-client.md",
+      "before": "Have the simulated user reach the target agent through the agent's real client protocol, not a bespoke chat tool, with permissions auto-approved and only the consolidated assistant text returned, so the user never sees tool calls or thinking.",
+      "after": "One source has the simulated user reach the target through the agent's real client protocol, returning only the assistant text. Its auto-approval of the target's permissions is a source detail, not authorized here.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "spec-and-tests-cover-each-other",
+      "kind": "technique",
+      "path": "evidence/spec-and-tests-cover-each-other.md",
+      "before": "Before admitting a task, check that every tested behaviour is in the instruction and every instructed behaviour is tested.",
+      "after": "Before admitting a task, check that what its tests check follows from the instruction, project contract or relevant conventions, and expose material instructed requirements left untested; a clearly limited check can stand.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "fail-contaminated-trials-refuse-resume",
+      "kind": "technique",
+      "path": "evidence/fail-contaminated-trials-refuse-resume.md",
+      "before": "In the no-aid arm, scan every trajectory for the aid's markers, such as its loaded-content header or install path; mark any hit trial failed, write a report, and refuse to resume a run already holding contamination.",
+      "after": "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Investigate a hit as possible exposure; clear a harmless one, and rerun, exclude transparently or narrow only an affected claim, original kept.",
+      "display_name": "Investigate aid markers in no-aid trials before using their results",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "graded-prompt-rewrites-to-typing",
+      "kind": "technique",
+      "path": "evidence/graded-prompt-rewrites-to-typing.md",
+      "before": "Have a model write meaning-preserving rewrites of each task at four strengths: synonyms and formality, reordering, conversational rewrites with implicit information, and realistic user typing with typos, abbreviations and lowercase.",
+      "after": "Have a model write rewrites of each task at graded strengths, from synonyms to conversational rewrites and realistic typing errors, and verify each keeps the task and its needed information.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "canary-isolation-calibration",
+      "kind": "technique",
+      "path": "evidence/canary-isolation-calibration.md",
+      "before": "Before every eval, the agent in each arm must quote a random line only its own skill copy holds, and with no skill it must answer NO-SKILL, so no installed copy leaks into an arm.",
+      "after": "Before an eval, have each arm's agent quote a random line only its own skill copy holds, or answer NO-SKILL without one. A correct answer is evidence about that copy, not proof other copies are inaccessible.",
+      "display_name": "A per-arm canary line gives evidence about installed skill copies",
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "egress-log-as-isolation-evidence",
+      "kind": "technique",
+      "path": "evidence/egress-log-as-isolation-evidence.md",
+      "before": "Log every allowed or blocked request as one JSON line (host, method, path without query, status, secrets injected). With an allowlist of only the model host, a log showing no other host shows the run fetched nothing else.",
+      "after": "Where isolation matters, log allowed and blocked requests (host, method, path without query, status, names of injected secrets, never values). With only the model host allowed, a clean log is evidence, not proof, of no other fetch.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-4-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "check-the-scoring-instrument",
+      "kind": "idea",
+      "path": "concepts/check-the-scoring-instrument.md",
+      "before": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.",
+      "after": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after changes that could invalidate them.",
+      "display_name": "Check that the scoring code actually measures",
+      "direct": {
+        "at": "2026-11-16T12:51:23.733Z",
+        "state": "agreed",
+        "statement": "The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record."
+      },
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "label-independent-of-compared-systems",
+      "kind": "idea",
+      "path": "concepts/label-independent-of-compared-systems.md",
+      "before": "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.",
+      "after": "Labels drawn from one compared system's output can favour it: what only the others find scores as wrong. Compared systems may suggest candidates, but check labels against task evidence and credit valid answers the reference lacks.",
+      "display_name": "Validate reference labels against task evidence",
+      "direct": {
+        "at": "2026-11-17T00:17:00.910Z",
+        "state": "agreed",
+        "statement": "Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared."
+      },
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "planted-ground-truth",
+      "kind": "idea",
+      "path": "concepts/planted-ground-truth.md",
+      "before": "Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly.",
+      "after": "Optionally hide known items with labelled locations in realistic filler to score finding and the final answer. Verify each plant creates the intended condition and is detectable; a location match alone does not show understanding.",
+      "display_name": "Plant known items as verified probes",
+      "direct": {
+        "at": "2026-11-16T05:58:10.040Z",
+        "state": "agreed",
+        "statement": "Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly."
+      },
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "preregister-runs-keep-failures",
+      "kind": "idea",
+      "path": "concepts/preregister-runs-keep-failures.md",
+      "before": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.",
+      "after": "For a planned comparison or acceptance claim, fix cases, measures, failure treatment, exclusions and stopping rules before inspecting results. Keep every attempt visible, failed, skipped and retried included, and label exploratory analysis as such.",
+      "display_name": "Plan confirmatory comparisons before results and keep every attempt",
+      "direct": {
+        "at": "2026-11-16T05:57:04.172Z",
+        "state": "agreed",
+        "statement": "Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted."
+      },
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "record-harness-version",
+      "kind": "idea",
+      "path": "concepts/record-harness-version.md",
+      "before": "A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version.",
+      "after": "A change in an agent's quality or cost can come from its harness with the model unchanged. Record the effective model, harness and settings with each result; compare versions with other conditions comparable or the conclusion qualified.",
+      "display_name": "Record the effective harness and model with every result",
+      "direct": {
+        "at": "2026-11-16T21:22:05.322Z",
+        "state": "agreed",
+        "statement": "A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version."
+      },
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "compare-within-one-judge",
+      "kind": "idea",
+      "path": "concepts/compare-within-one-judge.md",
+      "before": "Model judges agree more on which condition is better than on score levels. Compare conditions under one fixed judge, never levels across judges, and re-score a headline gain under a second judge before trusting its size.",
+      "after": "In one study, model judges agreed more on which condition was better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof.",
+      "display_name": "Compare conditions under common or reconciled scoring",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "measure-labeller-agreement",
+      "kind": "idea",
+      "path": "concepts/measure-labeller-agreement.md",
+      "before": "Human labels used as ground truth can be noisy: have more than one person label an overlapping sample independently, report their agreement, and read any judge's agreement with people against it.",
+      "after": "Human labels used as ground truth can be noisy. For consequential or ambiguous labels, use a suitable independent check, such as people labelling an overlapping sample and resolving disagreements; agreement alone does not prove correctness.",
+      "display_name": "Check consequential or ambiguous human labels independently",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "pin-live-answers-in-time",
+      "kind": "idea",
+      "path": "concepts/pin-live-answers-in-time.md",
+      "before": "When a task's answer comes from a live source, pin it with a cutoff date, a bundled snapshot or immutable IDs. Otherwise the gold answer drifts and the checker fails an agent that correctly finds newer information.",
+      "after": "When a task's answer comes from a live source, establish the relevant time and keep evidence to check it, such as a cutoff, snapshot or stable ID. A current-world task must not fail a correct newer answer.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "separate-environment-faults",
+      "kind": "idea",
+      "path": "concepts/separate-environment-faults.md",
+      "before": "Before counting a failure against the agent, check that its environment could run the task. Label each failure as environment or agent fault and report environment faults apart; a broken setup otherwise scores as agent failure.",
+      "after": "Keep a failed outcome visible while investigating whether its environment could run the task. Attribute the cause to infrastructure, agent, both or unknown, and still count environment problems the product is expected to handle.",
+      "display_name": "Separate environment causes from agent failures without erasing them",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "exclude-environment-faults-from-comparisons",
+      "kind": "technique",
+      "path": "evidence/exclude-environment-faults-from-comparisons.md",
+      "before": "Label each failed run for whether the environment was at fault, and exclude those runs from paired comparisons instead of counting them as losses. Grep for known errors first; use a model check only if grep misses real cases.",
+      "after": "Label each failed run for whether the environment was at fault, keeping the failure visible. In a paired comparison, disclose any exclusion or analyse it separately, and still count faults the product must handle.",
+      "display_name": "Label environment-caused failures and keep them visible in comparisons",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "count-each-agent-call-once-in-tree",
+      "kind": "technique",
+      "path": "evidence/count-each-agent-call-once-in-tree.md",
+      "before": "Count per-invocation calls only for an agent's own inference and tool calls: sub-agent and transferred-to agent calls count on their own invocation, a retried operation counts once, and provider-side tools are not counted.",
+      "after": "Count each agent's own model and tool calls once across the agent tree, attributing sub-agent calls to their own invocation without dropping them. Keep operation counts apart from billed attempts and provider costs, retries included.",
+      "display_name": "Count calls and costs across the agent tree without dropping or doubling",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "assert-served-model",
+      "kind": "technique",
+      "path": "evidence/assert-served-model.md",
+      "before": "On every call, compare the response's model field with the expected backend and fail on a mismatch. It caught a gateway serving a fallback model during an outage and an endpoint that was an alias for another model.",
+      "after": "Where a required model identity matters, compare the response's reported model with the expected backend and block on a mismatch. Record requested, reported and unknown identity apart; a reported field is evidence, not proof.",
+      "display_name": "Check the reported model against a required identity",
+      "direct": null,
+      "draft_file": "review/evaluation-5-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "small-gaps-need-intervals",
+      "kind": "idea",
+      "path": "concepts/small-gaps-need-intervals.md",
+      "before": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell.",
+      "after": "Where a ranking or claim needs it, report uncertainty suited to the claim, from repeats or intervals over the relevant units. Small gaps can be noise, especially when systems disagree on many items.",
+      "display_name": "Report claim-appropriate spread before ranking",
+      "direct": {
+        "at": "2026-11-18T14:49:29.404Z",
+        "state": "agreed",
+        "statement": "Run repeats or compute intervals and report the spread with each score. On a few hundred items, gaps of a few points are often noise unless the systems agree on nearly all items, and a ranking without spread cannot tell."
+      },
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "small-n-needs-exact-intervals",
+      "kind": "idea",
+      "path": "concepts/small-n-needs-exact-intervals.md",
+      "before": "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.",
+      "after": "Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially at zero or full success. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions.",
+      "display_name": "Small evals need intervals that fit the data, with assumptions stated",
+      "direct": {
+        "at": "2026-11-16T21:08:25.973Z",
+        "state": "agreed",
+        "statement": "Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead."
+      },
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "report-repeat-success",
+      "kind": "idea",
+      "path": "concepts/report-repeat-success.md",
+      "before": "A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.",
+      "after": "A mean success rate hides whether an agent solves the same task every time. Where consistent performance matters, report per-task variation or repeated success with retry costs, stating trial counts, shared state and dependence.",
+      "display_name": "Report repeat success where consistency matters",
+      "direct": {
+        "at": "2026-11-16T21:07:25.658Z",
+        "state": "agreed",
+        "statement": "A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean."
+      },
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "judge-eval-by-signal-to-noise",
+      "kind": "idea",
+      "path": "concepts/judge-eval-by-signal-to-noise.md",
+      "before": "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.",
+      "after": "Applied to choosing an eval to distinguish options: assess relevant differences against measurement variation. Improve useful signal without discarding important cases or changing the outcome measured; all-pass regression or safety checks can serve their purpose.",
+      "display_name": "Judge an eval's power to distinguish options by spread against rerun noise",
+      "direct": {
+        "at": "2026-11-16T21:01:53.375Z",
+        "state": "read",
+        "statement": "Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously."
+      },
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "report-the-tail-beside-the-median",
+      "kind": "idea",
+      "path": "concepts/report-the-tail-beside-the-median.md",
+      "before": "When durations or costs are skewed, report a tail percentile and the tail's share of the total beside the median. A median-only target hides where most time goes, and the tail is what people complain about.",
+      "after": "When durations or costs are skewed and slow cases matter to users or budgets, choose summaries and distribution details for that use, including consequential slow cases and unfinished work.",
+      "display_name": "Report the slow tail where it matters",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "subset-stratified-by-past-outcome",
+      "kind": "idea",
+      "path": "concepts/subset-stratified-by-past-outcome.md",
+      "before": "To estimate a full benchmark's rate from a small subset across reruns, stratify items by their past pass count, not at random or by repository. Even a good subset can miss by several points, so use it for trends.",
+      "after": "To estimate a full benchmark's rate from a small subset across reruns, stratifying items by past pass count is one option. Check its accuracy for the intended use; it can support rate decisions, never claims that every required case passed.",
+      "display_name": "A stratified subset can estimate a full benchmark's rate",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "surrogate-scores-cut-eval-labels",
+      "kind": "idea",
+      "path": "concepts/surrogate-scores-cut-eval-labels.md",
+      "before": "Applied to evals where true labels are costly: score every item with a cheap surrogate, such as a judge, and correct its bias with true labels on a random subset. The interval stays valid and narrows as the surrogate improves.",
+      "after": "Applied to evals where true labels are costly: a cheap surrogate, such as a judge, corrected with credible labels on a suitable sample, can save labels. Savings and interval validity depend on the correction and the method's assumptions.",
+      "display_name": "A corrected cheap surrogate can cut the labels an eval needs",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "zero-count-bounds-the-rate",
+      "kind": "technique",
+      "path": "evidence/zero-count-bounds-the-rate.md",
+      "before": "No events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero.",
+      "after": "No observed events does not prove no risk. Where the claim needs a bound, choose a method suited to the sample size, dependence and stopping procedure, state its assumptions and distinguish untested cases.",
+      "display_name": "Zero observed events do not prove no risk",
+      "direct": {
+        "at": "2026-11-16T21:07:06.020Z",
+        "state": "read",
+        "statement": "Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero."
+      },
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "significant-and-meaningful-win",
+      "kind": "technique",
+      "path": "evidence/significant-and-meaningful-win.md",
+      "before": "Decide A beats B on P(A > B), the share of paired runs A wins: require the bootstrap interval's lower bound above 0.5 (significant) and its upper bound above a chosen gamma such as 0.75 (meaningful).",
+      "after": "One option decides A beats B on the share of paired runs A wins, with a justified interval and margin. A lower bound above 0.5 suggests a win; an upper bound above a gamma does not establish a meaningful effect.",
+      "display_name": "Read a paired win share against a justified margin",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "verdict-from-p-mde-as-design",
+      "kind": "technique",
+      "path": "evidence/verdict-from-p-mde-as-design.md",
+      "before": "Label a claimed gap from its p-value alone: clear below 0.005, marginal below alpha, otherwise not distinguishable. Report the minimum detectable effect as a property of the design, never as an underpowered verdict on the observed result.",
+      "after": "Describe a claimed gap with its estimate and uncertainty, not a p-value alone or a fixed threshold ladder. Report the minimum detectable effect as a property of the design, not as a verdict on the observed result.",
+      "display_name": "Report a gap's estimate and uncertainty; the detectable effect describes the design",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "underpowered-is-no-verdict",
+      "kind": "technique",
+      "path": "evidence/underpowered-is-no-verdict.md",
+      "before": "Report the minimum detectable effect beside every promote or reject call, and make \"underpowered, no verdict\" a third outcome separate from \"rejected\".",
+      "after": "Where design sensitivity matters, report the minimum detectable effect, and keep an inconclusive result apart from a rejection. Do not veto an observed result by retrospective power alone.",
+      "display_name": "Report an inconclusive result apart from a rejection",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "drop-flaky-items-from-selection-split",
+      "kind": "technique",
+      "path": "evidence/drop-flaky-items-from-selection-split.md",
+      "before": "Measure each item's flip rate across repeat runs of one fixed candidate, and down-weight or set aside the flakiest items from the selection split, leaving the audit split untouched.",
+      "after": "Measure each item's flip rate across repeat runs of one fixed candidate. Flakiness can inform how a selection split is weighted, but important real variability is not set aside merely to clean rankings; the audit split stays untouched.",
+      "display_name": "Measure item flakiness without discarding important variability",
+      "direct": null,
+      "draft_file": "review/evaluation-6-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "ablation-ladder",
+      "kind": "idea",
+      "path": "concepts/ablation-ladder.md",
+      "before": "Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.",
+      "after": "Where a part's contribution matters, add or remove ingredients against a fair baseline, checking interactions where justified. Part of a reported gain can come from a better prompt or extra compute, not the feature named.",
+      "display_name": "Add or remove ingredients to see what each does, where it matters",
+      "direct": {
+        "at": "2026-11-16T05:56:26.630Z",
+        "state": "agreed",
+        "statement": "Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named."
+      },
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "attribute-by-run-boundary",
+      "kind": "idea",
+      "path": "concepts/attribute-by-run-boundary.md",
+      "before": "Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. Otherwise fixes and credit land wrongly.",
+      "after": "The run boundary can organize evidence: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. It does not prove cause; several layers may contribute.",
+      "display_name": "Organize mechanisms and failures by the run boundary",
+      "direct": {
+        "at": "2026-11-17T00:19:52.779Z",
+        "state": "agreed",
+        "statement": "Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness; coordinating runs or holding state a later run reads is the cross-run layer. Otherwise fixes and credit land wrongly."
+      },
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "compare-like-windows",
+      "kind": "idea",
+      "path": "concepts/compare-like-windows.md",
+      "before": "Count a change to a live system as effective only when its before and after windows are comparable, such as in task mix. A repair seen within one window shows the repaired state, not that the change worked.",
+      "after": "Judge a change to a live system with comparable windows, fixed cohorts, concurrent controls or another suitable design, qualifying remaining confounds. A demonstrated defect's repair can justify the fix, not a general gain.",
+      "display_name": "A live before-and-after comparison needs comparable conditions or a qualified claim",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "cost-beside-accuracy",
+      "kind": "idea",
+      "path": "concepts/cost-beside-accuracy.md",
+      "before": "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.",
+      "after": "Report the full relevant cost beside quality, and compare with simpler baselines where useful and feasible. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ widely.",
+      "display_name": "Report full relevant cost beside quality, against simpler baselines where useful",
+      "direct": {
+        "at": "2026-11-16T20:54:23.861Z",
+        "state": "agreed",
+        "statement": "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy."
+      },
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "fork-state-per-stage",
+      "kind": "idea",
+      "path": "concepts/fork-state-per-stage.md",
+      "before": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.",
+      "after": "Where independent comparisons or a downstream stage need isolating, run each on its own copy of a verified state, checking shared caches and services. Tests of recovery or learning keep the real sequence.",
+      "display_name": "Isolate stages on copies of a verified state where the question needs it",
+      "direct": {
+        "at": "2026-11-16T05:56:48.113Z",
+        "state": "agreed",
+        "statement": "Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another."
+      },
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "judge-part-changes-by-whole-run",
+      "kind": "idea",
+      "path": "concepts/judge-part-changes-by-whole-run.md",
+      "before": "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.",
+      "after": "A faster or cheaper part alone does not establish an overall benefit. For workflow claims, check relevant outcomes and total costs, including downstream effects; component measurements remain useful within their stated scope.",
+      "display_name": "Judge a part's workflow benefit by the whole run",
+      "direct": {
+        "at": "2026-11-17T12:16:20.169Z",
+        "state": "agreed",
+        "statement": "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little."
+      },
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "replay-diff-regression-noise-or-drift",
+      "kind": "idea",
+      "path": "concepts/replay-diff-regression-noise-or-drift.md",
+      "before": "When replaying recorded agent runs to catch regressions, tell a true regression apart from run-to-run noise and from an outside fact that changed, such as an exchange rate, before counting a difference as a regression.",
+      "after": "A replay difference may reflect a regression, noise, a scoring change, a changed world or several. A noisy control does not clear the candidate by itself, and drift can still reveal a real product failure.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "absent-everything-control",
+      "kind": "technique",
+      "path": "evidence/absent-everything-control.md",
+      "before": "Make the bottom rung an arm with every context source disabled (extensions, skills, context files, templates, external tools, session) and a fixed tool list, so no element leaks into the baseline.",
+      "after": "To test optional context under study, run an arm with that context disabled, such as extensions, skills, context files or templates, keeping required task information, a fixed tool list and protected controls.",
+      "display_name": "Run a control arm with optional context off",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "before-after-windows-must-match",
+      "kind": "technique",
+      "path": "evidence/before-after-windows-must-match.md",
+      "before": "Record each harness change with baseline, primary metric, guardrail metric, a comparison window flagged comparable, unverified or not-comparable, and a stop-or-revert condition. Count it effective only with comparable before and after windows.",
+      "after": "Record each harness change with baseline, primary and guardrail metrics, the window's comparability and a stop-or-revert condition. Comparable windows or another suitable design support an effect claim; a demonstrated fix needs no matched windows.",
+      "display_name": "Record a harness change with its comparison window and comparability",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "compare-only-where-event-fired",
+      "kind": "technique",
+      "path": "evidence/compare-only-where-event-fired.md",
+      "before": "When variants differ only after an event, such as a mid-run model switch, compare them only on tasks where the event occurred under every variant, avoiding a survivor bias where easy tasks finish before it.",
+      "after": "When variants differ only after an event, such as a mid-run model switch, tasks where it fired under every variant can show triggered behaviour. Account for or qualify that selection, and keep overall outcomes beside it.",
+      "display_name": "Examine event-triggered variants where the event fired, beside overall outcomes",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "control-replay-with-unchanged-parent",
+      "kind": "technique",
+      "path": "evidence/control-replay-with-unchanged-parent.md",
+      "before": "Before calling a replay difference a regression, replay that task once more with the unchanged parent; if the control also diverges from the recording, count the pair as a pass on a noisy task.",
+      "after": "Where a replay difference may be noise, replaying the task with the unchanged parent is one diagnostic. A diverging control marks the pair noisy or uncertain; it does not by itself clear the candidate.",
+      "display_name": "Replay a contested pair with the unchanged parent where useful",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "cost-per-correct-result",
+      "kind": "technique",
+      "path": "evidence/cost-per-correct-result.md",
+      "before": "Report cost as total spend divided by correct fixes, not by attempts or by passes, so cheap wrong passes do not make a system look efficient.",
+      "after": "Cost per correct result, total spend over correct fixes rather than attempts or passes, keeps cheap wrong passes from looking efficient. It is one useful measure, with failed work visible, not a required metric.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "fairness-contract-across-surfaces",
+      "kind": "technique",
+      "path": "evidence/fairness-contract-across-surfaces.md",
+      "before": "When comparing two tool surfaces, fix and disclose the same tasks, model, turn, token and time budgets, a checksummed corpus, one prompt preamble, one fixed tool-result cap and a deterministic tool-schema order.",
+      "after": "When comparing two tool surfaces, disclose tasks, model, budgets, corpus, prompt preamble, tool-result cap and schema order. Keep material conditions comparable, account for differences or qualify the conclusion; equal limits help efficiency claims.",
+      "display_name": "Disclose the conditions when comparing agent surfaces",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "incident-origin-gap-fix-fields",
+      "kind": "technique",
+      "path": "evidence/incident-origin-gap-fix-fields.md",
+      "before": "Record incidents with separate fields: failing artefact, defect origin, environment evidence, control gap and fix layer. A missing gate is a control gap, never the origin; fix location is never evidence of origin; a rerun without change only contains.",
+      "after": "Record incidents with distinct fields: failing artefact, origin, environment evidence, control gaps and fix layer, allowing several or unknown causes. A missing gate can contribute; fix location alone is not evidence of origin.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "length-matched-placebo-text",
+      "kind": "technique",
+      "path": "evidence/length-matched-placebo-text.md",
+      "before": "Beside the arm with a context layer, run a placebo arm (domain-mismatched text of equal length) and a shuffled arm (the same text, seeded shuffle), so gains from length or wording are separated from gains from content.",
+      "after": "Where length or wording could explain a context layer's gain, add a placebo arm of equal-length mismatched text or a shuffled arm. These controls test specific explanations, not every mechanism.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "price-build-with-break-even",
+      "kind": "technique",
+      "path": "evidence/price-build-with-break-even.md",
+      "before": "Price the build of any precomputed context element, such as summaries or a memory store, together with the rollouts that use it, and state the break-even number of uses.",
+      "after": "Price the build and maintenance of a precomputed context element, such as summaries or a memory store, with the uses it serves, stating reuse assumptions. A break-even count is one way, not a required proof.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "require-the-arm-fired",
+      "kind": "technique",
+      "path": "evidence/require-the-arm-fired.md",
+      "before": "In a two-arm comparison of one switch, with isolated data directories, seeded state and deterministic graders, require that the arm's mechanism actually fired in at least 2 of 3 runs, so a dormant arm cannot pass vacuously.",
+      "after": "In a comparison of one switch, check whether the arm's mechanism actually fired, so a dormant arm is not credited with triggered behaviour. Non-use can still be a product result; no fixed activation rate applies.",
+      "display_name": "Check whether an arm's mechanism actually fired",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "state-counts-only-with-a-reader",
+      "kind": "technique",
+      "path": "evidence/state-counts-only-with-a-reader.md",
+      "before": "For each state file a system writes, ask which later run reads it; state counts as a cross-run mechanism only when a later run actually reads it, and state with no reader is a cut candidate.",
+      "after": "For each state file a system writes, ask which later run or person reads it. State counts as a cross-run mechanism when read; records serving human review or recovery are kept, not cut by default.",
+      "display_name": "Ask who reads persisted state",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "teacher-force-each-step",
+      "kind": "technique",
+      "path": "evidence/teacher-force-each-step.md",
+      "before": "In a multi-step evaluation, execute the correct action at each step whatever the agent chose, so each step starts from correct state and a failure is attributed to that step's context, not to an earlier mistake.",
+      "after": "In a multi-step evaluation, executing the correct action at each step measures each step's decisions given correct state. It does not measure whole-task success, recovery or propagation of earlier mistakes.",
+      "display_name": "Execute the correct action each step to measure conditional decisions",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "world-drift-check-before-regression",
+      "kind": "technique",
+      "path": "evidence/world-drift-check-before-regression.md",
+      "before": "Before calling a replay difference a regression, search for up to four volatile facts the recorded run relied on; count it as drift only at confidence 0.75 or above, never on a hard fail, and never when the search fails.",
+      "after": "Before calling a replay difference a regression, check whether facts the recorded run relied on have changed. Drift can explain a difference without erasing a real product failure; no fixed fact count or threshold applies.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "reject-variant-with-unused-feature",
+      "kind": "technique",
+      "path": "evidence/reject-variant-with-unused-feature.md",
+      "before": "Before any significance test, check the traces: if the agent never invoked the on-request feature a variant adds, reject the variant, since an unused feature cannot have caused its gain.",
+      "after": "Check traces for whether the agent invoked a variant's on-request feature. Non-invocation rules out an execution benefit, not effects of the feature's availability or instructions; keep legitimate non-use as a product result.",
+      "display_name": "Check whether a variant's new feature was invoked",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "cheap-baselines-before-crediting-search",
+      "kind": "technique",
+      "path": "evidence/cheap-baselines-before-crediting-search.md",
+      "before": "Before crediting a search, score on fresh tasks: obvious hand fixes in every combination, one model call rewriting the seed, the seed rerun k times at matched cost, and the found agent minus each edit.",
+      "after": "Before crediting a search, compare it with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call or seed reruns at matched cost, on fresh tasks where the claim needs them.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "eval-every-chain-one-change-per-run",
+      "kind": "technique",
+      "path": "evidence/eval-every-chain-one-change-per-run.md",
+      "before": "Change an agent's architecture one step per eval run, require an eval task on every chain a change touches (a script fails on an uncovered chain), read the routes taken, and flag single-repetition flips as possible noise.",
+      "after": "Where attributing an architecture change matters, single-change comparisons and eval tasks on the chains a change touches can help. Packages may be judged and credited together; flag single-repetition flips as possible noise.",
+      "display_name": "Compare single architecture changes and cover touched chains where useful",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "savings-measured-only-by-holdout",
+      "kind": "technique",
+      "path": "evidence/savings-measured-only-by-holdout.md",
+      "before": "Report a saving as measured only from a holdout where whole conversations stay in one arm, which also keeps the prompt cache stable; otherwise label it an estimate against a learned baseline, with a confidence interval.",
+      "after": "Report a saving as measured when a suitable comparison, such as a holdout keeping whole conversations in one arm, supports it; label other figures as estimates with their basis and uncertainty.",
+      "display_name": "Label a saving measured or estimated by the comparison behind it",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "label-unisolated-edits-confounded",
+      "kind": "technique",
+      "path": "evidence/label-unisolated-edits-confounded.md",
+      "before": "In reflection, give each changed component a verdict of helped, hurt, no observed effect or confounded, and prefer confounded when several components changed at once with no run isolating one, or one rollout is all the evidence.",
+      "after": "In reflection, give each changed component a verdict of helped, hurt, no observed effect or confounded. Prefer confounded when several changed at once with no isolating evidence; a demonstrated deterministic fix can stand on one run.",
+      "display_name": "Label an edit's effect confounded when nothing isolates it",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "split-cost-change-price-vs-workload",
+      "kind": "technique",
+      "path": "evidence/split-cost-change-price-vs-workload.md",
+      "before": "Split a run's cost change into model or runner cost per turn or token, flat across runs of one model and effort, and workload cost, via cost per unit of work; both flat means the headline gap is workload variance.",
+      "after": "Split a run's cost change into unit price, such as cost per turn or token, and workload, via cost per unit of work, checking whether unit prices stayed flat. A remaining gap may still have several causes.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "environment-evidence-scale",
+      "kind": "technique",
+      "path": "evidence/environment-evidence-scale.md",
+      "before": "Grade how strongly the environment is implicated in a failure (swap, named, baseline-only, none); a failure on only one platform shows the environment contributed, not that it caused the defect.",
+      "after": "Grade how strongly the environment is implicated in a failure (swap, named, baseline-only, none). A failure on only one platform suggests the environment may contribute; it does not establish contribution or cause.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "cache-hits-report-zero-tokens",
+      "kind": "technique",
+      "path": "evidence/cache-hits-report-zero-tokens.md",
+      "before": "Wrap the model in a cache keyed on a sha256 of model name, prompt and request options; a cache hit reports zero prompt and completion tokens, so cost accounting counts only real calls.",
+      "after": "A local response cache keyed on model, prompt and request options skips provider calls, so its hits can record zero usage. Provider prompt caching may still be billed; keep actual usage, estimates and cache costs distinct.",
+      "display_name": "A local response cache records zero usage on a hit",
+      "direct": null,
+      "draft_file": "review/evaluation-7-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "measure-oversight-in-deployment",
+      "kind": "idea",
+      "path": "concepts/measure-oversight-in-deployment.md",
+      "before": "Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.",
+      "after": "Pre-deployment tests alone do not show how people delegate to or oversee agents. Measure that from relevant use, with records, observation or validated labels, distinguishing approvals, interventions and outcomes from proxies.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "measure-tool-benefit-not-perceived",
+      "kind": "idea",
+      "path": "concepts/measure-tool-benefit-not-perceived.md",
+      "before": "Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience.",
+      "after": "Whether an AI tool speeds up its users needs a credible comparison; randomized comparisons are one option, other justified comparisons another. Reports are evidence of experience, but perceived speed-ups can be wrong in sign.",
+      "display_name": "Measure whether an AI tool helps; do not take perceived speed-ups as measured",
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "deployed-labelling-pipeline",
+      "kind": "technique",
+      "path": "evidence/deployed-labelling-pipeline.md",
+      "before": "A model fills a fixed form per sampled item (autonomy, risk, reversibility, human in the loop); items are clustered, small clusters dropped for privacy, labels are checked on staff-graded samples, and turn duration and approval rates come from telemetry.",
+      "after": "One option for deployed traffic: a model fills a fixed form per sampled item (autonomy, risk, reversibility, human in the loop), checked against credible references including relevant important rare cases; clustering and telemetry are optional.",
+      "display_name": "Label sampled deployed traffic and validate the labels, where labelling fits",
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "randomize-per-task-with-forecast-covariate",
+      "kind": "technique",
+      "path": "evidence/randomize-per-task-with-forecast-covariate.md",
+      "before": "Randomize the tool per task, so each person is their own control; before the flip, have them forecast the time without the tool, and regress log time on the treatment flag with the log forecast as a difficulty covariate.",
+      "after": "Where randomizing a tool per task is suitable, each person can serve as their own control, with a pre-flip forecast of time without the tool as a difficulty covariate. Account for carryover and compliance.",
+      "display_name": "Randomize per task where suitable, using the person's time forecast as a covariate",
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "transcript-time-savings-upper-bound",
+      "kind": "technique",
+      "path": "evidence/transcript-time-savings-upper-bound.md",
+      "before": "Bound a coding agent's time savings from real usage transcripts: an LLM judge estimates each task's time without AI, active time sums 10-minute windows holding a user-typed message, and the ratio is read as a soft upper bound.",
+      "after": "One exploratory estimate of time saved from real transcripts: a model judges each task's no-AI time, with message windows as a proxy for active time. The ratio is an estimate under assumptions that can omit unlogged work.",
+      "display_name": "Estimate a coding agent's time savings from real usage transcripts with a judged no-AI time",
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "llm-assist-no-gain-in-inspection",
+      "kind": "evidence",
+      "path": "evidence/llm-assist-no-gain-in-inspection.md",
+      "before": "In a crossover experiment, novice requirement inspectors scored about 8% higher detection F1 without the model, with overlapping 95% credibility intervals; the model had no effect on severity classification or task duration.",
+      "after": "In a crossover experiment, 34 novice requirement inspectors scored about 8% higher detection F1 without the model, with overlapping 95% credibility intervals; no effect on severity classification or task duration was detected.",
+      "display_name": "Novice inspectors scored higher detection F1 without chat help in one small study",
+      "direct": null,
+      "draft_file": "review/evaluation-8-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "plant-a-fault-to-run-the-recovery-path",
+      "kind": "idea",
+      "path": "concepts/plant-a-fault-to-run-the-recovery-path.md",
+      "before": "A capable agent usually passes on its first try, so its verify-and-fix path rarely runs. To test that path, plant a plausible fault the agent will not notice while working but the check will catch.",
+      "after": "Recovery paths that ordinary runs seldom reach may need targeted tests. A controlled fault, interruption or saved state can exercise the response, stating the expected repair, retry, safe stop or escalation and crediting whichever component recovered.",
+      "display_name": "Exercise rarely reached recovery paths under controlled conditions",
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-resumption-after-handoff",
+      "kind": "idea",
+      "path": "concepts/score-resumption-after-handoff.md",
+      "before": "Score how much a successor agent must rediscover when it takes over a half-done task, beside the solve rate of uninterrupted runs. Real work is paused and handed over, and that cost is invisible to single-run scores.",
+      "after": "When work is paused or handed over, judge whether it finishes correctly or stops appropriately, keeping useful progress and constraints and correcting earlier mistakes, and count rediscovery and handoff cost. Compare uninterrupted runs where that answers the claim.",
+      "display_name": "Score useful continuation and its cost after a handoff",
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "clean-continuation-by-diff-equality",
+      "kind": "technique",
+      "path": "evidence/clean-continuation-by-diff-equality.md",
+      "before": "Count a successor's takeover as a clean continuation only if validation passes, its final diff equals the diff at the handoff point, and only source files changed; record diff sizes beside it.",
+      "after": "As a narrow diagnostic, record whether a successor kept the handoff diff, changed only source files and passed validation, with diff sizes. An unchanged diff is neither required for nor proof of useful continuation.",
+      "display_name": "Record whether a takeover kept the handoff diff, as a narrow diagnostic",
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "fixed-failure-scenario-not-random-injection",
+      "kind": "technique",
+      "path": "evidence/fixed-failure-scenario-not-random-injection.md",
+      "before": "Assign each failure episode a fixed, deterministic failure scenario that takes precedence over stochastic injection, since random failures can conflate recovery-policy quality with environment luck: a transient failure that vanishes on the next call may make indiscriminate retrying look robust.",
+      "after": "Fixed, deterministic failure scenarios can keep environment luck from passing for recovery-policy quality, since a vanishing transient failure can flatter retrying. Controlled random variation is also valid when conditions are accounted for.",
+      "display_name": "Use fixed failure scenarios where luck could pass for recovery",
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "handoff-packet-excludes-later-events",
+      "kind": "technique",
+      "path": "evidence/handoff-packet-excludes-later-events.md",
+      "before": "Build the evidence packet a handoff summarizer reads in code: the last 80 events before the handoff point, each clipped to 1200 characters, patch text replaced by a placeholder, and no event after the handoff.",
+      "after": "Build a handoff summarizer's packet in code from what was available at the handoff, excluding later events. Event counts, clipping and patch handling are stated choices; mark omissions and keep needed detail.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "score-recovery-only-where-fault-fired",
+      "kind": "technique",
+      "path": "evidence/score-recovery-only-where-fault-fired.md",
+      "before": "After a fault-injection run, check the trace for a fault event; if none fired, mark the task untriggered and exclude it, so the robustness score counts only runs that actually met the fault.",
+      "after": "After a fault-injection run, check the trace for a fault event and mark untriggered cases. An exposed-case recovery score answers a narrower question; report untriggered cases and overall outcomes beside it.",
+      "display_name": "Score recovery where the fault fired, reporting the rest",
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    },
+    {
+      "slug": "handoff-points-by-observable-events",
+      "kind": "technique",
+      "path": "evidence/handoff-points-by-observable-events.md",
+      "before": "Pick handoff points from observable events in the run, not from the gold patch: after the first source edit, after the first validation result, and after the first edit following a failure.",
+      "after": "Choose handoff points from observable events relevant to the continuity being tested, such as a source edit, validation result or attempted repair. Do not choose using a later gold patch or outcome unavailable then.",
+      "display_name": null,
+      "direct": null,
+      "draft_file": "review/evaluation-9-idea-rewordings-2026-11-27.md"
+    }
+  ],
+  "metadata": [
+    {
+      "slug": "error-analysis-before-evaluators",
+      "field": "io.input",
+      "before": "about 100 real traces",
+      "after": "real traces, failure reports and the requirements they bear on",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/error-analysis-before-evaluators.md"
+    },
+    {
+      "slug": "error-analysis-before-evaluators",
+      "field": "io.operation",
+      "before": "note the first thing that went wrong in each; group notes into 5-10 named categories; count; fix plain bugs; build checks for what remains",
+      "after": "read each record for what went wrong, what was expected and what is uncertain; keep planted, synthetic and unconfirmed reports apart from real incidents; group recurring patterns where useful, weighing severity and exposure; fix clear bugs when authorized and keep a regression check",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/error-analysis-before-evaluators.md"
+    },
+    {
+      "slug": "error-analysis-before-evaluators",
+      "field": "io.output",
+      "before": "a counted failure taxonomy and a short list of evaluators worth building",
+      "after": "read failures, any grouped patterns with priorities, and candidate checks",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/error-analysis-before-evaluators.md"
+    },
+    {
+      "slug": "error-analysis-before-evaluators",
+      "field": "relation why (to deterministic-baseline-first)",
+      "before": "per category, a code check is preferred over a model judge",
+      "after": "where a read failure becomes a check, use code where it meets the requirements and model judgment where needed",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/error-analysis-before-evaluators.md"
+    },
+    {
+      "slug": "error-analysis-before-evaluators",
+      "field": "relation why (to separate-retrieval-from-use)",
+      "before": "found-versus-used is one split that reading failures can turn up",
+      "after": "finding, receiving, using and benefiting are one split that reading failures can turn up",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/error-analysis-before-evaluators.md"
+    },
+    {
+      "slug": "label-first-unrecoverable-step",
+      "field": "io.operation",
+      "before": "find the earliest step the run never recovers from (not the first error) and give it one root cause from a fixed taxonomy",
+      "after": "cite the events supporting an explanation; keep the first mistake, first visible symptom and point beyond recovery apart; allow several, disputed or unknown causes; check label reliability before consequential reliance",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/label-first-unrecoverable-step.md"
+    },
+    {
+      "slug": "label-first-unrecoverable-step",
+      "field": "io.output",
+      "before": "a step index and one category per failed run",
+      "after": "an evidence-based diagnosis per failed run, with its uncertainty",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/label-first-unrecoverable-step.md"
+    },
+    {
+      "slug": "bad-runs-become-regression-cases",
+      "field": "relation why (to error-analysis-before-evaluators)",
+      "before": "shared: both start from real traces of what went wrong; differs: that idea names failure categories before building checks, this one keeps the bad runs themselves as cases to re-run",
+      "after": "shared: both start from real traces of what went wrong; differs: that idea reads failures before they become rules, this one keeps the confirmed bad runs themselves as cases to re-run",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/bad-runs-become-regression-cases.md"
+    },
+    {
+      "slug": "structured-synthetic-eval-inputs",
+      "field": "relation why (to error-analysis-before-evaluators)",
+      "before": "the dimensions target the failures error analysis observed",
+      "after": "observed failures are one source of the dimensions, beside requirements and boundaries real records do not cover",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/structured-synthetic-eval-inputs.md"
+    },
+    {
+      "slug": "build-on-what-the-workspace-holds",
+      "field": "relation why (to separate-retrieval-from-use)",
+      "before": "a miss whose information sat in the workspace is a never-read failure, fixed by pointing the agent there",
+      "after": "information sitting in the workspace shows it was available, not that it was delivered, used or helped; pointing the agent there may improve access, without settling the diagnosis or the fix",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/build-on-what-the-workspace-holds.md"
+    },
+    {
+      "slug": "ablation-ladder",
+      "field": "relation why (to separate-retrieval-from-use)",
+      "before": "both split one result into causes",
+      "after": "both split one result: this one credits added ingredients, that one measures information stages, which by itself does not establish cause",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/ablation-ladder.md"
+    },
+    {
+      "slug": "grow-the-harness-from-agent-asks",
+      "field": "relation why (to error-analysis-before-evaluators)",
+      "before": "shared: build checks from real failures, not up front; differs: this one also asks the agent itself what it lacked to check its work",
+      "after": "shared: build checks from real failures and work, with requirement-based preventive cases allowed; differs: this one also asks the agent itself what it lacked to check its work",
+      "source": "review/evaluation-1-metadata-2026-11-26.json",
+      "path": "concepts/grow-the-harness-from-agent-asks.md"
+    },
+    {
+      "slug": "success-decays-with-horizon",
+      "field": "relation why (to own-unchecked-output-compounds)",
+      "before": "a chain of dependent steps with no per-step check is where an agent's unchecked errors compound",
+      "after": "a chain of dependent steps is one place an agent's unchecked errors can compound",
+      "source": "review/evaluation-2-metadata-2026-11-27.json",
+      "path": "concepts/success-decays-with-horizon.md"
+    },
+    {
+      "slug": "understanding-not-editing-limits-agents",
+      "field": "relation why (to give-the-located-target)",
+      "before": "if reading and understanding is the hard part, handing over where the edit goes removes much of the difficulty",
+      "after": "where understanding is the hard part, handing over where the edit goes can remove some of the difficulty",
+      "source": "review/evaluation-2-metadata-2026-11-27.json",
+      "path": "concepts/understanding-not-editing-limits-agents.md"
+    },
+    {
+      "slug": "understanding-not-editing-limits-agents",
+      "field": "relation why (to human-time-is-a-chosen-difficulty-scale)",
+      "before": "shared: a size or length proxy is a weak gauge of how hard a task is for an agent; differs: here lines edited, there human time and who set it",
+      "after": "shared: a size or length proxy can misgauge how hard a task is for an agent; differs: here lines edited, there human time and who set it",
+      "source": "review/evaluation-2-metadata-2026-11-27.json",
+      "path": "concepts/understanding-not-editing-limits-agents.md"
+    },
+    {
+      "slug": "human-time-is-a-chosen-difficulty-scale",
+      "field": "relation why (to understanding-not-editing-limits-agents)",
+      "before": "shared: a size or length proxy is a weak gauge of how hard a task is for an agent; differs: there lines edited, here human time and who set it",
+      "after": "shared: a size or length proxy can misgauge how hard a task is for an agent; differs: there lines edited, here human time and who set it",
+      "source": "review/evaluation-2-metadata-2026-11-27.json",
+      "path": "concepts/human-time-is-a-chosen-difficulty-scale.md"
+    },
+    {
+      "slug": "task-hardness-by-spent-budget",
+      "field": "aliases",
+      "before": [
+        "serious trial",
+        "quick exits settle nothing"
+      ],
+      "after": [
+        "serious trial",
+        "failure read with its budget"
+      ],
+      "source": "review/evaluation-2-metadata-2026-11-27.json",
+      "path": "concepts/task-hardness-by-spent-budget.md"
+    },
+    {
+      "slug": "no-weighted-composite-score",
+      "field": "aliases",
+      "before": [
+        "avoid weighted composite scores",
+        "per-competency scoring"
+      ],
+      "after": [
+        "visible score components",
+        "per-group reporting"
+      ],
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/no-weighted-composite-score.md"
+    },
+    {
+      "slug": "score-decisions-as-made",
+      "field": "aliases",
+      "before": [
+        "no hindsight labels",
+        "re-run don't simulate"
+      ],
+      "after": [
+        "no future knowledge attributed",
+        "label simulated outcomes"
+      ],
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/score-decisions-as-made.md"
+    },
+    {
+      "slug": "score-decisions-as-made",
+      "field": "relation why (to freeze-memory-before-scoring)",
+      "before": "shared: information from later must not flatter the score; differs: there the leak enters the agent's context, here it enters the grading of its past decisions",
+      "after": "shared: later information must not be passed off as available to the agent; differs: there it leaks into the agent's context, here into grading its past decisions, where later outcome evidence can still establish what happened",
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/score-decisions-as-made.md"
+    },
+    {
+      "slug": "freeze-memory-before-scoring",
+      "field": "relation why (to score-decisions-as-made)",
+      "before": "shared: later information must not flatter the score; differs: here it leaks into the agent's context, there into grading its past decisions",
+      "after": "shared: later information must not be passed off as available to the agent; differs: here it leaks into the agent's context, there into grading past decisions, where later outcome evidence can still establish what happened",
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/freeze-memory-before-scoring.md"
+    },
+    {
+      "slug": "passing-code-still-erodes",
+      "field": "relation why (to keep-detectors-out-of-the-objective)",
+      "before": "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks",
+      "after": "optimizing a structure proxy such as line count directly risks gaming it; a validated maintainability measure can still be a product requirement",
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/passing-code-still-erodes.md"
+    },
+    {
+      "slug": "penalise-each-defect-once",
+      "field": "aliases",
+      "before": [
+        "defect partition across rubric dimensions",
+        "no double deduction"
+      ],
+      "after": [
+        "no double deduction",
+        "correlated rubric evidence"
+      ],
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/penalise-each-defect-once.md"
+    },
+    {
+      "slug": "passing-code-still-erodes",
+      "field": "relation why (to deterministic-baseline-first)",
+      "before": "the structure measure is plain code, not a model judge",
+      "after": "a structure measure can be plain code where it meets the need, validated as a proxy",
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/passing-code-still-erodes.md"
+    },
+    {
+      "slug": "score-decisions-with-probabilities",
+      "field": "relation why (to open-output-over-multiple-choice)",
+      "before": "that one avoids offered options for open output; here sub-decisions that are discrete choices in real use are posed as options, scored with their probabilities",
+      "after": "that one scores the output form real use has; here sub-decisions that are discrete choices in real use are posed as options, scored with their probabilities",
+      "source": "review/evaluation-3-metadata-2026-11-27.json",
+      "path": "concepts/score-decisions-with-probabilities.md"
+    },
+    {
+      "slug": "freeze-memory-before-scoring",
+      "field": "aliases",
+      "before": [
+        "no online learning on the test stream",
+        "learn on training then freeze",
+        "no leakage into context"
+      ],
+      "after": [
+        "no answer leakage into memory",
+        "learning sequences reported as such",
+        "no leakage into context"
+      ],
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/freeze-memory-before-scoring.md"
+    },
+    {
+      "slug": "plan-benchmark-retirement",
+      "field": "io.operation",
+      "before": "date its items, write refresh and retirement criteria at design time, and check them as models are scored",
+      "after": "revisit the benchmark when exposure, repeated tuning, saturation or changing product needs weaken it",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/plan-benchmark-retirement.md"
+    },
+    {
+      "slug": "plan-benchmark-retirement",
+      "field": "io.output",
+      "before": "a refreshed release or a retired benchmark",
+      "after": "a kept, refreshed, supplemented or retired benchmark",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/plan-benchmark-retirement.md"
+    },
+    {
+      "slug": "minimize-eval-to-production-gap",
+      "field": "relation why (to select-changes-with-the-deployed-agent)",
+      "before": "shared: an eval result holds only for the setup the agent will really run in; differs: this one removes cues that tell the agent it is being tested",
+      "after": "shared: an eval result may not hold beyond the setup tested; differs: this one checks production differences, including cues that can tell the agent it is being tested",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/minimize-eval-to-production-gap.md"
+    },
+    {
+      "slug": "benchmark-contamination",
+      "field": "relation why (to freeze-memory-before-scoring)",
+      "before": "shared: test answers reaching the model inflate the score; differs: here through training data, there through learned memory or context helpers",
+      "after": "shared: test answers reaching the model can inflate the score or give unintended assistance, though exposure alone is not proven impact; differs: here through training data, there through learned memory or context helpers",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/benchmark-contamination.md"
+    },
+    {
+      "slug": "freeze-memory-before-scoring",
+      "field": "relation why (to benchmark-contamination)",
+      "before": "shared: test answers reaching the model inflate the score; differs: there through training data, here through learned memory or context helpers",
+      "after": "shared: test answers reaching the model can inflate the score or give unintended assistance, though exposure alone is not proven impact; differs: there through training data, here through learned memory or context helpers",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/freeze-memory-before-scoring.md"
+    },
+    {
+      "slug": "benchmark-contamination",
+      "field": "relation why (to pretraining-familiarity-need-not-help)",
+      "before": "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items inflate a score, there familiarity with a codebase gave no measured gain on new work it cannot have memorised",
+      "after": "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items can inflate a score, there one two-organization comparison found no significant advantage from likely codebase familiarity, not proof of equivalence or absence",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/benchmark-contamination.md"
+    },
+    {
+      "slug": "pretraining-familiarity-need-not-help",
+      "field": "relation why (to benchmark-contamination)",
+      "before": "shared: what the model saw in pretraining; differs: there memorised answers to fixed public test items inflate a score, here familiarity with a codebase gave no measured gain on new work it cannot have memorised",
+      "after": "shared: what the model saw in pretraining; differs: there memorised answers to fixed public test items can inflate a score, here one two-organization comparison found no significant advantage from likely codebase familiarity, not proof of equivalence or absence",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/pretraining-familiarity-need-not-help.md"
+    },
+    {
+      "slug": "holdout-matches-the-claim",
+      "field": "relation why (to freeze-memory-before-scoring)",
+      "before": "both keep what the agent was tuned on away from what it is scored on; this one sets how far away the scored set must be",
+      "after": "both keep unintended answers away from what is scored; this one sets how independent the scored cases must be for the claim, while declared learning sequences and regression cases are scored as such",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/holdout-matches-the-claim.md"
+    },
+    {
+      "slug": "plan-benchmark-retirement",
+      "field": "relation why (to judge-eval-by-signal-to-noise)",
+      "before": "shared: a saturated set no longer separates systems; differs: that one judges an eval at one moment, this one plans for the loss of separation as the set ages",
+      "after": "shared: a set that no longer separates systems has weakened usefulness; differs: that one judges an eval at one moment, this one revisits a reused set when exposure, tuning or saturation weaken it",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/plan-benchmark-retirement.md"
+    },
+    {
+      "slug": "plan-benchmark-retirement",
+      "field": "relation why (to benchmark-contamination)",
+      "before": "shared: items reaching training data inflate scores; differs: that one probes for memorised answers, this one sets when a set is refreshed or retired",
+      "after": "shared: items reaching training data can inflate scores; differs: that one probes for memorised answers, this one revisits a set when possible leakage weakens its usefulness",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/plan-benchmark-retirement.md"
+    },
+    {
+      "slug": "score-under-meaning-preserving-changes",
+      "field": "aliases",
+      "before": [
+        "robustness ratio",
+        "perturbation robustness",
+        "structural robustness"
+      ],
+      "after": [
+        "perturbation robustness",
+        "structural robustness"
+      ],
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/score-under-meaning-preserving-changes.md"
+    },
+    {
+      "slug": "score-under-meaning-preserving-changes",
+      "field": "relation why (to small-gaps-need-intervals)",
+      "before": "shared: both vary task phrasing and other sources across runs; differs: that one varies them so an average converges, this one reports the drop under change as its own score",
+      "after": "shared: both vary task phrasing and other sources across runs; differs: that one varies them so an average converges, this one reports how results change under verified meaning-preserving variation",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/score-under-meaning-preserving-changes.md"
+    },
+    {
+      "slug": "test-defenses-against-adaptive-attackers",
+      "field": "relation why (to lethal-trifecta)",
+      "before": "prompting defenses and detectors fall to adaptive attacks, leaving removal of a leg as the defense that holds",
+      "after": "in one study prompting defenses and detectors fell to adaptive attacks; removing a leg does not depend on detection",
+      "source": "review/evaluation-4-metadata-2026-11-27.json",
+      "path": "concepts/test-defenses-against-adaptive-attackers.md"
+    },
+    {
+      "slug": "preregister-runs-keep-failures",
+      "field": "io.operation",
+      "before": "write the manifest before admission; log skipped, timed-out and infra-failed attempts; audit winning trajectories for shortcuts",
+      "after": "for a planned comparison, fix the plan before inspecting results; keep failed, skipped, unfinished and retried attempts with reasons; audit wins for shortcuts",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/preregister-runs-keep-failures.md"
+    },
+    {
+      "slug": "preregister-runs-keep-failures",
+      "field": "io.output",
+      "before": "a result set that cannot be cherry-picked",
+      "after": "a result set with every attempt accounted for",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/preregister-runs-keep-failures.md"
+    },
+    {
+      "slug": "preregister-runs-keep-failures",
+      "field": "aliases",
+      "before": [
+        "run manifest first",
+        "append-only run ledger",
+        "no silent retries"
+      ],
+      "after": [
+        "plan before results",
+        "attempt accounting",
+        "no silent retries"
+      ],
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/preregister-runs-keep-failures.md"
+    },
+    {
+      "slug": "preregister-runs-keep-failures",
+      "field": "relation why (to append-only-memory)",
+      "before": "the ledger adds and never rewrites",
+      "after": "attempt records are added and corrected visibly, not silently rewritten",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/preregister-runs-keep-failures.md"
+    },
+    {
+      "slug": "compare-within-one-judge",
+      "field": "aliases",
+      "before": [
+        "judge-conditional levels",
+        "second-judge rescore"
+      ],
+      "after": [
+        "judge-conditional levels",
+        "common scoring"
+      ],
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/compare-within-one-judge.md"
+    },
+    {
+      "slug": "label-independent-of-compared-systems",
+      "field": "relation why (to check-the-scoring-instrument, type supports)",
+      "before": "a label set built from one system is an instrument that favours it",
+      "after": "a label set validated only by one system's output is an instrument that can favour it",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/label-independent-of-compared-systems.md"
+    },
+    {
+      "slug": "label-independent-of-compared-systems",
+      "field": "relation why (to check-the-scoring-instrument, type overlaps)",
+      "before": "shared: a comparison run by an interested party favours that party; differs: this idea is about labels drawn from one system, that one about uncaught harness and pricing errors",
+      "after": "shared: a measurement can favour what built or validated it; differs: this idea is labels validated by one system, that one grading, logging and cost code",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "concepts/label-independent-of-compared-systems.md"
+    },
+    {
+      "slug": "report-the-tail-beside-the-median",
+      "field": "aliases",
+      "before": [
+        "P75 beside median",
+        "tail share of total time"
+      ],
+      "after": [
+        "tail beside the median",
+        "distribution details"
+      ],
+      "source": "review/evaluation-6-metadata-2026-11-27.json",
+      "path": "concepts/report-the-tail-beside-the-median.md"
+    },
+    {
+      "slug": "judge-eval-by-signal-to-noise",
+      "field": "relation why (to search-on-denser-proxy)",
+      "before": "a continuous score raises the ratio, so a denser metric decides more often",
+      "after": "a valid continuous score can raise the ratio, so a denser metric can decide more often",
+      "source": "review/evaluation-6-metadata-2026-11-27.json",
+      "path": "concepts/judge-eval-by-signal-to-noise.md"
+    },
+    {
+      "slug": "compare-like-windows",
+      "field": "relation why (to ablation-ladder)",
+      "before": "that one isolates a part by adding ingredients one at a time on fixed tasks; this one credits a change made to a live system by comparing time windows, which holds only when the windows match",
+      "after": "that one isolates a part by adding or removing ingredients on fixed tasks where its contribution matters; this one judges a change to a live system across time, which needs comparable windows or another suitable design, or a qualified claim",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/compare-like-windows.md"
+    },
+    {
+      "slug": "ablation-ladder",
+      "field": "io.operation",
+      "before": "score baseline, then each added piece in turn (instructions only, raw history, curated memory)",
+      "after": "score a fair baseline and add or remove pieces where their contribution matters (such as instructions, raw history or curated memory), checking interactions where justified",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/ablation-ladder.md"
+    },
+    {
+      "slug": "ablation-ladder",
+      "field": "io.output",
+      "before": "the effect of each piece",
+      "after": "evidence on what each tested piece contributed, given the others",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/ablation-ladder.md"
+    },
+    {
+      "slug": "fork-state-per-stage",
+      "field": "io.operation",
+      "before": "verify and snapshot the state after a stage; run each later stage on an independent copy",
+      "after": "where independent comparison or stage isolation fits the question, verify and snapshot the state after a stage and run later stages on separate copies, checking shared caches and services",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/fork-state-per-stage.md"
+    },
+    {
+      "slug": "fork-state-per-stage",
+      "field": "io.output",
+      "before": "per-stage results measured from the same starting bytes",
+      "after": "per-stage results from a verified common starting state, with remaining shared state disclosed",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/fork-state-per-stage.md"
+    },
+    {
+      "slug": "attribute-by-run-boundary",
+      "field": "relation why (to record-harness-version)",
+      "before": "both keep a result from being credited to the harness when another layer produced it; this one says which layer a mechanism belongs to",
+      "after": "both keep a result from being credited to the harness when another layer produced it; this one organizes evidence by the layer a mechanism belongs to, without by itself determining cause",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/attribute-by-run-boundary.md"
+    },
+    {
+      "slug": "gate-writes-by-expected-lifespan",
+      "field": "relation why (to ablation-ladder)",
+      "before": "the no-gate arm is the mandatory baseline",
+      "after": "an optional comparison without the content filter, keeping protected admission and access checks, can show the gate's value",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/gate-writes-by-expected-lifespan.md"
+    },
+    {
+      "slug": "memory-must-beat-raw-history",
+      "field": "relation why (to ablation-ladder)",
+      "before": "the raw-history run is the baseline rung a memory system must beat before its gain counts",
+      "after": "a raw-history run may be a useful baseline for a memory system's gain where appropriate, feasible and permitted",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/memory-must-beat-raw-history.md"
+    },
+    {
+      "slug": "match-compute-to-difficulty",
+      "field": "relation why (to cost-beside-accuracy)",
+      "before": "a strategy is judged at matched compute, so its cost must be reported beside its accuracy",
+      "after": "a strategy's cost is reported beside its accuracy; matched compute is one way to test efficiency",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/match-compute-to-difficulty.md"
+    },
+    {
+      "slug": "stage-harness-change-live",
+      "field": "relation why (to compare-like-windows)",
+      "before": "promotion on live numbers compares windows that must be alike",
+      "after": "live numbers behind a promotion are interpreted with suitable comparisons or qualified conclusions, while required promotion checks remain binding",
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/stage-harness-change-live.md"
+    },
+    {
+      "slug": "judge-part-changes-by-whole-run",
+      "field": "relations",
+      "before": [
+        {
+          "to": "cost-beside-accuracy",
+          "type": "supports",
+          "why": "both judge a change by what the whole run costs",
+          "not only the part it targets": null
+        }
+      ],
+      "after": [
+        {
+          "to": "cost-beside-accuracy",
+          "type": "supports",
+          "why": "both judge a change by what the whole run costs, not only the part it targets"
+        }
+      ],
+      "source": "review/evaluation-7-metadata-2026-11-27.json",
+      "path": "concepts/judge-part-changes-by-whole-run.md"
+    },
+    {
+      "slug": "measure-oversight-in-deployment",
+      "field": "io",
+      "before": {
+        "input": "sampled deployed agent traffic",
+        "operation": "label each item into a fixed form with a model validated on human-graded samples, count mechanical signals with plain telemetry, aggregate by cluster",
+        "output": "a field baseline of autonomy",
+        "oversight and risk": null
+      },
+      "after": {
+        "input": "records of relevant deployed agent use",
+        "operation": "measure authority, approvals, interventions and outcomes from existing records, observation, code or labels checked against credible references, reporting denominators and missing data",
+        "output": "a scoped baseline of autonomy, oversight and risk for the population and period covered"
+      },
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/measure-oversight-in-deployment.md"
+    },
+    {
+      "slug": "measure-oversight-in-deployment",
+      "field": "relation why (to check-the-scoring-instrument)",
+      "before": "the field rates are only as good as the labeller that produced them, so it is validated against human grades",
+      "after": "the field rates are only as good as the labeller that produced them, so labels, human or model, are checked against credible references",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/measure-oversight-in-deployment.md"
+    },
+    {
+      "slug": "measure-oversight-in-deployment",
+      "field": "relation why (to close-the-production-loop)",
+      "before": "shared: signals come from real use, counted by code rather than by someone's recall; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials",
+      "after": "shared: signals come from real use, from relevant records, observations and attributed reports, with claims matched to the evidence; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/measure-oversight-in-deployment.md"
+    },
+    {
+      "slug": "close-the-production-loop",
+      "field": "relation why (to measure-oversight-in-deployment)",
+      "before": "shared: signals come from real use, counted by code rather than by someone's recall; differs: that builds a baseline of how people oversee agents, this turns failure signals into notes and trials",
+      "after": "shared: signals come from real use, from relevant records, observations and attributed reports, with claims matched to the evidence; differs: that builds a baseline of how people oversee agents, this turns failure signals into notes and trials",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/close-the-production-loop.md"
+    },
+    {
+      "slug": "measure-tool-benefit-not-perceived",
+      "field": "relation why (to grade-by-world-evidence)",
+      "before": "a user's or agent's report that a tool helped is a report, not evidence; judge by measured outcomes",
+      "after": "reports can provide evidence of experience or recorded observations; perceived speed alone does not establish actual productivity or causal savings, whose claims need suitable supporting evidence",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/measure-tool-benefit-not-perceived.md"
+    },
+    {
+      "slug": "judge-review-surface-by-reviewer-accuracy",
+      "field": "relation why (to measure-tool-benefit-not-perceived)",
+      "before": "shared: users' sense of a tool's benefit is not the measure; differs: that one makes timed speed the measure of a tool, here speed is itself a misleading measure of a review surface",
+      "after": "shared: experience, speed and correctness answer different questions; differs: that one assesses relevant benefits and effort across the workflow, while here speed alone does not establish reviewer accuracy",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/judge-review-surface-by-reviewer-accuracy.md"
+    },
+    {
+      "slug": "choose-the-work-mode",
+      "field": "relation why (to measure-tool-benefit-not-perceived)",
+      "before": "a mode is judged by measured outcomes, not by how fast it felt, since felt speed can be wrong in sign",
+      "after": "a mode is judged by relevant outcomes, experience included; perceived speed alone does not prove actual savings",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "concepts/choose-the-work-mode.md"
+    },
+    {
+      "slug": "review-bot-slowed-closure",
+      "field": "name",
+      "before": "Adopting an LLM review bot lengthened pull-request closure time",
+      "after": "Pull-request closure time rose after an LLM review bot was adopted",
+      "source": "review/evaluation-8-metadata-2026-11-27.json",
+      "path": "evidence/review-bot-slowed-closure.md"
+    },
+    {
+      "slug": "score-resumption-after-handoff",
+      "field": "relation why (to cost-beside-accuracy)",
+      "before": "reports a cost, the successor's events and tokens, beside the solve rate",
+      "after": "reports continuity cost, such as successor work and rediscovery, beside task outcomes",
+      "source": "review/evaluation-9-metadata-2026-11-27.json",
+      "path": "concepts/score-resumption-after-handoff.md"
+    }
+  ],
+  "excluded_archival_metadata": [
+    {
+      "slug": "own-benchmark-errors-flatter",
+      "field": "relation why (to label-independent-of-compared-systems)",
+      "before": "shared: a comparison run by an interested party favours that party; differs: that idea is about labels drawn from one system, this about uncaught harness and pricing errors",
+      "after": "shared: a comparison run by an interested party can favour that party; differs: that idea is about labels drawn from one system, this about uncaught harness and pricing errors",
+      "source": "review/evaluation-5-metadata-2026-11-27.json",
+      "path": "evidence/own-benchmark-errors-flatter.md"
+    }
+  ],
+  "queues_sha256": {
+    "review/evaluation-1-idea-rewordings-2026-11-26.md": "c47b1a48ede7d1fd4e167390281f26a47eaf77431176dda61eb5c66d2ed077e1",
+    "review/evaluation-1-metadata-2026-11-26.json": "900a10ac1a36efbda82d50e68c1274d9604e658af30e67120bb677c36d053931",
+    "review/evaluation-2-idea-rewordings-2026-11-27.md": "754a0ff8c6b6b7d8ace32c78342fe0f7f01b40e281587c0760198cddc3dc8d78",
+    "review/evaluation-2-metadata-2026-11-27.json": "01c917745c13d077a477af8f35fe36560930bb7c51bcbf37d765a3cb5421d819",
+    "review/evaluation-3-idea-rewordings-2026-11-27.md": "3c1559bf8160675013a2dfac6da1557b7c900bd2aee17787096c18696ecf4617",
+    "review/evaluation-3-metadata-2026-11-27.json": "586c5b116f61f03b4340ea9416dcdd0ca2588784d014044b0cc4ef54577ab74c",
+    "review/evaluation-4-idea-rewordings-2026-11-27.md": "ffb20ef6396ad6091f39b75247a3528796d59cc15e97e05f39dee31860a67da9",
+    "review/evaluation-4-metadata-2026-11-27.json": "4015ceb43a41b7fe920566441d3d8fe256b125fcb466244f7bbbed994b499fbc",
+    "review/evaluation-5-idea-rewordings-2026-11-27.md": "9f067146b808f808119a6536f79828d2888f72e5cdb073a682879508538e74e7",
+    "review/evaluation-5-metadata-2026-11-27.json": "048ab82e7eee6d36570c3ee4681d08bef067a3075e5342136797ee9e964c5acd",
+    "review/evaluation-6-idea-rewordings-2026-11-27.md": "f9c3f8d0f177e9958306857e5ccc77efe743bbdcee030cb7aee1589de83eb733",
+    "review/evaluation-6-metadata-2026-11-27.json": "514c402022944f034d65be9a81ed2eace3adb599d5d1e89ca42dab491c58a766",
+    "review/evaluation-7-idea-rewordings-2026-11-27.md": "6ec0e1205f5e1a718fd9217064996b93ee81b975632d2ded40d38a0fc37d12f2",
+    "review/evaluation-7-metadata-2026-11-27.json": "55efdb1f6be6d605d52807e21791b1946bb768d4fbb8fe84f8080d1662b1ceaa",
+    "review/evaluation-8-idea-rewordings-2026-11-27.md": "934da4289b138787b7259dc87e43f3d1b0115bbb2842b1ec5258544e473c8a59",
+    "review/evaluation-8-metadata-2026-11-27.json": "94673a7914695692813f71686ccd989c8b1e857a2652fb70db726455f0035fc2",
+    "review/evaluation-9-idea-rewordings-2026-11-27.md": "10b240622cdb171125190f064e861844c683374a71fd994c30bb74aa8cce6a2b",
+    "review/evaluation-9-metadata-2026-11-27.json": "818c52195710811cd6b14164eb89855339346c229a47751a592d41bc1fc5047b"
+  },
+  "refresh": [
+    "agent-memory/1",
+    "agent-memory/3",
+    "context-engineering/4",
+    "harness-engineering/6",
+    "map/1"
+  ]
+}
