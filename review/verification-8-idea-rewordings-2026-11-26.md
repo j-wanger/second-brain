@@ -65,3 +65,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - decision:agent-boundaries/3: fixed-boundary-over-approvals (new)
 - decision:map/2: controls-follow-cost-level (already queued)
 Each listed agreed bundle includes an idea whose revision these candidates would change; re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 19d686ff; review/codex-review/verification-8-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the five drafts above (37, 34, 34, 34 and 34 words), with their display names, and the eleven metadata entries in review/verification-8-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct record intact until then): review-only-the-anomalies; the relation-only candidates on controls-follow-cost-level, fixed-boundary-over-approvals and small-shards-localize-failures go with their signed records at the closeout. Unsigned (direct edit with History at the closeout): small-diffs-for-review, keep-refactors-apart-from-fixes, review-whole-change-after-slices, budget-risk-factors-per-task, and the show-machine-fix-to-who-acts relation reason.
+- Bundle refreshes: decision:agent-boundaries/3 new from verification/8; decision:map/2 already queued; nine queued in total with map/1, agent-boundaries/4, agent-boundaries/5, agent-memory/5, context-engineering/3, harness-engineering/4 and harness-engineering/8.
