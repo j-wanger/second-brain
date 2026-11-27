@@ -112,3 +112,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at e78c306c; review/codex-review/evaluation-9-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the 7 drafts above, with their display names, and the 1 typed metadata entry in review/evaluation-9-metadata-2026-11-27.json.
+- Signed: none. Direct edits with History (7): plant-a-fault-to-run-the-recovery-path, score-resumption-after-handoff, clean-continuation-by-diff-equality, fixed-failure-scenario-not-random-injection, handoff-packet-excludes-later-events, score-recovery-only-where-fault-fired, handoff-points-by-observable-events.
+- No bundle refresh from evaluation/9. Cumulative evaluation queue: 115 drafts and 69 queued metadata fields (68 applied; the evaluation/5 entry on the dropped own-benchmark-errors-flatter concept is excluded from the canonical closeout set), with five bundle refreshes (context-engineering/4, agent-memory/1, agent-memory/3, harness-engineering/6, map/1).
