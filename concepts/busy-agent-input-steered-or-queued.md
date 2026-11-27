@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: deliver-messages-when-agent-idle, type: contrasts, why: "that one times peer messages by what they change; this one gives each accepted input an accountable path (steer, queue or redirect)"}
 ---
-Input to a working agent is steered into the turn at a safe point, queued for after it, or redirects it keeping completed work, never silently dropped or replaced; unsupported or unknown delivery is reported honestly.
+Input to a busy agent is steered at a safe point, queued for after its turn, or redirects it preserving completed work. Never silently drop or replace it; report unsupported or unknown delivery honestly.
 
 ## Implementations
 - sources/repos/K9i-0__ccpocket.md: source of the steer-or-queue-never-drop technique; no separate instance
@@ -45,3 +45,4 @@ Input to a working agent is steered into the turn at a safe point, queued for af
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deliver-messages-when-agent-idle)
 - 2026-11-26 harness-engineering closeout: statement punctuation or length adjusted to meet lint (at most two sentences; body cap), same meaning as the reviewer-accepted draft; for the reviewer's check
 - 2026-11-26 harness-engineering closeout: the previous adjustment replaced; statement now the accepted wording minus "sent" and "running", with the two sentences joined (36 words), so the body meets its 250-word cap (the accepted 40 words give 254); "queued for after it" and "honestly" kept; for the reviewer's decision
+- 2026-11-26 harness-engineering closeout: statement replaced with the reviewer's 34-word wording, which keeps timing and honest reporting within the 250-word body cap

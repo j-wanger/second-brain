@@ -15,3 +15,7 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-3-working-metho
 
 ## generation-unit-size-matters (signed, unchanged)
 - Signed 2026-11-16T20:50:44.726Z: "a whole module in one call can beat filling it one function at a time" is a can-beat claim, compatible with choosing units by what the task needs; it stays unchanged.
+
+## Closeout adjustment accepted by the reviewer: seed-the-loop-with-a-draft
+- Recorded statement (38 words): "Use an existing artifact or draft when it helps, preserving source and status; check it, and revise or discard it only within existing authority. No seed call is mandatory, and a draft alone establishes neither truth nor approval."
+- Why: the accepted draft had three sentences against the two-sentence limit; joined with a semicolon and "and", meaning unchanged. The draft above stays as the reviewed history.

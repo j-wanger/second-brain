@@ -30,3 +30,11 @@ Source: sources/owner/2026-11-26-walkthrough-harness-engineering-9-messages-and-
 
 ## Closeout queue
 - The reviewer accepted all four drafts as faithful (review/codex-review/harness-engineering-9-audit-2026-11-26.md); busy-agent-input-steered-or-queued, deliver-messages-when-agent-idle, notify-owner-only-when-needed-or-ended and remind-holder-of-stalled-work are queued for the theme closeout as direct statement edits with History lines (unsigned), before final bundling. steer-stalls-with-questions stays unchanged. Nothing is applied now.
+
+## Closeout adjustment accepted by the reviewer: busy-agent-input-steered-or-queued
+- Recorded statement (34 words): "Input to a busy agent is steered at a safe point, queued for after its turn, or redirects it preserving completed work. Never silently drop or replace it; report unsupported or unknown delivery honestly."
+- Why: the accepted 40-word statement made the body 254 words against its 250-word cap; the reviewer supplied this replacement, keeping timing and honest reporting. The draft above stays as the reviewed history.
+
+## Closeout adjustment accepted by the reviewer: remind-holder-of-stalled-work
+- Recorded statement (36 words): "Remind whoever can act next on stalled work, using relevant activity, urgency and dependencies, and not people already progressing. Repeated low-value activity should not hide a real stall; in one trial, activity-blind reminders drew most rejections."
+- Why: the accepted draft had three sentences against the two-sentence limit; joined with a semicolon, words unchanged. The draft above stays as the reviewed history.
