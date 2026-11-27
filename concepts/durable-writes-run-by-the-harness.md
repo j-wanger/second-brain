@@ -1,6 +1,6 @@
 ---
 cap_exempt: "2026-11-18 set on main: other sources' lines restored verbatim (verifier m-b135) cannot fit the cap"
-name: Writes that must persist run as harness commands, not model tool calls
+name: Required writes are ensured and verified by the workflow
 aliases: [memory write as a tool call, harness-run save]
 kind: principle
 parent: null
@@ -46,3 +46,4 @@ The workflow ensures required authorized writes complete or remain visibly pendi
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 harness-engineering closeout: statement replaced per the owner's walkthrough answer on harness-engineering/1 (sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-model.md); reviewer-accepted wording (review/harness-engineering-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deterministic-baseline-first)
+- 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
