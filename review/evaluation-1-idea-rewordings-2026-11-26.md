@@ -137,3 +137,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 31d4564d; review/codex-review/evaluation-1-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the nine drafts above (40, 37, 39, 39, 29, 32, 39, 37 and 39 words as listed), with their display names, and the twelve metadata entries in review/evaluation-1-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; signatures intact until then): error-analysis-before-evaluators, label-first-unrecoverable-step, separate-retrieval-from-use. Direct edits with History: bad-runs-become-regression-cases, structured-synthetic-eval-inputs, two-step-synthetic-inputs, activation-code-proves-read, final-context-only-from-read-files, approved-observation-to-regression-case.
+- Bundle refreshes: decision:context-engineering/4 (build-on-what-the-workspace-holds); one queued from evaluation/1.
