@@ -4,7 +4,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## tests-own-their-data (signed 2026-11-16T21:22:28.204Z)
 - Conflict: its statement has every relationship-dependent test create its own data; verification/10 has each test establish its relevant starting conditions, allows reuse of fixtures, snapshots and helpers with known contents and dependencies and shared immutable data, controls shared mutable state, and requires no blanket recreation.
 - Current (40 words): "A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what."
-- Draft (40 words): "A test that depends on a relationship establishes the state it asserts on, reusing only fixtures with known contents and dependencies; fixture or schema changes ship with their test updates. Otherwise a failure reports drift, not which change broke what."
+- Draft (38 words): "A test that depends on a relationship establishes the state it asserts on, reusing only fixtures with known contents and dependencies; fixture or schema changes ship with their test updates. Uncontrolled state can obscure which change broke what."
 - Display name: "A test controls the state it asserts on" (slug kept; current "A test creates the data it asserts on").
 - Path: ./sb propose (signed rewording), owner acceptance, pull; signature intact until then at the theme closeout.
 
@@ -32,14 +32,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## time-bound-measures-the-platform (direct READ record 2026-11-17T00:20:05.277Z, not agreed)
 - Conflict: its statement says such a bound measures the operating system and always moves launches out; verification/10 tests a promised startup time, latency or deadline under appropriate conditions, including launch or cold-start cost where relevant.
 - Current (34 words): "A test that bounds wall-clock time around process launches measures the operating system, not the code under test. Assert the event instead of elapsed time, or take the launches out of the timed window."
-- Draft (38 words): "A wall-clock bound around process launches can measure the platform, not the code. Assert the event or move launches out of the timed window, unless startup time is part of the promise; then test it under appropriate conditions."
+- Draft (40 words): "A wall-clock bound around process launches can measure the platform, not the code. Where launch or cold-start cost is part of a promised startup, latency or deadline, test it under appropriate conditions; elsewhere, asserting the event can isolate the code."
 - Display name: "A time bound around process launches can measure the platform, not the code" (slug kept; current "A time bound around process launches measures the platform, not the code").
 - Path: direct edit with History; the READ record and its document are preserved exactly, including its override of inherited bundle agreement; no proposal, acceptance question or invented agreement at the theme closeout.
 
 ## wait-on-the-condition-not-time (unsigned; no direct record, not covered by any agreed bundle)
 - Conflict: its statement asks only for a condition wait; verification/10 adds a bounded deadline with useful failure information and handling of failure or early exit, while a justified intentional delay or corrected timeout stays allowed.
 - Current (39 words): "A test that waits on asynchronous work by sleeping or a fixed timeout fails when timing shifts, not when the code breaks. Wait on a condition the work produces; a longer sleep can mask the race, at higher cost."
-- Draft (38 words): "A test waiting on asynchronous work waits for the relevant state or completion signal, with a bounded deadline and useful failure output. A sleep or fixed timeout fails when timing shifts, and lengthening it can mask the race."
+- Draft (40 words): "A test waiting on asynchronous work waits for the relevant state or completion signal, with a bounded deadline and useful failure output. A fixed sleep alone cannot establish completion, and lengthening it can mask a race; justified delays stay valid."
 - Display name: kept.
 - Path: direct edit with History at the theme closeout.
 
@@ -62,7 +62,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 |---|---|---|---|
 | test-under-users-conditions | relation why (to time-bound-measures-the-platform) | but a limit users meet on cold starts must still be tested, with injected slowness | but a limit users meet on cold starts must still be tested under appropriate conditions |
 | fix-the-flaky-head | relation why (to retry-only-on-the-cause) | this one decides which flaky tests get fixed | this one prioritizes flaky tests by their consequences |
-| fix-the-flaky-head | relation why (to fix-the-class-at-a-shared-point) | a ranked list replaces case-by-case flake fixes with one recurring pass over the worst offenders | consequence-based prioritization replaces case-by-case flake fixes with a recurring pass over the most consequential |
+| fix-the-flaky-head | relation why (to fix-the-class-at-a-shared-point) | a ranked list replaces case-by-case flake fixes with one recurring pass over the worst offenders | a consequence-based ranking can group flake fixes at a shared point where that helps, alongside case-by-case fixes |
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these seven ideas or the ideas whose relation metadata is queued here; the nine refreshes already queued are unchanged.
