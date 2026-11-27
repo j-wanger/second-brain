@@ -110,3 +110,69 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Item-based: decision:evaluation/8's bundle holds measure-oversight-in-deployment, whose relation reason is queued; refresh it at the closeout. The other changed items are in no agreed decision bundle (improving-the-harness/1 is not yet recorded).
 - Citation-only text refreshes (policy unchanged, all item revisions current): the improving-the-harness/1 title substitution changed the decision text of agent-memory/7, verification/6 and evaluation/1, so their recorded bundles no longer match their text; re-record each with its existing statement and a fresh bundle at the closeout. No live refresh now. context-engineering/9's Open note does not change its revision.
 - Overlaps with earlier queues: evaluation-1, evaluation-8, verification-2, verification-6 and verification-10 queues name these items; all were applied at their theme closeouts, and every "before" value here is the current post-closeout text, so nothing conflicts.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "close-the-production-loop",
+  "draft": "Capture real-use signals reliably, from existing records and attributed reports, automating where that helps. One credible irreversible or compounding failure starts containment and investigation or a bounded trial; weigh other signals by consequence, recurrence, benefit and cost.",
+  "display_name": "Capture real-use signals reliably; contain one credible irreversible or compounding failure at once and weigh the rest by consequence"
+ },
+ {
+  "slug": "grow-the-harness-from-agent-asks",
+  "draft": "Grow the harness an agent checks its work with (tools, context, rules) from real needs: ask the agent what it lacked, checking what already exists, then build, adapt, defer or decline each request by need and value.",
+  "display_name": "Grow the agent's verification harness from its asks, judged by need"
+ },
+ {
+  "slug": "fix-the-class-at-a-shared-point",
+  "draft": "When cases truly share a cause, a repair at a shared point they pass through, such as a common helper or runner, can fix them once. Similar symptoms are clues, not proof; local or coordinated fixes remain valid.",
+  "display_name": "Fix a shared cause once, where its cases pass through"
+ },
+ {
+  "slug": "localize-the-edit-site",
+  "draft": "Before editing a skill or prompt, locate the part behind a failure where feasible; contrasting failing and passing runs is one aid. Prefer the smallest coherent edit, broader when justified, since whole-run rewrites can fix one task and break others.",
+  "display_name": null
+ },
+ {
+  "slug": "fix-where-replicates-diverge",
+  "draft": "Where replicate runs diverge, the harness may leave a decision to chance, making that point a candidate to inspect. Divergence does not prove a defect, and runs that all act alike can still be wrong.",
+  "display_name": "Inspect where replicate runs diverge"
+ },
+ {
+  "slug": "action-spectrum-fault-localization",
+  "draft": "Treat actions as statements and runs as tests; score each action with Ochiai, so actions common in and specific to failing runs rank high and routine reads rank low; take the top 10 as suspects, not causes.",
+  "display_name": null
+ },
+ {
+  "slug": "recovered-errors-count-as-failure",
+  "draft": "In a successful run, check a window around each action for an error state it introduced that was later recovered; count it as failure coverage for localization, not as a product failure.",
+  "display_name": null
+ },
+ {
+  "slug": "flaky-suite-runs-fail-together",
+  "draft": "On average 5.4% of suite runs had a flaky failure; in 21% to 57% of suites with several flaky tests, those tests failed together, a co-failure that may point to a shared cause worth investigating, not proof of one.",
+  "display_name": null
+ },
+ {
+  "slug": "framework-flakiness-floors",
+  "draft": "Flakiness floors, read from the simplest test in each framework, were under 1% for unit-test frameworks and reached 10% for some end-to-end ones; a test at its framework's floor suggests a framework-cause hypothesis worth investigating, not an established cause.",
+  "display_name": null
+ },
+ {
+  "slug": "flake-record-keeps-error-code",
+  "draft": "Keep each flake record's error code and operation from the first failing line, so flakes sharing one cause, such as file-lock errors on rename or remove, can point to a shared helper fix rather than a per-test retry.",
+  "display_name": null
+ },
+ {
+  "slug": "ignore-stdin-at-the-launcher",
+  "draft": "Spawn no-input children from the shared runner or launcher with stdin 'ignore'; for a child that needs input, supply it, then close its pipe. Check what descendants read: one agent CLI reads piped stdin until end of input.",
+  "display_name": "Give no-input child processes stdin 'ignore' at the shared launcher"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 14c2dbbc; review/codex-review/improving-the-harness-1-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 11 drafts above, with their display names, the 11 typed metadata entries in review/improving-the-harness-1-metadata-2026-11-27.json, and the historical Notes replacement for close-the-production-loop with its History line.
+- Signed, via ./sb propose and owner acceptance (2): fix-the-class-at-a-shared-point, localize-the-edit-site. Direct edits with History (9): close-the-production-loop, grow-the-harness-from-agent-asks, fix-where-replicates-diverge, action-spectrum-fault-localization, recovered-errors-count-as-failure, flaky-suite-runs-fail-together, framework-flakiness-floors, flake-record-keeps-error-code, ignore-stdin-at-the-launcher.
+- Bundle refreshes (4): evaluation/8 (holds measure-oversight-in-deployment, whose relation reason is queued); citation-only text refreshes, policies unchanged, of agent-memory/7, verification/6 and evaluation/1. No live write now.
