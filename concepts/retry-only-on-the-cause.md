@@ -8,10 +8,10 @@ hubs:
   - {hub: agent-changes-what-steers-it, role: primary}
   - {hub: wasted-model-calls, role: also}
 relations:
-  - {to: isolate-the-retry, type: overlaps, why: "shared: both govern retrying a failure; differs: this one decides whether to retry by the cause, that one how the retry runs so it cannot destroy the record"}
+  - {to: isolate-the-retry, type: overlaps, why: "shared: both govern retrying a failure; differs: this one bases a retry on the evidence after rechecking the target, that one protects the recovery record from the component that may crash"}
   - {to: bind-check-to-hash, type: borrows_from, why: "a failure belongs to the state it was about; a retry after that state moved acts on a void result"}
   - {to: limits-outside-the-agent, type: bounds, why: "a retry budget caps a loop that causes its own failures but does not fix it"}
-  - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about stopping a live run on a prediction"}
+  - {to: spend-before-the-run, type: overlaps, why: "shared: a restart can cost more than the failure it answers; differs: that idea is about choosing continuation, reset or restart from evidence"}
 ---
 An automatic retry classifies the failure from the evidence, not a status word, and check that the world has not moved before retrying. Otherwise retries can cause the failures they answer, and a bigger budget only lengthens the loop.
 
@@ -232,3 +232,4 @@ An automatic retry classifies the failure from the evidence, not a status word, 
 - 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, missed item): the sub-agent retry classification
 - 2026-11-18 c: generic-continue-prompts-do-not-rescue demoted to finding generic-continue-prompts-do-not-rescue, attached here ("A generic 'please continue' prompt ... marks a run that is failing; it does not rescue it" is an observed result from one transcript analysis; it supports retry-only-on-the-cause's "classifies the failure from the evidence" against cause-blind nudges.)
 - 2026-11-24 b182: refined with the compound-engineering repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to isolate-the-retry); relation why (to spend-before-the-run)

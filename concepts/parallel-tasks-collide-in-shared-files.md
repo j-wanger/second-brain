@@ -9,11 +9,11 @@ hubs:
   - {hub: missing-information, role: also}
 relations:
   - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers conflict because each acts without the others' changes; differs: separate tasks on one repository, not several agents on one task"}
-  - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs are rebuilt, not committed; differs: here the cost of committing them is merge conflicts between parallel changes"}
+  - {to: note-what-the-record-lacks, type: overlaps, why: "shared: derived views such as generated docs may be rebuilt rather than committed; differs: here committing them can cause merge conflicts between parallel changes, so what to commit is decided by need"}
   - {to: bind-check-to-hash, type: supports, why: "a clean merge is a new state no branch check saw, so the check must run on the merged commit"}
   - {to: merge-gate-placement-by-merge-rate, type: overlaps, why: "shared: many agents merging into one repository; differs: this one is about conflicts at merge, that one about where tests run as merges grow"}
   - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: agents working at once leave a combined result no one checked; differs: this one is textual merge conflicts in a repository, that one read dependencies on live shared state"}
-  - {to: agent-per-working-copy, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: this one says their results still conflict at merge, that one keeps them apart while they work so each merges on its own"}
+  - {to: agent-per-working-copy, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: this one says their results still conflict at merge, that one fits isolation to the work, with separate copies where they help"}
 ---
 When agents work on separate tasks in one repository at once, their changes often conflict at merge, both in source and in shared bookkeeping files (generated docs, ledgers, lockfiles). Keep derived files uncommitted and check the merged result.
 
@@ -128,3 +128,4 @@ When agents work on separate tasks in one repository at once, their changes ofte
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-23 b180: refined with gbrain's dropped autostash commit in a shared checkout (removal lens, note item 48); statement unchanged
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to note-what-the-record-lacks); relation why (to agent-per-working-copy)

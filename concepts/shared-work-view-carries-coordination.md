@@ -1,5 +1,5 @@
 ---
-name: Seeing each other's work, not messaging, coordinates parallel writers
+name: A current view of each other's work helps coordinate writers
 aliases: [shared work view, code sharing over messaging]
 kind: principle
 parent: null
@@ -7,11 +7,11 @@ theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:
-  - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: that one keeps one writer, this one says what helps when several write: a view of each other's work, not messages"}
-  - {to: share-full-traces-between-agents, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one passes earlier traces along in sequence, this one gives parallel writers a live view of each other's work"}
-  - {to: shared-roster-lets-agents-pick-roles, type: overlaps, why: "shared: a record every agent reads carries the coordination; differs: this one is a view of each other's actual work, that one a roster of the roles each has taken"}
+  - {to: single-writer-agents, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: that one makes responsibility for each change explicit, this one says a current view of each other's work helps when several write; timely messages may also suffice"}
+  - {to: share-full-traces-between-agents, type: overlaps, why: "shared: agents on one task need each other's relevant work; differs: that one carries what a receiving role needs in sequence, this one gives parallel writers a current view of each other's work"}
+  - {to: shared-roster-lets-agents-pick-roles, type: overlaps, why: "shared: a record every agent reads carries the coordination; differs: this one is a view of each other's actual work, that one visible responsibilities from which agents pick roles"}
 ---
-When several agents write parts of one change, letting each see the others' actual work, such as a shared scratchpad, task list or git remote, can carry the coordination; messages alone do not, and can leave two agents below one.
+When several agents write parts of one change, a usable current view of each other's work, such as a task list, shared artifacts or a git remote, can carry the coordination; timely messages may also suffice.
 
 ## Implementations
 - sources/repos/cooperbench__CooperBench.md: the team harness builds five coordination mechanisms as toggles; the authors read the ablation as code-sharing being the load-bearing mechanism (one model, one seed)
@@ -33,3 +33,5 @@ When several agents write parts of one change, letting each see the others' actu
 - 2026-11-18 b159: child shared-view-ranking-steers-contribution created from the agentbridge repo study; statement unchanged
 - 2026-11-18 c: shared-view-ranking-steers-contribution demoted to technique shared-view-ranking-steers-contribution, attached here ('Applied to a shared view many agents build on': 'a view ranked by impact can concentrate their work' is a condition on how the parent's shared view is built, not a separate choice.)
 - 2026-11-24 b182: Implementations line from the claude_code_agent_farm repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/8 (sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-work.md); reviewer-accepted wording (review/harness-engineering-8-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to single-writer-agents); relation why (to share-full-traces-between-agents); relation why (to shared-roster-lets-agents-pick-roles)

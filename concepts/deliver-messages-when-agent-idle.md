@@ -1,5 +1,5 @@
 ---
-name: Messages to a busy agent wait until it is idle
+name: Time peer messages by what they change
 aliases: [agent inbox, batched delivery at idle]
 kind: pattern
 parent: null
@@ -7,10 +7,10 @@ theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:
-  - {to: busy-agent-input-steered-or-queued, type: contrasts, why: "that one also steers input into the running turn at a safe point; this one holds every message until the agent is idle"}
-  - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one limits who changes the work, this one when messages between agents arrive"}
+  - {to: busy-agent-input-steered-or-queued, type: contrasts, why: "that one gives each accepted input to a busy agent an accountable path (steer, queue or redirect); this one times peer messages by what they change"}
+  - {to: single-writer-agents, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: that one makes responsibility for each change explicit, this one times messages by what they change"}
 ---
-When agents running at once can message each other, hold a message for a busy agent and deliver it as one batch once it is idle, so agents do not interrupt each other mid-task.
+When agents running at once message each other, time delivery by what a message changes: routine peer updates can wait and arrive together, while a correction that invalidates current work may need prompt delivery.
 
 ## Implementations
 - notes/items/gh-sisyphuslabs-dori-superagent.md: send() checks the target pane's state; a busy pane's messages queue in an inbox and flushInbox() delivers them as one batch when idle (unmeasured)
@@ -37,3 +37,5 @@ When agents running at once can message each other, hold a message for a busy ag
 - 2026-11-17 b120: blocking-inbox-tool (technique) attached from the CooperBench repo study; statement unchanged
 - 2026-11-17 f-b115: agent-deck supervisor waiting-only rule added (verifier b115 missed item); statement unchanged
 - 2026-11-18 b147: refined with the OpenDev repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/9 (sources/owner/2026-11-26-walkthrough-harness-engineering-9-messages-and-notifications.md); reviewer-accepted wording (review/harness-engineering-9-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to single-writer-agents); relation why (to busy-agent-input-steered-or-queued)

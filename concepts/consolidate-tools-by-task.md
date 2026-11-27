@@ -8,7 +8,7 @@ hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}
 relations:
-  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: removing tools can help; differs: that one removes aids a stronger model outgrew, this one merges overlapping tools for any model"}
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: removing tools can help; differs: that one removes aids a stronger model outgrew, this one removes confusing duplicates while keeping alternatives that serve different needs"}
 ---
 Applied to the tool set: offer a few tools, each matching a task the agent does, rather than one per API endpoint. Overlapping tools can distract the agent.
 
@@ -61,3 +61,4 @@ Applied to the tool set: offer a few tools, each matching a task the agent does,
 - 2026-11-18 f-old: persistent-human-tool-test (technique) attached from the grep-vs-embeddings note (verifier b5, missed); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-24 b185: refined with Spotify's background-agent context-engineering post; statement unchanged
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to scaffolding-expires-with-the-model)

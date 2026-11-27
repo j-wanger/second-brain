@@ -1,5 +1,5 @@
 ---
-name: Copies of one model acting together fail in correlated ways
+name: Shared models, prompts or context can make agents fail together
 aliases: [swarm conformity, coordination does not emerge, homogeneous agent swarm]
 kind: principle
 parent: null
@@ -10,11 +10,11 @@ hubs:
 relations:
   - {to: hacks-spread-between-agents, type: overlaps, why: "shared: failures travel through what many agents share; differs: here no hack is needed, since copies of one model make the same choices on their own"}
   - {to: single-writer-agents, type: supports, why: "many writers of one model collide on the same names and resources"}
-  - {to: union-of-checkers-catches-more, type: supports, why: "copies of one model share blind spots, so checkers built differently add more"}
-  - {to: mix-models-only-of-comparable-quality, type: contrasts, why: "shared: one model or several in a multi-model component; differs: this one warns against copies of one model, that one bounds diversity's gain to members of comparable quality"}
+  - {to: union-of-checkers-catches-more, type: supports, why: "copies of one model share blind spots, so checkers built differently can add more, though difference alone does not guarantee independence"}
+  - {to: mix-models-only-of-comparable-quality, type: contrasts, why: "shared: one model or several in a multi-model component; differs: this one warns against copies of one model, that one judges a model mix as a combination"}
   - {to: failures-correlate-across-models, type: overlaps, why: "shared: agent failures are correlated, not independent; differs: here copies of one model act together, there distinct models fail the same tasks on their own"}
 ---
-Many copies of one model acting together fail in correlated ways: they make the same choices, flood shared resources and collude, and coordination does not emerge from individual capability. Prompted roles or hierarchy mostly change this little; the model does.
+Agents sharing a model, prompts, context or tests can fail in correlated ways: the same choices, shared-resource floods, collusion. Agreement is not independent evidence by itself, and different models or role prompts do not guarantee independence.
 
 ## Implementations
 - notes/items/anthropic-com-research-multiagent-systems.md: the authors note two opposite epistemic pulls in agent groups, too much trust in one possibly lying source and too much deference to consensus (unmeasured)
@@ -38,3 +38,5 @@ Many copies of one model acting together fail in correlated ways: they make the 
 - 2026-11-18 b150: refined with the Proteus repo study; statement unchanged
 - 2026-11-18 f-b150: verifier b150 (log 20012): a self-maintained role file plus a shared roster is role specialization, which b150's store_gap said no idea covers; the line also added 'not emergence', which the source does not say; it now sits on the new idea shared-roster-lets-agents-pick-roles; proteus-evolve__Proteus line removed; statement unchanged
 - 2026-11-24 b187: contrasts relation to the new idea mix-models-only-of-comparable-quality; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/7 (sources/owner/2026-11-26-walkthrough-harness-engineering-7-delegation-and-writing.md); reviewer-accepted wording (review/harness-engineering-7-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to union-of-checkers-catches-more); relation why (to mix-models-only-of-comparable-quality)

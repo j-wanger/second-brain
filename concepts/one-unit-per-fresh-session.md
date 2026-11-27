@@ -1,16 +1,16 @@
 ---
-name: Long work runs as fresh sessions that each finish one listed unit
+name: Long work resumes from durable continuation records
 aliases: [incremental sessions, feature list loop, initializer and coding sessions]
 kind: process
 parent: persist-state-before-context-loss
 theme: harness-engineering
-io: {input: "a task longer than one context window", operation: "list small units with done flags once, then loop fresh sessions that orient from the list and finish one unit each", output: "progress that survives every context reset"}
+io: {input: "a task longer than one context window", operation: "keep durable continuation records (units, status, outstanding actions, evidence to resume) and resume from them, in a fresh session where that helps", output: "progress recoverable from those records, with unsaved or uncertain work made clear"}
 hubs:
   - {hub: context-budget, role: primary}
 relations:
-  - {to: generation-unit-size-matters, type: overlaps, why: "shared: the unit of work per step changes the result; differs: here the unit is sized to fit one session and is tracked in an outside list"}
+  - {to: generation-unit-size-matters, type: overlaps, why: "shared: the unit of work per step changes the result; differs: here units and their status are kept in durable records so work can resume"}
 ---
-Applied to work longer than one context window: an outside list of small units with done flags drives a loop of fresh sessions, each orienting from it and finishing one unit; otherwise the agent attempts everything at once.
+For work longer than one context window, keep the continuation state in durable records (units, status, outstanding actions, evidence to resume) so a later session can resume; start fresh sessions where they help, not automatically per unit.
 
 ## Implementations
 - notes/items/ghuntley-com-ralph.md: repomirror's fresh-process loop made about 1,100 commits across six ports for under $800 (field report; quality unmeasured)
@@ -60,3 +60,5 @@ Applied to work longer than one context window: an outside list of small units w
 - 2026-11-18 f-b140: verifier b140 (log 19177): LoopsBench line moved to the parent persist-state-before-context-loss; its sessions attempt every requirement, not one unit each; statement unchanged
 - 2026-11-18 b149: fresh-subprocess-loop-shell-stop (technique) attached from the pi-hooks repo study; statement unchanged
 - 2026-11-18 b152: refined with the SDD template repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/4 (sources/owner/2026-11-26-walkthrough-harness-engineering-4-recovery.md); reviewer-accepted wording (review/harness-engineering-4-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): io.operation; io.output; relation why (to generation-unit-size-matters)

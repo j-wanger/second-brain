@@ -1,5 +1,5 @@
 ---
-name: Give each parallel agent its own working copy and branch
+name: Fit isolation to the work
 aliases: [worktree per agent, isolated checkout per agent]
 kind: pattern
 parent: null
@@ -7,10 +7,10 @@ theme: harness-engineering
 hubs:
   - {hub: work-split-across-agents, role: primary}
 relations:
-  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: that one says their results still conflict at merge, this one keeps them apart while they work so each merges on its own"}
-  - {to: fan-out-only-for-separable-work, type: supports, why: "a separate copy and branch per subtask gives each part a clear owner"}
+  - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: several agents on separate tasks in one repository; differs: that one says their results still conflict at merge, this one fits isolation to the work, with separate copies where they help"}
+  - {to: fan-out-only-for-separable-work, type: supports, why: "a separate copy and branch, where it fits, gives a part a clear owner"}
 ---
-Give each agent working in parallel a small subtask in its own working copy and branch, untracked files included, so each result can be reviewed and merged on its own. Copy-on-write clones keep such copies cheap.
+Fit isolation to the work: a separate working copy, holding only permitted, needed files, helps independent parallel changes be reviewed and merged alone; a reliably coordinated shared workspace can also serve, and neither isolates remaining shared state.
 
 ## Implementations
 - sources/repos/electric-dragon-80000v__pi-cowboy.md: one agent per small subtask, each in a copy-on-write worktree on its own branch, on the claim that a long list of expectations invites drift (unmeasured)
@@ -31,3 +31,5 @@ Give each agent working in parallel a small subtask in its own working copy and 
 - 2026-11-18 b140: Implementations line from the Mem0 repo study; statement unchanged
 - 2026-11-18 b143: refined with the grite repo study; statement unchanged
 - 2026-11-18 b149: refined with the pi pod repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/8 (sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-work.md); reviewer-accepted wording (review/harness-engineering-8-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to parallel-tasks-collide-in-shared-files); relation why (to fan-out-only-for-separable-work)

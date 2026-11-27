@@ -1,15 +1,15 @@
 ---
-name: Regression-test the whole assembled prompt
+name: Test the parts of the assembled prompt that matter
 aliases: [prompt snapshot test, full-prompt assertion]
 kind: process
 parent: null
 theme: context-engineering
-io: {input: "the inputs a prompt builder takes", operation: "assemble the prompt and compare all of it to the expected text", output: "a failing test on any change"}
+io: {input: "the inputs a prompt builder takes", operation: "assemble the prompt and check the content and structure that matter, by full snapshot, targeted assertions or stable projections", output: "a failing test when a part that matters changes or goes missing"}
 hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
 ---
-Test prompt assembly by asserting the whole assembled system and user prompt, not substrings, so any change to its structure, formatting or content fails a test instead of passing unseen.
+Test prompt assembly for the content and structure that matter (instructions, task data, roles, escaping, conditional sections, tool definitions) by full snapshot, targeted assertions or stable projections, and check the request actually assembled at the boundary.
 
 ## Implementations
 - sources/repos/cyrusagents__cyrus.md: a CLAUDE.md testing rule bans partial checks such as toContain on prompts as too weak (unmeasured)
@@ -23,3 +23,5 @@ Test prompt assembly by asserting the whole assembled system and user prompt, no
 - 2026-11-23 b181: refined with the Hermes Agent repo study; statement unchanged
 - 2026-11-24 b182: refined with the Deep Agents repo study; statement unchanged
 - 2026-11-24 b182: bound line from the pydantic-ai repo study (assert at the send boundary; pin a projection, not the whole body); statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/2 (sources/owner/2026-11-26-walkthrough-harness-engineering-2-model-output-contracts.md); reviewer-accepted wording (review/harness-engineering-2-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): io.operation; io.output

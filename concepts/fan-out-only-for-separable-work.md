@@ -1,5 +1,5 @@
 ---
-name: Sub-agents pay only when the work separates
+name: Delegate for a concrete contribution worth its cost
 aliases: [dynamic concurrency, sub-agent fan-out, when to spawn sub-agents, fold subagents into the main loop]
 kind: tradeoff
 parent: null
@@ -12,7 +12,7 @@ relations:
   - {to: cost-beside-accuracy, type: supports, why: "fan-out raises token cost and runtime, so a gain must be read against that cost"}
   - {to: choose-the-work-mode, type: overlaps, why: "shared: an agent arrangement is used only where the work fits it; differs: this decides whether to split work across sub-agents, that whether and how far to hand work to an agent at all"}
 ---
-A sub-agent pays only when the work separates: large reads the caller does not need, complementary parts with clear owners, alternative attempts with selection, independent checking, or measured tool confusion. On small bounded tasks fan-out raises cost and lowers success.
+Delegate to another agent when it makes a concrete contribution worth its coordination cost, such as separate evidence, a different hypothesis, a separable part, an alternative candidate or independent review. Task size alone does not decide.
 
 ## Implementations
 - notes/items/claude-com-resources-articles-building-agents-when-to-fold-subagents-into-your-m.md: one customer ran about 2x faster after folding subagents into one loop (vendor claim, no quality or cost numbers)
@@ -139,3 +139,4 @@ A sub-agent pays only when the work separates: large reads the caller does not n
 - 2026-11-23 b178: refined with OpenDev's dropped ask-user subagent (removal lens, the case to avoid); statement unchanged
 - 2026-11-24 b185: single-agent-fell-with-distractor-domains attached (evidence+); refined with OpenAI's practical guide to building agents; statement unchanged
 - 2026-11-24 f-b185: verifier b185 (log 23473): OpenAI guide line restored the hedge 'not solely' tool count and the guide's other split trigger, prompt branching; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/7 (sources/owner/2026-11-26-walkthrough-harness-engineering-7-delegation-and-writing.md); reviewer-accepted wording (review/harness-engineering-7-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

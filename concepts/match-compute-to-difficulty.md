@@ -7,10 +7,10 @@ theme: harness-engineering
 hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
-  - {to: small-model-for-narrow-helpers, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: this one picks samples, search or revision per task, that one the model size per role"}
+  - {to: small-model-for-narrow-helpers, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: this one picks how extra inference compute is spent, that one the model size per role"}
   - {to: cost-beside-accuracy, type: supports, why: "a strategy is judged at matched compute, so its cost must be reported beside its accuracy"}
-  - {to: spend-before-the-run, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea is about not restarting a live run, this one about choosing samples, search or revision per task"}
-  - {to: coverage-then-selection, type: overlaps, why: "shared: how extra inference compute pays; differs: this one picks the method per task, that one splits any sampling gain into coverage and selection"}
+  - {to: spend-before-the-run, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea is about choosing continuation, reset or restart from evidence, this one about how extra inference compute is spent"}
+  - {to: coverage-then-selection, type: overlaps, why: "shared: how extra inference compute pays; differs: this one picks the compute method by what earns its cost, that one splits any sampling gain into coverage and selection"}
 ---
 The best way to spend extra inference compute (parallel samples, search against a verifier, sequential revision) depends on how hard the task is for that model. One fixed method wastes budget; estimate difficulty on unseen tasks and choose per task.
 
@@ -55,3 +55,4 @@ The best way to spend extra inference compute (parallel samples, search against 
 - 2026-11-18 c: route-on-early-turn-evidence demoted to technique route-on-early-turn-evidence, attached here ("Applied to choosing a cheap or strong model ... the cheap model's first turns ... can" show difficulty is a specific way to carry out match-compute-to-difficulty's "estimate difficulty and choose per task".)
 - 2026-11-18 c: thinking-can-eat-the-reply-cap demoted to technique thinking-can-eat-the-reply-cap, attached here ("For short structured calls, turn thinking off" is a narrower setting of match-compute-to-difficulty's choice of how much inference compute a call gets ("one fixed method wastes budget ... choose per task"), with a failure (empty reply) as its reason.)
 - 2026-11-16 p: owner accepted proposal match-compute-to-difficulty@b112; statement replaced
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to small-model-for-narrow-helpers); relation why (to spend-before-the-run); relation why (to coverage-then-selection)

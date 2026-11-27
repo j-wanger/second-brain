@@ -1,5 +1,5 @@
 ---
-name: An unattended agent interrupts its owner only when it needs them or has ended
+name: Notify an unattended owner when it matters
 aliases: [push notification rules, owner alerts, needs-you events]
 kind: pattern
 parent: null
@@ -11,7 +11,7 @@ relations:
   - {to: remind-holder-of-stalled-work, type: overlaps, why: "shared: interrupt a person only when needed; differs: this one picks which of an unattended agent's events reach its own owner, that one which person a service reminds about stalled work"}
   - {to: turn-end-is-not-work-end, type: overlaps, why: "shared: a finished turn does not mean finished work, so done waits for pending work; differs: this one picks which events reach the owner, that one keeps the session alive"}
 ---
-An unattended agent should push to its owner only when it needs them or has ended. Dedupe alerts by event id, send none when replaying after a reconnect, and hold 'done' until child work settles.
+Keep an unattended agent's notifications quiet: alert its owner when input is needed, work finishes or fails, or a significant blocker, risk or agreed milestone warrants it. Avoid repeat alerts; on reconnect, reconcile unresolved needs.
 
 ## Implementations
 - notes/items/gh-k9i-0-ccpocket.md: pushes only needs-you (permission request, question, plan ready), ended and goal-transition events; dedupes by tool-use id; a first snapshot after reconnect never notifies (unmeasured)
@@ -51,3 +51,4 @@ An unattended agent should push to its owner only when it needs them or has ende
 - 2026-11-18 b159: second Implementations line from the HAPI repo study; statement unchanged
 - 2026-11-18 f-b159: verifier b159 (log 21227): sources/repos/tiann__hapi.md permission-relay line removed: relaying prompts and approvals to a remote client is remote control, not a rule on when to notify (verifier b69 log 10694, removed in f-b69 log 11474); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/9 (sources/owner/2026-11-26-walkthrough-harness-engineering-9-messages-and-notifications.md); reviewer-accepted wording (review/harness-engineering-9-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

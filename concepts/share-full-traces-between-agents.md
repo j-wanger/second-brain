@@ -7,8 +7,8 @@ theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:
-  - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one passes the earlier decisions along, that one keeps a single writer"}
-  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's actual work, not messages; differs: that one gives parallel writers a live view, this one passes earlier traces along in sequence"}
+  - {to: single-writer-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one carries what the receiving role needs, that one makes responsibility for each change explicit"}
+  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: agents on one task need each other's relevant work; differs: that one gives parallel writers a current view, this one carries what a receiving role needs in sequence"}
 ---
 When several agents work on one task, pass each one the full trace of earlier actions, not just a task message, except to a stronger model taking over. Earlier turns and tool calls carry decisions a copied task leaves out.
 
@@ -83,3 +83,4 @@ When several agents work on one task, pass each one the full trace of earlier ac
 - 2026-11-18 c: handoff-keeps-words-loses-force demoted to finding handoff-keeps-words-loses-force, attached here (An observed failure ('words can survive while its force is lost') of a summarized handoff, which is the case share-full-traces-between-agents warns against by passing 'the full trace ... not just a task message'.)
 - 2026-11-16 p: owner accepted proposal share-full-traces-between-agents@b59; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to single-writer-agents); relation why (to shared-work-view-carries-coordination)

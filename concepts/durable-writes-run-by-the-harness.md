@@ -8,9 +8,9 @@ theme: harness-engineering
 hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:
-  - {to: deterministic-baseline-first, type: borrows_from, why: "code, not the model, does a step code can do; here the step is the write itself"}
+  - {to: deterministic-baseline-first, type: borrows_from, why: "the workflow chooses code or a model by what each step needs; here the step is ensuring a required write completes and is verified"}
 ---
-Run a write that must persist, such as saving a memory, as a command the harness runs, not as a tool the model calls. A model's tool call can go missing by mode or model, silently losing the write.
+The workflow ensures required authorized writes complete or remain visibly pending or failed, checking the actual destination and result. Models may draft content or invoke write tools; optional model recall alone cannot ensure persistence.
 
 ## Implementations
 
@@ -44,3 +44,5 @@ Run a write that must persist, such as saving a memory, as a command the harness
 - 2026-11-18 b163: refined with a second ARIS repo study; statement unchanged
 - 2026-11-18 f-m-b135: Letta Code and open-swe lines restored to their lane wording (verifier m-b135, logs 19057 and 19058): the merge repair had cut claims to fit the cap; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 harness-engineering closeout: statement replaced per the owner's walkthrough answer on harness-engineering/1 (sources/owner/2026-11-26-walkthrough-harness-engineering-1-code-and-model.md); reviewer-accepted wording (review/harness-engineering-1-idea-rewordings-2026-11-26.md); unsigned, so a direct edit
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deterministic-baseline-first)

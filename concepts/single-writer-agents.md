@@ -7,12 +7,12 @@ theme: harness-engineering
 hubs:
   - {hub: missing-information, role: primary}
 relations:
-  - {to: deliver-messages-when-agent-idle, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: this one limits who changes the work, that one when messages between agents arrive"}
-  - {to: share-full-traces-between-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one keeps a single writer, that one passes the earlier decisions along"}
-  - {to: independent-verifier, type: supports, why: "a reviewer that adds findings but never edits is an extra agent contributing intelligence, not actions"}
+  - {to: deliver-messages-when-agent-idle, type: overlaps, why: "shared: several agents working at once must not disrupt each other's work; differs: this one makes responsibility for each change explicit, that one times messages by what they change"}
+  - {to: share-full-traces-between-agents, type: overlaps, why: "both answer conflicting unstated choices between agents on one task; this one makes responsibility for each change explicit, that one carries what the receiving role needs"}
+  - {to: independent-verifier, type: supports, why: "a reviewer adds findings, or a proposed patch in its own permitted area, while independent acceptance of the result is kept"}
   - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel writers conflict; differs: that one is separate tasks on one repository, this one several agents on one task"}
-  - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: concurrent writers break each other's assumptions; differs: this one keeps one writer, that one orders several writers by rank"}
-  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: this one keeps one writer, that one says what helps when several write"}
+  - {to: concurrent-agents-conflict-through-reads, type: overlaps, why: "shared: concurrent writers break each other's assumptions; differs: this one makes responsibility for each change explicit, that one tracks what each writer read"}
+  - {to: shared-work-view-carries-coordination, type: overlaps, why: "shared: parallel writers on one task fail to integrate; differs: this one makes responsibility for each change explicit, that one gives writers a current view of each other's work"}
 ---
 When several agents work on one task, only one of them changes the work. Each action carries unstated choices, so parallel writers conflict; other agents contribute review, answers or gathered results.
 
@@ -94,3 +94,4 @@ When several agents work on one task, only one of them changes the work. Each ac
 - 2026-11-18 b160: Implementations line from the trufflehog repo study; statement unchanged
 - 2026-11-18 f-assess: subagent-gains-only-on-longest-tasks and parallel-writers-built-a-compiler (evidence-) attached (assessment item 6): parallel writers paid off on the longest tasks and on split work; statement unchanged, rewording proposed
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to deliver-messages-when-agent-idle); relation why (to share-full-traces-between-agents); relation why (to independent-verifier); relation why (to concurrent-agents-conflict-through-reads); relation why (to shared-work-view-carries-coordination)

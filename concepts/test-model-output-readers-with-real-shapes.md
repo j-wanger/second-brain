@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: passing-code-still-erodes, type: overlaps, why: "shared: a pass rate or coverage number hides weak code; differs: that one tracks structure over iterations, this one how the harness code that reads model output is tested"}
 ---
-Code that consumes model output is a large, weakly tested share of agent harnesses, and many of its branches only check presence or shape. Fake responses in its tests should keep real response shapes at the real binding.
+Test model-output readers and the paths that use their results with fixtures faithful to the actual interface, recorded or constructed. Check important resulting actions and state, and keep assumptions in fakes distinct from observed behaviour.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-04921.md: a study of ten agent harnesses and a test generator whose contract rules keep real response shapes and put fakes at the real binding
@@ -40,3 +40,4 @@ Code that consumes model output is a large, weakly tested share of agent harness
 - 2026-11-18 f-b152: Implementations line from the ReviewBench repo study (verifier b152 missed item, log 20327): the agent-contract advice to cap findings and check the model's JSON parses was folded into another line's quote and never stored; statement unchanged
 - 2026-11-18 f-b138: langfuse__langfuse line moved to the new idea dry-run-without-the-model (verifier b138, log 18854): the source emits synthetic output, so it does not show fakes keeping real response shapes
 - 2026-11-23 b181: refined with the KiroCrew repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement replaced per the owner's walkthrough answer on harness-engineering/2 (sources/owner/2026-11-26-walkthrough-harness-engineering-2-model-output-contracts.md); reviewer-accepted wording (review/harness-engineering-2-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

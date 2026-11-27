@@ -1,5 +1,5 @@
 ---
-name: Cap parallel agent lanes at the shared constraint
+name: Bound parallel work by what the workflow supports
 aliases: [work-in-progress limit for agents, WIP cap, pull by capacity]
 kind: tradeoff
 parent: null
@@ -11,7 +11,7 @@ relations:
   - {to: parallel-tasks-collide-in-shared-files, type: overlaps, why: "shared: parallel agent lanes cost more than their count suggests; differs: that one is merge conflicts in shared files, this one queueing at shared reviewers, runners or CPU"}
   - {to: judge-part-changes-by-whole-run, type: borrows_from, why: "a cap is judged by end-to-end lead time, measured over the full span"}
 ---
-Limiting agent lanes in flight can help through queueing at shared constraints, such as a reviewer, CI runners or CPU; set the cap from the scarcest one, not free slots (inferred from a human-team case).
+Limiting agent lanes in flight can help through queueing at shared constraints such as a reviewer, CI runners or CPU (inferred from a human-team case). Bound parallel work by what the whole workflow supports, adjusting at bottlenecks.
 
 ## Implementations
 - notes/items/pureadmin-qub-ac-uk-ws-portalfiles-portal-724967-lean-software-management-bbc-wo.md: a note applying a lean case study to parallel coding-agent lanes; the transfer to agents is the note author's inference, not measured
@@ -32,3 +32,4 @@ Limiting agent lanes in flight can help through queueing at shared constraints, 
 - 2026-11-18 b156: admit-by-model-on-shared-router (technique) attached from the Prospero repo study; statement unchanged
 - 2026-11-23 b181: refined with the AgentSWE repo study; statement unchanged
 - 2026-11-24 b182: team-runs-hit-container-startup-timeout attached as evidence+ from the CooperBench repo study; statement unchanged
+- 2026-11-26 harness-engineering closeout: statement and name replaced per the owner's walkthrough answer on harness-engineering/8 (sources/owner/2026-11-26-walkthrough-harness-engineering-8-concurrent-work.md); reviewer-accepted wording (review/harness-engineering-8-idea-rewordings-2026-11-26.md); unsigned, so a direct edit

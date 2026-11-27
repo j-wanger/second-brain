@@ -8,7 +8,7 @@ hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: wasted-model-calls, role: also}
 relations:
-  - {to: tool-interface-is-context, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: this one changes the unit of action from one call to a program over calls"}
+  - {to: tool-interface-is-context, type: overlaps, why: "shared: how tools are offered shapes how the agent uses them; differs: this one lets the agent combine calls in a program or batch when that helps"}
 ---
 Let an agent write and run a small program over its tools each turn, sequencing, looping and combining calls, instead of one tool call per model turn, so the model is not in every iteration of a loop.
 
@@ -31,3 +31,4 @@ Let an agent write and run a small program over its tools each turn, sequencing,
 - 2026-11-18 b146: refined with the OpenAI Agents SDK repo study; statement unchanged
 - 2026-11-18 b157: refined with the DSPy repo study; statement unchanged
 - 2026-11-18 f-b138: langfuse__langfuse line removed (verifier b138, log 18855): the source demands one command per Bash call, which points away from combining calls in one program
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to tool-interface-is-context)

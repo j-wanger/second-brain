@@ -9,7 +9,7 @@ hubs:
   - {hub: unchecked-verdicts, role: also}
 relations:
   - {to: feedback-names-the-failure, type: bounds, why: "naming the failing stage without freezing passed work recovered nothing in the source's test"}
-  - {to: fork-state-per-stage, type: overlaps, why: "shared: check the state after each stage; differs: that idea isolates stages to measure them, this one keeps passed work fixed so a retry starts from it"}
+  - {to: fork-state-per-stage, type: overlaps, why: "shared: check the state after each stage; differs: that idea isolates stages to measure them, this one keeps accepted work so a retry starts from it, reopening it when its inputs change"}
 ---
 In a chained agent pipeline, check each stage when it finishes and freeze it once accepted, so a retry redoes only the stage that failed. One check at the end, even with many retries, may recover nothing.
 
@@ -49,3 +49,4 @@ In a chained agent pipeline, check each stage when it finishes and freeze it onc
 - 2026-11-18 b162: refined with the Vite+ repo study; statement unchanged
 - 2026-11-18 f-b162: verifier b162 (log 21495): sources/repos/veriker__admit-only-what-rederives.md line removed: run_pipe.py is the same checkpointing arm the notes/items/gh-veriker-admit-only-what-rederives.md line already records; a second study of one repository, or a paper and its own repo, is not a second source; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to fork-state-per-stage)
