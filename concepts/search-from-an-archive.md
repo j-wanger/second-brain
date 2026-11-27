@@ -1,5 +1,5 @@
 ---
-name: Self-improvement search draws parents from an archive, not only the best
+name: "A search may draw parents from an archive of varied variants"
 aliases: ["stepping-stone archive", "open-ended search", "keep varied variants"]
 kind: pattern
 parent: null
@@ -109,3 +109,4 @@ When an agent searches over its own harness or prompts, keeping varied variants 
 - 2026-11-19 f-owner: owner ruling 2026-11-19 recorded as a Notes line; evidence+ items without an archive comparison detached (17 moved to the ideas or techniques they bear on, 2 left on their other ideas); statement unchanged
 - 2026-11-27 improving-the-harness closeout: aliases revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to note-is-a-bet) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to self-correction-needs-external-signal) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to build-on-the-surviving-parent) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal search-from-an-archive@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

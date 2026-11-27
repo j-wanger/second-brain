@@ -1,5 +1,5 @@
 ---
-name: The mutation step reads evidence from the whole population
+name: "The mutation step can read evidence from the wider population"
 aliases: [population-wide evidence, group distillation, population block]
 kind: pattern
 parent: search-from-an-archive
@@ -51,3 +51,4 @@ Applied to the proposal step: the proposer can read outcomes from other evaluate
 - 2026-11-18 b155: bound line from the EvoSkill repo study; statement unchanged
 - 2026-11-18 b156: proposer-sees-best-traces-and-task-impact (technique) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-27 p: owner accepted proposal mutation-reads-the-population@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

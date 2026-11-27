@@ -1,5 +1,5 @@
 ---
-name: Fix a recurring failure class once, where every case passes through
+name: "Fix a shared cause once, where its cases pass through"
 aliases: [class fix, shared-point fix]
 kind: principle
 parent: null
@@ -38,3 +38,4 @@ When cases truly share a cause, a repair at a shared point they pass through, su
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-27 p: owner accepted proposal fix-the-class-at-a-shared-point@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

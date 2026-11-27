@@ -1,5 +1,5 @@
 ---
-name: Re-score earlier task sets after each later round of self-improvement
+name: "Recheck earlier capabilities after later rounds of self-improvement"
 aliases: [harness forgetting, retention across evolution stages, continual harness evolution]
 kind: principle
 parent: score-final-state
@@ -27,3 +27,4 @@ Applied to an agent improved over a sequence of task types: check relevant earli
 - 2026-11-18 b159: Implementations line from the SelfImprove-Bench repo study; statement unchanged
 - 2026-11-27 improving-the-harness closeout: relation why (to flat-curve-is-not-convergence) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); relation why (to holdout-matches-the-claim) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal rescore-earlier-tasks-after-evolving@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

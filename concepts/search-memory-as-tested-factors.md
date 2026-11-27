@@ -1,5 +1,5 @@
 ---
-name: A search remembers named factors whose effect is tested, not summaries of past candidates
+name: "Search memory may hold summaries, lessons, hypotheses or factors, with claimed effects evidenced"
 aliases: [idea memory, factor memory, testable experience]
 kind: pattern
 parent: null
@@ -41,3 +41,4 @@ A search's memory of past candidates can hold summaries, lessons, hypotheses or 
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 improving-the-harness closeout: relation why (to ablation-ladder) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to induce-routines-from-successes) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal search-memory-as-tested-factors@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

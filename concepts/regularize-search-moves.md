@@ -1,5 +1,5 @@
 ---
-name: Regularize how a harness search moves, not what it may edit
+name: "Regulating how a harness search moves can limit overfitting"
 aliases: [regularized self-improvement, RRSI]
 kind: pattern
 parent: null
@@ -101,3 +101,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18747): the same better-harness example from the deepagents note is already on this idea as the case to avoid
 - 2026-11-27 improving-the-harness closeout: relation why (to holdout-matches-the-claim) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal regularize-search-moves@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

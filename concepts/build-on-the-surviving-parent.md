@@ -1,5 +1,5 @@
 ---
-name: Under a small budget, build on the best so far, not the original
+name: "Under a small budget, building on the best so far can beat restarting"
 aliases: [lineage is memory, parent inheritance, seed-reset versus parent]
 kind: principle
 parent: null
@@ -26,3 +26,4 @@ Building on the best candidate so far, rather than rewriting the original each r
 - 2026-11-18 b155: diverse-sample-helped-only-seed-reset (evidence+) attached from the lineage-is-memory repo study; statement unchanged
 - 2026-11-27 improving-the-harness closeout: relation why (to seed-the-loop-with-a-draft) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal build-on-the-surviving-parent@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

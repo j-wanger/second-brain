@@ -1,5 +1,5 @@
 ---
-name: Search on a denser proxy, promote on the strict metric
+name: "A denser proxy can guide search; acceptance checks the strict requirements"
 aliases: [training signal vs promotion metric, dense search signal]
 kind: pattern
 parent: null
@@ -33,3 +33,4 @@ When the strict metric is too sparse to reward small changes, a denser valid pro
 - 2026-11-17 f-fix-b95: exact-success-hidden-by-mean changed from evidence+ to evidence- (verifier fix-b95, log 14311); the statement's strict-at-the-end clause is what caught the drop, so no rewording proposed
 - 2026-11-27 improving-the-harness closeout: relation why (to judge-eval-by-signal-to-noise) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal search-on-denser-proxy@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

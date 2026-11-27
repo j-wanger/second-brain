@@ -1,5 +1,5 @@
 ---
-name: Apply the deployment rule once, at the end of the search
+name: "Keep stepping stones in search; apply final requirements at acceptance"
 aliases: [promotion rule versus selection rule, stepping-stone promotion, multi-objective promotion]
 kind: pattern
 parent: search-from-an-archive
@@ -18,3 +18,4 @@ Applied to a search with several goals, such as quality and cost: a candidate im
 - 2026-11-16 b19: created from ParetoSaddler as a child of search-from-an-archive; it adds the split between the per-step promotion rule and the final selection rule
 - 2026-11-16 p: owner accepted proposal promote-loosely-select-at-the-end@f-b56; statement replaced
 - 2026-11-27 p: owner accepted proposal promote-loosely-select-at-the-end@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

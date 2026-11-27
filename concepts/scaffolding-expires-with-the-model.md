@@ -1,5 +1,5 @@
 ---
-name: Harness aids expire as models change
+name: "Keep or retire an aid by purpose and evidence, not model expiry"
 aliases: ["aid review by purpose", "keep, narrow or retire an aid"]
 kind: principle
 parent: null
@@ -139,3 +139,4 @@ An aid such as a reminder, forced tool or extra agent can help in one task, role
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to exceptions-retire-by-check)
 - 2026-11-27 improving-the-harness closeout: aliases revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); relation why (to select-changes-with-the-deployed-agent) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); relation why (to note-is-a-bet) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Implementations line (notes/items/claude-com-blog-seeing-like-an-agent.md) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal scaffolding-expires-with-the-model@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

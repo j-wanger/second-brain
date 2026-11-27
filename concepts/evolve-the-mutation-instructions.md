@@ -1,5 +1,5 @@
 ---
-name: Evolve the mutation instructions along with the candidates
+name: "Mutation instructions can evolve along with the candidates"
 aliases: [hypermutation, self-referential prompt evolution, evolving mutation prompts]
 kind: pattern
 parent: search-from-an-archive
@@ -26,3 +26,4 @@ Applied to the proposal step: the instructions that produce mutations can evolve
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
 - 2026-11-18 b141: refined with the SkillOpt repo study; statement unchanged
 - 2026-11-27 p: owner accepted proposal evolve-the-mutation-instructions@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

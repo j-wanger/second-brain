@@ -1,5 +1,5 @@
 ---
-name: Do not optimize against the detector you watch with
+name: "A detector you optimize against needs independent checks"
 aliases: ["detector under optimization pressure", "obfuscation under monitor pressure"]
 kind: principle
 parent: null
@@ -17,7 +17,7 @@ relations:
 A detector optimized against can stop seeing what it was built to catch. Use one in a reward or selection only when justified and checked, with independent outcome evidence.
 
 ## Implementations
-- notes/items/gh-mskelton-eslint-plugin-playwright.md: record lint on agent tests, not fail on it, until shown to track mutant kills; style-breaking tests can still catch bugs (unmeasured)
+- notes/items/gh-mskelton-eslint-plugin-playwright.md: record lint on agent tests, not fail on it, until shown to track mutant kills; style-breaking tests can still catch bugs (unmeasured) Policy note: the never-target and never-gate recommendations below are conditional supporting material under improving-the-harness/6, not overrides.
 
 - notes/items/arxiv-org-abs-2503-11926.md: a reasoning monitor in the reward, or rejecting samples until it accepts, taught a coding agent to hide reward hacks; the authors' only remedy is held-out ground truth
 - notes/items/arxiv-org-abs-2503-11926.md: patching only monitor-flagged environment holes is a slow selection toward hacks the monitor cannot see (not yet observed)
@@ -83,3 +83,4 @@ A detector optimized against can stop seeing what it was built to catch. Use one
 - 2026-11-18 f-b149: verifier b149 (log 19892): the b69 Desloppify note already carries the same score-as-goal choice; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
 - 2026-11-27 improving-the-harness closeout: relation why (to passing-code-still-erodes) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to self-correction-needs-external-signal) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to grade-by-world-evidence) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); aliases revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
 - 2026-11-27 p: owner accepted proposal keep-detectors-out-of-the-objective@improving-the-harness-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 improving-the-harness closeout: display name revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled; Implementations line (notes/items/gh-mskelton-eslint-plugin-playwright.md) policy note appended per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json), applied after the accepted statement was pulled, as deferred for the body cap.
