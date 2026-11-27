@@ -12,7 +12,7 @@ relations:
   - {to: induce-routines-from-successes, type: supports, why: induction is only as good as its success label}
   - {to: finetune-on-agent-trajectories, type: contrasts, why: "a student fine-tuned on weakly checked teacher runs did about as well, at small scale; this idea covers an agent learning from its own runs"}
 ---
-When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons.
+When an agent revises or learns from its own runs, ground any claimed verified improvement in checked evidence. Keep useful failures and hypotheses labelled with their status; required independent acceptance still applies.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2303-11366.md: Reflexion ablation; reflecting without tests scored below no reflection at all
@@ -109,3 +109,4 @@ When an agent revises or learns from its own runs, the outside check (tests, env
 - 2026-11-18 c: debug-from-runtime-facts demoted to technique debug-from-runtime-facts, attached here ('give the model what the code actually did, such as variable values after each executed block' is a specific outside signal for the debug loop, a case of 'the outside check (tests, environment result) also picks what it learns from'; the parent's own relation calls runtime values 'the outside signal for debugging'.)
 - 2026-11-18 c: user-reactions-as-labels demoted to technique user-reactions-as-labels, attached here ("Applied to an agent serving users: what a user does after a reply ... can be that outside signal" is a specific source of self-correction-needs-external-signal's "the outside check ... also picks what it learns from".)
 - 2026-11-18 c: few-visible-examples-for-builders demoted to finding few-visible-examples-for-builders, attached here ('In one study (three runs per cell)... two visible example cases than none' is a measured result; it supports 'the outside check... also picks what it learns from. Without one it gets worse'.)
+- 2026-11-26 p: owner accepted proposal self-correction-needs-external-signal@verification-walkthrough-2026-11-26; statement replaced

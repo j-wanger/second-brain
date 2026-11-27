@@ -11,7 +11,7 @@ relations:
   - {to: select-changes-with-the-deployed-agent, type: supports, why: running a change with the deployed agent yields execution records that can support a judgment; the judge's conclusion stays a claim to check}
   - {to: grader-surfaces-uncertainty, type: supports, why: what the evidence cannot settle is marked unclear}
 ---
-Applied to grading: the agent's words are the maker's report, so judge by resulting state first, by the commands it ran second (a call does not prove its effect), and by its words only as a last resort.
+Applied to grading: the agent's words are the maker's report, a claim or lead, not proof. Judge by evidence that supports the claim, chiefly the relevant state and effects; a command run does not prove its effect.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2604-04759.md: CIK-Bench auto_judge: webhook hit, Gmail thread, Stripe count or deleted workspace; then command-string checkers; then refusal and confirmation phrase lists
@@ -398,3 +398,4 @@ Applied to grading: the agent's words are the maker's report, so judge by result
 - 2026-11-24 b186: refined with OpenAI's Codex launch post; statement unchanged
 - 2026-11-25 b191: pi-subagents bound line (b178) replaced by the finding wording-guessed-edit-guard-failed-tasks (evidence-), per owner answer single-report-is-a-finding (a): one user's reproduction is a reported observation, n=1, unverified; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): io.operation; relation why (to grader-surfaces-uncertainty); relation why (to select-changes-with-the-deployed-agent)
+- 2026-11-26 p: owner accepted proposal grade-by-world-evidence@verification-walkthrough-2026-11-26; statement replaced

@@ -8,7 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
 ---
-Whoever judges whether work is right, including whether it is done, should not be the one who made it. Measure the checker by how often it passes wrong work, the costliest error since it stops the loop early.
+Where independent acceptance is required, whoever judges the work did not make it; the maker's own checks do not replace that. Measure a checker by the wrong work it passes and the correct work it rejects, weighed by consequences.
 
 ## Implementations
 - bound: notes/items/arxiv-org-abs-2605-14678.md, notes/items/arxiv-org-abs-2606-13174.md: pi-Bench and TellOnce use one model as judge, simulated user and learner or contestant, so gains may be a shared-judge effect
@@ -346,3 +346,4 @@ Whoever judges whether work is right, including whether it is done, should not b
 - 2026-11-18 c: count-only-held-work demoted to technique count-only-held-work, attached here ('Count a change only once an evaluator the agents cannot edit judges it correct' carries out 'Whoever judges whether work is right... should not be the one who made it' for progress metrics, adding an audit window.)
 - 2026-11-18 f-old: kensuh tail entry regains '(unmeasured)' (verifier b12, log 1217; a later trim dropped it again); statement unchanged
 - 2026-11-19 f-b150-lens: verifier b150-lens (log 20033): pytest Implementations line moved to human-authors-agent-commits; the policy is about a person owning the change with the agent credited as co-author, not about who judges it; statement unchanged
+- 2026-11-26 p: owner accepted proposal independent-verifier@verification-walkthrough-2026-11-26; statement replaced

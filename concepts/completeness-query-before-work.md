@@ -9,7 +9,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
 ---
-Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts.
+Applied to a change spread over many sites: finding every site is the hard part, so plan before implementation how completeness will be shown, by an inventory, search or structural check. A zero-result search proves only what it can detect.
 
 ## Implementations
 - notes/items/sourcegraph-com-blog-large-scale-code-changes.md: Batch Changes practice of a saved search that returns zero results when done; the transform is easy, finding and proving every site is hard (unmeasured)
@@ -22,3 +22,4 @@ Applied to a change spread over many sites: finding every site is the hard part,
 - 2026-11-16 b40: whole-graph-beat-per-symbol-deletion (evidence+) attached from Google's Sensenmann post; statement unchanged
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): io.operation; io.output
+- 2026-11-26 p: owner accepted proposal completeness-query-before-work@verification-walkthrough-2026-11-26; statement replaced

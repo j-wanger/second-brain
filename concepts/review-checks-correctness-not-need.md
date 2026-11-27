@@ -10,7 +10,7 @@ relations:
   - {to: independent-verifier, type: bounds, why: "an independent checker may still judge only whether the work is right, not whether it is needed"}
   - {to: passing-code-still-erodes, type: supports, why: "tests and gates that pass make unneeded code look careful"}
 ---
-Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent.
+Checks of code correctness can miss whether the work should exist; a wrong premise can pass review and tests. Before implementation, check the work against the request and project purpose.
 
 ## Implementations
 - notes/items/gh-humanlayer-advanced-context-engineering-for-coding-agents.md: one bad research line leads to thousands of bad code lines, so people review research and plans, not code; a later essay brings back code review (n=1 evidence)
@@ -47,3 +47,4 @@ Model reviewers and gates check whether code is correct, not whether it should e
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-24 b182: refined with the compound-engineering repo study (plan confirmation by plan depth); statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): relation why (to independent-verifier)
+- 2026-11-26 p: owner accepted proposal review-checks-correctness-not-need@verification-walkthrough-2026-11-26; statement replaced

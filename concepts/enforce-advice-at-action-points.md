@@ -12,7 +12,7 @@ relations:
   - {to: feedback-names-the-failure, type: supports, why: a failed check returns the broken rule for repair}
   - {to: merge-gate-placement-by-merge-rate, type: supports, why: "a pre-merge gate is a check at the action point that sends work back to whoever can resolve it"}
 ---
-An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back.
+Make an agreed correction effective where it applies, preserving its meaning and using the simplest means that meets the required reliability. Guidance, reminders, defaults, routines or checks may suffice; protected controls still require enforcement outside the agent.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce compiles user corrections into scoped rules with checks at pre_action, artifact and delivery, and caps repair at three rounds
@@ -358,3 +358,4 @@ An agent that has a correction in memory or prompt often repeats the mistake. At
 - 2026-11-23 b177: guard-pooled-no-clear-gain-over-prose (evidence-), guard-halved-violations-on-one-model, weak-model-guard-gain-with-noisy-steers and early-guard-batches-split-by-model (mixed) attached from pi-warden; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation why (to merge-gate-placement-by-merge-rate)
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action)
+- 2026-11-26 p: owner accepted proposal enforce-advice-at-action-points@verification-walkthrough-2026-11-26; statement replaced

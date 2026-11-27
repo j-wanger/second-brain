@@ -1,6 +1,6 @@
 ---
 name: Verification
-status: agreed
+status: proposed
 ---
 Before implementation, establish what success means from the intended outcome, including whether the work should exist. Then keep required independent checks, judged by what they catch and miss, weighed by each error's consequences. Judge by evidence that supports the claim and by protected records; bind each verdict to exactly what was checked and let it say unclear. Return named failures where advice applies, and accept on evidence broader than what the loop repaired. Re-measure the checker whenever it changes.
 
@@ -114,3 +114,4 @@ All readouts are historical, not rechecked here, and not automatically current g
 - 2026-11-26 (verification/10 candidate, for review): the checker-trust Default's attributable-failure clauses aligned with the owner-approved verification/10 (sources/owner/2026-11-26-walkthrough-verification-10-reliable-diagnosable-tests.md); the signed theme record is unchanged until the theme closeout.
 - 2026-11-26 (verification/11 candidate, for review): the checker-trust Default's check-judging and exception clauses and the silent-until-found cost line aligned with the owner-approved verification/11 (sources/owner/2026-11-26-walkthrough-verification-11-improving-retiring-checks.md); the signed theme record is unchanged until the theme closeout.
 - 2026-11-26 (verification closeout candidate, for review): the reviewer's three full-read flags applied: the silent-and-hard-to-undo cost line binds verdicts, protects records and gates and uses appropriate evidence and judgment; trial 1 measures checker reliability after changes against required reliability; all project readouts marked historical, not rechecked and not automatically current gaps; the signed theme record is re-recorded in phase B.
+- 2026-11-26 p: text changed since sign-off; back to proposed

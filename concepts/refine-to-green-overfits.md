@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: keep-detectors-out-of-the-objective, type: borrows_from, why: "same mechanism: a check that is optimized against can stop measuring what it was built for; here the check is a correctness test, not a misbehavior detector"}
 ---
-Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw.
+Applied to the stop rule: a loop that revises work until a given test passes can fit that test while missing requirements or regressions. Accept on the intended outcome, beyond the repair target, with the required independence.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2511-16858.md: issue-generated reproduction test, refine loop of up to 15 iterations stopping at fail-to-pass; overfitting measured against gold and regression tests
@@ -74,3 +74,4 @@ Applied to the stop rule: a loop that revises work until a given test passes fit
 - 2026-11-18 b154: Implementations line from the Proven repo study; statement unchanged
 - 2026-11-18 f-b154: verifier b154 (log 20468): a test author repairing an expected-failing test until it passes is what checker-sees-intent-not-code names, not a revise-until-green loop overfitting hidden tests; saphan-ai__proven line moved there; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/7 (review/verification-7-metadata-2026-11-26.json): relation why (to keep-detectors-out-of-the-objective)
+- 2026-11-26 p: owner accepted proposal refine-to-green-overfits@verification-walkthrough-2026-11-26; statement replaced

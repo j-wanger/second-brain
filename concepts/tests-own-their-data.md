@@ -11,7 +11,7 @@ relations:
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate state so one failure cannot spoil another measurement; differs: this keeps each test off shared mutable data, not stages on snapshot copies"}
   - {to: build-on-what-the-workspace-holds, type: contrasts, why: "that idea reuses declared project fixtures; this one warns against a shared mutable world that other changes alter"}
 ---
-A test that depends on a relationship creates the data it asserts on, and changes to shared seed data ship with the change that needs them. Otherwise a failure reports that a shared world drifted, not which change broke what.
+A test that depends on a relationship establishes the state it asserts on, reusing only fixtures with known contents and dependencies; fixture or schema changes ship with their test updates. Uncontrolled state can obscure which change broke what.
 
 ## Implementations
 - notes/items/christophermeiklejohn-com-ai-zabriskie-agents-reliability-testing-2026-06-10-the.md: agent-written PRs failed CI together because every e2e spec shared one global seed world built in unrelated sessions; the fix made each test own the relationships it asserts on
@@ -23,3 +23,4 @@ A test that depends on a relationship creates the data it asserts on, and change
 - 2026-11-16 b24: take-launches-out-of-timed-window (technique) attached from Szorc's Surprisingly Slow; statement unchanged
 - 2026-11-16 f-b24: take-launches-out-of-timed-window (technique) detached and moved to the new idea time-bound-measures-the-platform (verifier b24, logs 3045-3046); overlaps relation added; statement unchanged
 - 2026-11-16 b39: refined with matklad's self-modifying code post; statement unchanged
+- 2026-11-26 p: owner accepted proposal tests-own-their-data@verification-walkthrough-2026-11-26; statement replaced

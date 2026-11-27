@@ -11,7 +11,7 @@ relations:
   - {to: checks-judged-by-action, type: overlaps, why: "shared: retirement rests on stated evidence; differs: that idea judges checks by their contribution, this one verifies an exception's exit"}
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: this covers any exception list, with its exit verified, by code where it helps"}
 ---
-An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover.
+An exception (known-failure label, skip, suppression or waiver) records its reason, scope, follow-up, required authority and remaining coverage, with an ending or reconsideration condition. Verify its exit, by code where it helps; silence does not prove repair.
 
 ## Implementations
 - notes/items/gh-nodejs-node-blob-main-test-parallel-parallel-status.md: per-platform status files list known-bad tests under issue links; FLAKY entries still run, SKIP entries do not
@@ -88,3 +88,4 @@ An exception list (known flakes, skipped tests, rules) states for each entry whe
 - 2026-11-17 b112: refined with the skill-up repo study; statement unchanged
 - 2026-11-17 f-b112: skill-up line moved to a Sources line on probation-for-new-checks (verifier b112, log 15883): promotion after measured reliability names no code-checked exit, as f-b102 ruled for Andon
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action); relation why (to scaffolding-expires-with-the-model); io.operation; io.output
+- 2026-11-26 p: owner accepted proposal exceptions-retire-by-check@verification-walkthrough-2026-11-26; statement replaced

@@ -12,7 +12,7 @@ relations:
   - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a broken setup must be surfaced loudly, not fall back; differs: that one covers counting, cost and record-keeping code, not one verdict"}
   - {to: abstain-when-unsupported, type: overlaps, why: "shared: say it is unknown rather than invent an answer; differs: this is the grader, not the agent under test"}
 ---
-When a grader's evidence does not settle a case, it labels it unclear instead of forcing pass or fail. An unknown never cancels an earlier fail, and a broken setup fails loudly instead of silently falling back.
+When a grader's evidence does not settle a case, it says unclear instead of forcing pass or fail. An unknown never erases an established failure, though valid new evidence can resolve it; a broken setup is reported as such.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce checks return pass, fail, not_applicable, unknown or error; unknown never counts as compliance or clears an earlier fail
@@ -250,3 +250,4 @@ When a grader's evidence does not settle a case, it labels it unclear instead of
 - 2026-11-23 b178: refined with OpenSpec's dropped heading-only removal check (removal lens, the case to avoid); statement unchanged
 - 2026-11-23 b177: duplicate-judge-misses-were-deferrals (evidence+) attached from gbrain; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to guard-fails-closed); relation why (to check-the-scoring-instrument)
+- 2026-11-26 p: owner accepted proposal grader-surfaces-uncertainty@verification-walkthrough-2026-11-26; statement replaced

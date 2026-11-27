@@ -11,7 +11,7 @@ relations:
   - {to: fork-state-per-stage, type: overlaps, why: "shared: isolate parts so one failure does not blur another; differs: that one splits stages of a run, this splits one change"}
   - {to: small-diffs-for-review, type: overlaps, why: "shared: a large change can be split into smaller parts where that helps; differs: that one lets review see the bug, this one makes a test failure point to its cause"}
 ---
-Split a large change into small shards, each tested on its own, so a failure points to the part that caused it. The price is more test runs.
+Focused tests and dividing a change can help a failure point to the part that caused it, at the cost of more runs. Passing parts do not prove their combination, so the assembled result is still checked.
 
 ## Implementations
 - bound: notes/items/docs-mergify-com-merge-queue-two-step.md: a bisection that re-runs only the previously failed tests assumes a subset passes when the superset passed; order dependence and flakes break that
@@ -58,3 +58,4 @@ Split a large change into small shards, each tested on its own, so a failure poi
 - 2026-11-17 f-b64: bundled-ci-change-two-fail-open-bugs detached, moved to guard-fails-closed (verifier b64, log 9966); statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to keep-refactors-apart-from-fixes); relation why (to small-diffs-for-review)
+- 2026-11-26 p: owner accepted proposal small-shards-localize-failures@verification-walkthrough-2026-11-26; statement replaced

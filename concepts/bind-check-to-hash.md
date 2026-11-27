@@ -11,7 +11,7 @@ relations:
   - {to: score-decisions-as-made, type: supports, why: a verdict belongs to the state it judged}
   - {to: propagate-invalidation, type: overlaps, why: "shared: a result holds only while the evidence it rests on still applies; differs: that idea marks dependent facts stale, this one binds a check to the version and conditions it saw"}
 ---
-Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it.
+Bind each result to the version and conditions checked. When they change, recheck affected evidence or establish why it still applies; bind the action to the covered target, since a matching fingerprint alone proves no pass.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros fingerprints the staged diff before and after review; any write during review aborts the commit
@@ -187,3 +187,4 @@ Hash what was checked before and after the check, and attach the result to that 
 - 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18731): the idea already counts the same repository's note
 - 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, log 18810), moved from approval-names-head-sha
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation (to propagate-invalidation)
+- 2026-11-26 p: owner accepted proposal bind-check-to-hash@verification-walkthrough-2026-11-26; statement replaced

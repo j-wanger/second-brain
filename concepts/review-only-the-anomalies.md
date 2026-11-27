@@ -11,7 +11,7 @@ relations:
   - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there a boundary replaces approval, here a reliable check clears in-coverage changes and a person reads the exceptions and uncertain cases"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "the pattern check that clears expected changes is code, not judgment"}
 ---
-When tools make many similar changes cheap, human review becomes the binding cost and reviewers stop reading closely. Check each change against the expected pattern with code, and send a person only the ones that differ.
+When tools make many similar changes cheap, review capacity can constrain throughput. A reliable check can clear changes within its demonstrated coverage and route exceptions or uncertainty to review; reviewing every change stays allowed.
 
 ## Implementations
 - notes/items/gh-openclaw-openclaw-blob-main-test-test-audit-ledger-md.md: every removal batch carried the same full proof (three test runs, all scans, a fresh review, dozens of CI checks) for about -1,170 of 6.3 million test lines; the note keeps the deliberate fault only for safety lines (inferred, the case to avoid)
@@ -47,3 +47,4 @@ When tools make many similar changes cheap, human review becomes the binding cos
 - 2026-11-18 f-b142: verifier b142 (log 19295): instant-factory line moved to cap-parallel-agents-at-the-constraint; its claim is throughput bounded by CI, not human review of patterned changes; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to show-machine-fix-to-who-acts); relation why (to fixed-boundary-over-approvals)
+- 2026-11-26 p: owner accepted proposal review-only-the-anomalies@verification-walkthrough-2026-11-26; statement replaced

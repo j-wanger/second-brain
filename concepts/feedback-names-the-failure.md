@@ -10,7 +10,7 @@ hubs:
 relations:
   - {to: verbal-reflection-on-failure, type: supports, why: a named failure gives the reflection something concrete to diagnose}
 ---
-The outside check should return the failing case and why it failed, not only a pass rate. The agent acts more directly on a named error than on a number.
+The outside check should return the failing case with expected and observed behaviour, not only a pass rate, keeping observed facts apart from any proposed diagnosis. The agent acts more directly on a named error than on a number.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-16173.md: PAHF shopping uses a deterministic rule checker that names the single wrong attribute after each action
@@ -200,3 +200,4 @@ The outside check should return the failing case and why it failed, not only a p
 - 2026-11-18 f-b160: refined with the claude-code-config repo study, moved from done-judge-reason-is-next-instruction (verifier b160, log 21293); statement unchanged
 - 2026-11-18 f-fix-b163: trailofbits claude-code-config cop-out Stop hook line removed (verifier fix-b163, logs 21949, 21950): done-judge-reason-is-next-instruction, a technique on this idea, already cites this repository's same gate from the note; a second study of one repository is not a second source; statement unchanged
 - 2026-11-23 b180: verdict-word-report-hid-caught-defects (evidence+) attached from Reticle (removal lens); statement unchanged
+- 2026-11-26 p: owner accepted proposal feedback-names-the-failure@verification-walkthrough-2026-11-26; statement replaced

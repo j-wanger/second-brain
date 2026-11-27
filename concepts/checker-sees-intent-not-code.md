@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: measure-checker-on-a-panel, type: supports, why: "a checker built from the code can encode the code's mistakes; a panel with wrong candidates exposes it"}
 ---
-A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help.
+A test writer or oracle shaped by the implementation, by copying its behaviour or repairing failing tests to match it, can encode its bugs. Take expectations from requirements and independently justified evidence; reading code alone does not establish intent.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-21136.md: classifies LLM-written assertions on correct and mutated Java code, with method only, docstring added, or the whole class shown
@@ -149,3 +149,4 @@ A test writer or oracle shaped by the implementation, by reading it or by droppi
 - 2026-11-18 c: brief-generators-by-fault-family demoted to technique brief-generators-by-fault-family, attached here ('per fault family, say why it survives and what input exposes it' refines how to brief a test generator, whose inputs checker-sees-intent-not-code decides ('Give it intent and interface').)
 - 2026-11-18 c: checker-states-input-domain demoted to technique checker-states-input-domain, attached here ('state which inputs are valid as well as what the output must be' is an extra condition on writing a spec or test from intent, the choice checker-sees-intent-not-code decides ('Give it intent and interface').)
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/9 (review/verification-9-metadata-2026-11-26.json): relation why (to measure-checker-on-a-panel)
+- 2026-11-26 p: owner accepted proposal checker-sees-intent-not-code@verification-walkthrough-2026-11-26; statement replaced

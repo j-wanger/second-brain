@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: deterministic-baseline-first, type: supports, why: code confirms citations resolve and computes ordering verdicts; whether evidence supports the conclusion is still checked}
 ---
-Applied to a model judge: it cites evidence with each claim (verbatim quotes or evidence IDs), code confirms each citation exists and is admissible, and verdicts code can compute (such as ordering) come from code.
+Applied to a model judge: it cites evidence with each claim, with a usable path to the source. Code can confirm a citation resolves or a quote exists; whether it supports the conclusion still needs checking.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-13174.md: TellOnce validate_facts rejects a judgment whose quotes are not in the cited event; resolve computes "statement before first action" from event sequence numbers
@@ -90,3 +90,4 @@ Applied to a model judge: it cites evidence with each claim (verbatim quotes or 
 - 2026-11-18 b148: Implementations line from the SPACE repo study; statement unchanged
 - 2026-11-18 b158: HedwigCLI citation-gate line added; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to deterministic-baseline-first)
+- 2026-11-26 p: owner accepted proposal quote-bound-judgment@verification-walkthrough-2026-11-26; statement replaced
