@@ -1,5 +1,5 @@
 ---
-name: "Advice must be checked where it applies, not just held in context"
+name: "Make a correction effective where it applies, not just held in context"
 aliases: [access-compliance gap, corrections as checks, runtime enforcement]
 kind: principle
 parent: null
@@ -359,3 +359,4 @@ Make an agreed correction effective where it applies, preserving its meaning and
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation why (to merge-gate-placement-by-merge-rate)
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action)
 - 2026-11-26 p: owner accepted proposal enforce-advice-at-action-points@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-6-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

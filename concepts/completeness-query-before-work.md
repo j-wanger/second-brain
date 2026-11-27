@@ -1,5 +1,5 @@
 ---
-name: Prove a many-site change complete with a query set before work
+name: Plan how a many-site change will be shown complete
 aliases: [zero-match check, completeness query]
 kind: process
 parent: grade-by-world-evidence
@@ -23,3 +23,4 @@ Applied to a change spread over many sites: finding every site is the hard part,
 - 2026-11-17 b87: refined with the expense-tracker repo note; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/1 (review/verification-1-metadata-2026-11-26.json): io.operation; io.output
 - 2026-11-26 p: owner accepted proposal completeness-query-before-work@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-1-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

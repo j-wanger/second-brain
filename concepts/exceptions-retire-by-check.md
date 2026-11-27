@@ -1,5 +1,5 @@
 ---
-name: Every exception entry carries a retirement check
+name: Every exception records its scope and an exit or reconsideration condition
 aliases: [known-flake list pruning, skip list staleness, forced retirement]
 kind: process
 parent: note-is-a-bet
@@ -89,3 +89,4 @@ An exception (known-failure label, skip, suppression or waiver) records its reas
 - 2026-11-17 f-b112: skill-up line moved to a Sources line on probation-for-new-checks (verifier b112, log 15883): promotion after measured reliability names no code-checked exit, as f-b102 ruled for Andon
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to checks-judged-by-action); relation why (to scaffolding-expires-with-the-model); io.operation; io.output
 - 2026-11-26 p: owner accepted proposal exceptions-retire-by-check@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-11-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

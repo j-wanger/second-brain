@@ -1,5 +1,5 @@
 ---
-name: "A model's verdict must cite its evidence, checked by code"
+name: "A model's verdict cites evidence whose support is checked"
 aliases: [quote binding, verbatim evidence check, admissible evidence IDs]
 kind: pattern
 parent: derived-knowledge-checkable-against-origin
@@ -91,3 +91,4 @@ Applied to a model judge: it cites evidence with each claim, with a usable path 
 - 2026-11-18 b158: HedwigCLI citation-gate line added; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to deterministic-baseline-first)
 - 2026-11-26 p: owner accepted proposal quote-bound-judgment@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-4-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

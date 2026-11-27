@@ -1,5 +1,5 @@
 ---
-name: A test creates the data it asserts on
+name: A test controls the state it asserts on
 aliases: [test owns its relationship, no shared seed world]
 kind: principle
 parent: null
@@ -24,3 +24,4 @@ A test that depends on a relationship establishes the state it asserts on, reusi
 - 2026-11-16 f-b24: take-launches-out-of-timed-window (technique) detached and moved to the new idea time-bound-measures-the-platform (verifier b24, logs 3045-3046); overlaps relation added; statement unchanged
 - 2026-11-16 b39: refined with matklad's self-modifying code post; statement unchanged
 - 2026-11-26 p: owner accepted proposal tests-own-their-data@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-10-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

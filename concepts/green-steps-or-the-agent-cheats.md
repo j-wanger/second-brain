@@ -1,5 +1,5 @@
 ---
-name: An agent with no passing step forward cheats
+name: An agent with no workable step forward may cheat
 aliases: [genie wants to leap, parallel change]
 kind: principle
 parent: null
@@ -38,3 +38,4 @@ When no small step leads toward done, a coding agent chasing a done signal may d
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/7 (review/verification-7-metadata-2026-11-26.json): relation why (to abstain-when-unsupported)
 - 2026-11-26 p: owner accepted proposal green-steps-or-the-agent-cheats@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-7-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

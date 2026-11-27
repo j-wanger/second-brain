@@ -1,5 +1,5 @@
 ---
-name: Self-correction needs an external signal
+name: Claimed self-improvements rest on checked evidence
 aliases: [success filter for learned memory]
 kind: principle
 parent: independent-verifier
@@ -110,3 +110,4 @@ When an agent revises or learns from its own runs, ground any claimed verified i
 - 2026-11-18 c: user-reactions-as-labels demoted to technique user-reactions-as-labels, attached here ("Applied to an agent serving users: what a user does after a reply ... can be that outside signal" is a specific source of self-correction-needs-external-signal's "the outside check ... also picks what it learns from".)
 - 2026-11-18 c: few-visible-examples-for-builders demoted to finding few-visible-examples-for-builders, attached here ('In one study (three runs per cell)... two visible example cases than none' is a measured result; it supports 'the outside check... also picks what it learns from. Without one it gets worse'.)
 - 2026-11-26 p: owner accepted proposal self-correction-needs-external-signal@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-7-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

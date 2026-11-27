@@ -1,5 +1,5 @@
 ---
-name: For cheap mass changes, people review only the anomalies
+name: For cheap mass changes, a reliable check can clear the routine ones
 aliases: [global approver, reviewer load]
 kind: principle
 parent: null
@@ -48,3 +48,4 @@ When tools make many similar changes cheap, review capacity can constrain throug
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to show-machine-fix-to-who-acts); relation why (to fixed-boundary-over-approvals)
 - 2026-11-26 p: owner accepted proposal review-only-the-anomalies@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-8-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

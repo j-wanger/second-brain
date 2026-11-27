@@ -1,5 +1,5 @@
 ---
-name: A loop that revises until its test passes fits that test
+name: A repair loop can overfit its check
 aliases: [test overfitting, refine until green]
 kind: principle
 parent: self-correction-needs-external-signal
@@ -75,3 +75,4 @@ Applied to the stop rule: a loop that revises work until a given test passes can
 - 2026-11-18 f-b154: verifier b154 (log 20468): a test author repairing an expected-failing test until it passes is what checker-sees-intent-not-code names, not a revise-until-green loop overfitting hidden tests; saphan-ai__proven line moved there; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/7 (review/verification-7-metadata-2026-11-26.json): relation why (to keep-detectors-out-of-the-objective)
 - 2026-11-26 p: owner accepted proposal refine-to-green-overfits@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-7-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

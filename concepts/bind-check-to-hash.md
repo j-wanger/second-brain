@@ -1,5 +1,5 @@
 ---
-name: A check holds only for the exact bytes it saw
+name: A check holds only for what it actually checked
 aliases: [diff fingerprint, review binding, stamp on bytes, approval round trip, approve the serialized call]
 kind: pattern
 parent: null
@@ -188,3 +188,4 @@ Bind each result to the version and conditions checked. When they change, rechec
 - 2026-11-18 f-b137: Implementations line from the open-swe repo study (verifier b137, log 18810), moved from approval-names-head-sha
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/5 (review/verification-5-metadata-2026-11-26.json): relation (to propagate-invalidation)
 - 2026-11-26 p: owner accepted proposal bind-check-to-hash@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-5-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)

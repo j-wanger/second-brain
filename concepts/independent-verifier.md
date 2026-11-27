@@ -1,5 +1,5 @@
 ---
-name: The checker must be independent of the maker
+name: Required acceptance is independent of the maker
 aliases: [separate tester]
 kind: principle
 parent: null
@@ -347,3 +347,4 @@ Where independent acceptance is required, whoever judges the work did not make i
 - 2026-11-18 f-old: kensuh tail entry regains '(unmeasured)' (verifier b12, log 1217; a later trim dropped it again); statement unchanged
 - 2026-11-19 f-b150-lens: verifier b150-lens (log 20033): pytest Implementations line moved to human-authors-agent-commits; the policy is about a person owning the change with the agent credited as co-author, not about who judges it; statement unchanged
 - 2026-11-26 p: owner accepted proposal independent-verifier@verification-walkthrough-2026-11-26; statement replaced
+- 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-2-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)
