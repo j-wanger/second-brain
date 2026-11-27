@@ -72,7 +72,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the theme closeout.
 
 ## Implementations annotation repairs (typed entries in the metadata file; source notes unchanged)
-- graded-verdicts-when-judge-is-reward, theorem line (notes/items/arxiv-org-abs-2609-35797.md): the identity conclusion is scoped to the paper's latent one-factor model and positive-stretch family; the invisibility of cutoff-fixing monotone transforms to binary verdicts stays general.
+- graded-verdicts-when-judge-is-reward, theorem line (notes/items/arxiv-org-abs-2609-35797.md): the identity conclusion is scoped to the paper's latent one-factor model and positive-stretch family; the invisibility to binary verdicts is stated for strictly increasing transforms keeping the cutoff fixed (non-strict plateaus or decreasing transforms do not preserve every verdict).
 - graded-verdicts-when-judge-is-reward, CATJudge line: recast from "the case to avoid" to a contrasting binary implementation, unmeasured, with no verdict on binary rewards in general, since improving-the-harness/6 keeps binary results valid for binary requirements. The line moves from uncounted (case to avoid) to counted.
 - keep-detectors-out-of-the-objective: a 16-word suffix labelled "Policy note" appended to the first Implementations line (gh-mskelton-eslint-plugin-playwright), after its annotation kept verbatim, marking the never-target and never-gate recommendations as conditional supporting material under improving-the-harness/6, not overrides. It is shown in the Atlas idea details (only Implementations lines are surfaced); no source line is added or moved, so the first-eight window is unchanged.
 - At the closeout each changed source line needs a log line citing its source, so lint's changed-line check (a warning, an error under --agent) is satisfied.
@@ -81,7 +81,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Slug | Counted words now | After | Cap |
 |---|---|---|---|
 | keep-detectors-out-of-the-objective | 243 | 249 | 250 |
-| graded-verdicts-when-judge-is-reward | 74 | 115 | 250 |
+| graded-verdicts-when-judge-is-reward | 74 | 116 | 250 |
 | credit-calls-not-episodes | 57 | 56 | 250 |
 | cost-penalty-within-reward-tier | 48 | 50 | 250 |
 | three-grades-with-margin-monitor | 39 | 41 | 150 |
