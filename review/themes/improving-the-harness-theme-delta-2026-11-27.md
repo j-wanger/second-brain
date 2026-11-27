@@ -1,15 +1,15 @@
 # Improving the harness theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md (owner answer "Yes" on improving-the-harness/2), for the summary's scaffold-or-model clause, the supporting-system-or-model section's heading, Default, Why and Changes when (the credit-per-call rule left to a later decision), its cost line and the training tension. Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
 
-## Changes (5 blocks)
+## Changes (7 blocks)
 - Before:
 
       Fix a recurring failure once, at the shared point every case passes through, and prefer reversible scaffold edits to weight edits. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
 
   After:
 
-      Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; prefer reversible scaffold edits to weight edits. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
+      Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
 
 - Before:
 
@@ -27,10 +27,34 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
 - Before:
 
+      ### What to change: scaffold or weights
+      **Default:** Prefer scaffold edits (prompts, memory, tools, control logic) where credit must stay traceable: they are fast and reversible; weight edits hide which change earned a gain [[improve-scaffold-before-weights]]. Write known task rules into the seed prompt, since an optimizer rarely invents one the seed does not state [[state-task-rules-in-the-seed]].
+      **Why:** A scaffold edit can be removed and scored on its own; a gain inside the weights cannot be measured that way [[ablation-ladder]].
+      **Changes when:** the work is reasoning rather than multi-step tasks. There a scaffold-only loop gave little, and the whole system scored below its base model [[scaffold-self-improvement-varies-by-task]] [[self-improving-agent-below-base-on-reasoning]]; whether weights help there, and when to switch, is not in the store. For coding agents, fine-tuning a smaller model on a few hundred trajectories from stronger models raised solve rates, per scaffold [[finetune-on-agent-trajectories]]; mixing trajectories from many datasets mostly, not always, gained [[mix-agent-training-data]] [[combined-env-datasets-mostly-gained]], and task quality limits the gain [[filtered-training-tasks-raised-resolve]]. In that branch, credit each call, not the episode [[credit-calls-not-episodes]].
+
+  After:
+
+      ### What to change: supporting system, model or both
+      **Default:** Choose by need and expected value, neither lever inherently better: clearer requirements, context, tools or workflow, a suitable existing model, training, or a combination, preferring the simplest adequate one on quality and total cost [[improve-scaffold-before-weights]]. Record model, adapter, file, data and recipe versions, and credit the whole tested change unless evidence separates contributions [[ablation-ladder]]. Write known task rules into the seed prompt, since an optimizer rarely invents one the seed does not state [[state-task-rules-in-the-seed]]. Choose and check training data for the intended work, keeping generated material labelled and preserving cases important to the objective [[mix-agent-training-data]].
+      **Why:** The evidence does not establish a universal order. A scaffold-only loop gave little on reasoning, where the whole system scored below its base model [[scaffold-self-improvement-varies-by-task]] [[self-improving-agent-below-base-on-reasoning]]; a few hundred stronger-model trajectories lifted a smaller coding model, per scaffold [[finetune-on-agent-trajectories]]; joint prompt-and-weight tuning beat either alone in small-model pipelines [[optimize-scaffold-and-weights-together]].
+      **Changes when:** comparisons on our work favour another lever, or costs, data or interfaces change the trade: mixing trajectory sources mostly, not always, gained [[mix-agent-training-data]] [[combined-env-datasets-mostly-gained]] and task quality limited the gain [[filtered-training-tasks-raised-resolve]]; one small-scale study did not detect a difference from weakly checked trajectories, which establishes neither equivalence nor acceptance [[unverified-trajectories-still-teach]]. Whether to credit each call rather than the episode is a later decision [[credit-calls-not-episodes]].
+
+- Before:
+
+      4. **Scaffold or weights.** A weight edit is slow to undo and hides its credit [[improve-scaffold-before-weights]]; decide it deliberately.
+
+  After:
+
+      4. **Supporting system or model.** Training costs data, compute and upkeep up front, and both trained versions and interacting scaffold edits can be hard to attribute [[improve-scaffold-before-weights]]; record versions and decide on total cost.
+
+- Before:
+
+      - The store cannot yet decide when to switch from scaffold to weights, supervised against reinforcement training, or how to build training environments.
       - How to rank change requests by recurrence and cost (corrections, abandoned work, expected harm) is not in the store; failures do repeat [[failures-repeat-across-sessions]] (see the map).
 
   After:
 
+      - Choosing scaffold, model or both by need and total cost is agreed; the store has little comparative evidence on our work for when training pays off, supervised against reinforcement training, or how to build training environments.
       - Prioritizing change requests by consequence, recurrence, likely benefit and total cost is agreed, with no mandatory formula; comparative evidence for particular prioritization methods remains limited. Failures do repeat [[failures-repeat-across-sessions]] (see the map).
 
 - Before:
@@ -49,3 +73,4 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
       - 2026-11-18 p: signed off in the Atlas
       - 2026-11-27 (improving-the-harness/1 walkthrough): summary, the triggers-and-fix section, the ranking tension and the nana-pi readout aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md); the theme record is re-recorded at the theme closeout.
+      - 2026-11-27 (improving-the-harness/2 walkthrough): summary, the supporting-system-or-model section, its cost line and the training tension aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md); the theme record is re-recorded at the theme closeout.
