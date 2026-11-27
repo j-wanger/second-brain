@@ -34,7 +34,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement caps how many risk factors one task combines; verification/8 uses risk factors to prompt a closer look, with no universal numeric limit, and keeps clear responsibility for the overall outcome.
 - Current (29 words): "Count the risk factors a task carries, such as agent-written code, handoffs and hard features, and cap how many one task combines. Give risky work a single end-to-end owner."
 - Draft (34 words): "Consider the risk factors a task carries, such as agent-written code, handoffs and hard features, as a prompt to divide it or review it more closely. Keep one party responsible for the whole outcome."
-- Display name: "Count a task's risk factors to decide how it is divided and reviewed" (slug kept; current "Cap how many risk factors one task combines").
+- Display name: "Consider a task's risk factors when dividing and reviewing it" (slug kept; current "Cap how many risk factors one task combines").
 - Path: direct edit with History at the theme closeout.
 
 ## Inspected, not adopted
@@ -54,7 +54,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | show-machine-fix-to-who-acts | relation why (to review-only-the-anomalies) | that one sends people only the changes that differ from a pattern | that one lets a reliable check clear in-coverage changes and routes exceptions to people |
 | review-only-the-anomalies | relation why (to fixed-boundary-over-approvals) | here code checks each change against the expected pattern and a person reads what differs | here a reliable check clears in-coverage changes and a person reads the exceptions and uncertain cases |
 | fixed-boundary-over-approvals | relation why (to review-only-the-anomalies) | there code clears expected changes and a person reads only the anomalies | there a reliable check clears in-coverage changes and a person reads the exceptions and uncertain cases |
-| controls-follow-cost-level | relation why (to budget-risk-factors-per-task) | that caps the risk factors one task combines | that counts the risk factors one task combines to decide its division and review |
+| controls-follow-cost-level | relation why (to budget-risk-factors-per-task) | that caps the risk factors one task combines | that considers the risk factors one task combines when deciding its division and review |
 | controls-follow-cost-level | relation why (to review-only-the-anomalies) | human attention goes to anomalies, not routine changes | human attention goes to exceptions and uncertain cases, while a reliable check clears routine ones within its coverage |
 | small-shards-localize-failures | relation why (to keep-refactors-apart-from-fixes) | shared: both split a change by part; differs: that one splits by kind of work, refactor against fix | shared: both can split a change by part; differs: that one separates unrelated refactoring from a fix where that helps review |
 | small-shards-localize-failures | relation why (to small-diffs-for-review) | shared: split a large change into small parts; | shared: a large change can be split into smaller parts where that helps; |
