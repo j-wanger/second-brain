@@ -11,7 +11,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## mix-agent-training-data (idea; no direct record; concepts/mix-agent-training-data.md)
 - Conflict: its statement prescribes many datasets over the in-domain one and a shared format; improving-the-harness/2 mixes sources where that helps coverage or performance, without requiring many datasets or assuming more variety helps, and uses a shared format where it earns its maintenance cost.
 - Current (33 words): "When fine-tuning a model for agent work, mix trajectories from many datasets rather than only the in-domain one. One shared trajectory format makes mixing cost one converter per dataset plus one per harness."
-- Draft (36 words): "When fine-tuning for agent work, mixing trajectory sources can help coverage or performance; check each source's relevance and quality rather than assuming more variety helps. A shared format pays off when many sources feed many harnesses."
+- Draft (39 words): "Mixing agent training sources can help coverage or performance; check each source's fit rather than assuming more variety helps. A shared format can cut conversion work across many sources and harnesses if it preserves meaning and earns its upkeep."
 - Display name: "Mix agent training sources where they help coverage" (slug kept; current "Fine-tune an agent model on many trajectory sources, not one")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -33,21 +33,21 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement writes reasoning from the agent's perspective; improving-the-harness/2 treats synthetic explanations as generated teaching material, not records of the original agent's reasoning.
 - Current (32 words): "For training trajectories whose tool-call steps carry no reasoning, have a small model (o4-mini) write one concise reasoning sentence from the agent's perspective, given the history truncated to 500 characters per step."
 - Draft (37 words): "For training steps that carry no reasoning, one pipeline had a small model (o4-mini) write a concise reasoning sentence from the history, truncated to 500 characters per step; label it generated teaching material, not the agent's reasoning."
-- Display name: unchanged ("Fill missing thoughts on tool-call steps with a model")
+- Display name: "Generate labelled teaching explanations for tool-call steps that lack reasoning" (slug kept; current "Fill missing thoughts on tool-call steps with a model")
 - Path: direct statement edit with History at the theme closeout.
 
 ## two-rollout-patch-recall (technique; no direct record; evidence/two-rollout-patch-recall.md)
 - Conflict: its statement keeps tasks on patch agreement with no tests; improving-the-harness/2 says agreement between two patches does not establish correctness.
 - Current (38 words): "One rollout writes a patch and PR description; a fresh rollout works from that description on the clean repo. Keep the task if enough changed lines of the first patch appear verbatim in the second. No tests run."
 - Draft (38 words): "One rollout writes a patch and PR description; a fresh rollout works from that description on the clean repo, and the task is kept if enough first-patch lines recur verbatim. No tests run, so agreement is not correctness."
-- Display name: unchanged ("Soft-verify a task by line recall between two independent rollouts")
+- Display name: "Keep a task on patch-line recall in a fresh second rollout (not a correctness check)" (slug kept; current "Soft-verify a task by line recall between two independent rollouts")
 - Path: direct statement edit with History at the theme closeout.
 
 ## verification-threshold-no-sft-difference (evidence; no direct record; evidence/verification-threshold-no-sft-difference.md)
 - Conflict: its statement reads a non-significant result as no difference; the preread limits treat p = .066 at limited SFT scale as non-rejection, not shown equality or acceptance safety.
 - Current (31 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 gave no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); unverified first-rollout trajectories did about as well."
-- Draft (39 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 gave no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples), a non-rejection at limited scale, not shown equality; unverified first-rollout trajectories did about as well."
-- Display name: unchanged ("Fine-tuning data filtered at any patch-agreement threshold trained equally well")
+- Draft (38 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 showed no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples), nor did unverified first-rollout trajectories; this non-detection at limited scale does not establish equivalence."
+- Display name: "No significant difference detected across patch-agreement filter thresholds, at limited scale" (slug kept; current "Fine-tuning data filtered at any patch-agreement threshold trained equally well")
 - Path: direct statement edit with History at the theme closeout.
 
 ## render-missing-apis-as-code-calls (technique; no direct record; evidence/render-missing-apis-as-code-calls.md)
@@ -74,12 +74,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
 | improve-scaffold-before-weights | idea | no direct record | 32 | 36 | Choose scaffold or weight changes by need; neither keeps credit traceable by itself |
-| mix-agent-training-data | idea | no direct record | 33 | 36 | Mix agent training sources where they help coverage |
+| mix-agent-training-data | idea | no direct record | 33 | 39 | Mix agent training sources where they help coverage |
 | sft-trajectory-filters | technique | no direct record | 40 | 40 | unchanged |
 | training-trajectory-quality-filter | technique | no direct record | 28 | 38 | unchanged |
-| synthesize-missing-step-thoughts | technique | no direct record | 32 | 37 | unchanged |
-| two-rollout-patch-recall | technique | no direct record | 38 | 38 | unchanged |
-| verification-threshold-no-sft-difference | evidence | no direct record | 31 | 39 | unchanged |
+| synthesize-missing-step-thoughts | technique | no direct record | 32 | 37 | Generate labelled teaching explanations for tool-call steps that lack reasoning |
+| two-rollout-patch-recall | technique | no direct record | 38 | 38 | Keep a task on patch-line recall in a fresh second rollout (not a correctness check) |
+| verification-threshold-no-sft-difference | evidence | no direct record | 31 | 38 | No significant difference detected across patch-agreement filter thresholds, at limited scale |
 | render-missing-apis-as-code-calls | technique | no direct record | 40 | 37 | unchanged |
 | gepa-matched-sft-cheaper-combo-higher | evidence | no direct record | 33 | 35 | unchanged |
 
