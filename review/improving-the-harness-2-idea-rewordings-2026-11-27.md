@@ -96,3 +96,64 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Text: the title change affects no other decision (no citation of the old title); no citation refresh. improving-the-harness/2 itself is recorded at the closeout.
 - Overlap with the improving-the-harness/1 queue: none of these items or fields; its 11 drafts, 11 metadata fields, Notes replacement and four refreshes stay as queued.
 - Earlier queues naming these items: none.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "improve-scaffold-before-weights",
+  "draft": "Choose scaffold edits (prompts, memory, tools, control logic), weight training or both by need, feasibility and total cost. Neither is inherently reversible or traceable: record versions, and credit the whole tested change unless evidence separates contributions.",
+  "display_name": "Choose scaffold or weight changes by need; neither keeps credit traceable by itself"
+ },
+ {
+  "slug": "mix-agent-training-data",
+  "draft": "Mixing agent training sources can help coverage or performance; check each source's fit rather than assuming more variety helps. A shared format can cut conversion work across many sources and harnesses if it preserves meaning and earns its upkeep.",
+  "display_name": "Mix agent training sources where they help coverage"
+ },
+ {
+  "slug": "sft-trajectory-filters",
+  "draft": "One pipeline dropped training trajectories that did not end in a submit, whose fix a model judge said misses its prompt, whose patch exceeded 40 lines or whose tool responses averaged over 600 tokens; such filters can drop useful cases.",
+  "display_name": null
+ },
+ {
+  "slug": "training-trajectory-quality-filter",
+  "draft": "Before fine-tuning on agent trajectories, one pipeline rejected bad tool-call formatting, required a thought on at least 80% of tool calls and checked that each conversation ended properly; the thought quota is that pipeline's choice, not a rule.",
+  "display_name": null
+ },
+ {
+  "slug": "synthesize-missing-step-thoughts",
+  "draft": "For training steps that carry no reasoning, one pipeline had a small model (o4-mini) write a concise reasoning sentence from the history, truncated to 500 characters per step; label it generated teaching material, not the agent's reasoning.",
+  "display_name": "Generate labelled teaching explanations for tool-call steps that lack reasoning"
+ },
+ {
+  "slug": "two-rollout-patch-recall",
+  "draft": "One rollout writes a patch and PR description; a fresh rollout works from that description on the clean repo, and the task is kept if enough first-patch lines recur verbatim. No tests run, so agreement is not correctness.",
+  "display_name": "Keep a task on patch-line recall in a fresh second rollout (not a correctness check)"
+ },
+ {
+  "slug": "verification-threshold-no-sft-difference",
+  "draft": "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 showed no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); this non-detection at limited scale does not establish equivalence.",
+  "display_name": "No significant difference detected across patch-agreement filter thresholds, at limited scale"
+ },
+ {
+  "slug": "render-missing-apis-as-code-calls",
+  "draft": "When converting trajectories, one converter rendered a dataset-specific API the target agent lacks as a Python call in its code tool after an argument check; that teaches calls the runtime cannot run unless the API exists there.",
+  "display_name": null
+ },
+ {
+  "slug": "gepa-matched-sft-cheaper-combo-higher",
+  "draft": "With gpt-4.1 on a subset of one information-extraction benchmark, GEPA prompt optimization gained +2.1 points against +1.9 for SFT, at an estimated ~20% lower serving cost; GEPA combined with SFT performed 2.7% over SFT alone.",
+  "display_name": null
+ },
+ {
+  "slug": "unverified-trajectories-still-teach",
+  "draft": "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. That is neither equivalence nor acceptance evidence.",
+  "display_name": "Unchecked trajectories trained similarly at small scale (not equivalence)"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at cbdde17c; review/codex-review/improving-the-harness-2-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 10 drafts above, with their display names, and the 4 typed metadata entries in review/improving-the-harness-2-metadata-2026-11-27.json.
+- Signed: none. Direct edits with History (10): improve-scaffold-before-weights, mix-agent-training-data, sft-trajectory-filters, training-trajectory-quality-filter, synthesize-missing-step-thoughts, two-rollout-patch-recall, verification-threshold-no-sft-difference, render-missing-apis-as-code-calls, gepa-matched-sft-cheaper-combo-higher, unverified-trajectories-still-teach.
+- No bundle refresh from improving-the-harness/2. The improving-the-harness/1 queue (11 drafts, 11 metadata fields, the close-the-production-loop Notes replacement and four refreshes) is unchanged; cumulative improving-the-harness queue: 21 drafts, 15 metadata fields, one Notes replacement, four refreshes.
