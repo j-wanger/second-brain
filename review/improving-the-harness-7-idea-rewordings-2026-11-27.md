@@ -40,7 +40,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement makes canary exposure the method for anything depending on a full session; improving-the-harness/7 allows suitable simulations, isolated tests or authorized live trials.
 - Current (40 words): "A shadow run of a multi-turn agent diverges from the live conversation after the first differing response. Shadow the single-turn parts, stub or restrict tools to read-only, and rely on canary exposure for anything that depends on a full session."
 - Draft (38 words): "A shadow run of a multi-turn agent diverges from the live conversation after the first differing response. One approach shadows single-turn parts with tools stubbed or read-only, and uses simulations, isolated tests or authorized canaries for whole sessions."
-- Display name: "For a multi-turn agent, shadow single-turn parts and test whole sessions by other suitable means" (slug kept; current "For a multi-turn agent, shadow only single-turn parts with tools stubbed, and use a canary for whole-session behaviour")
+- Display name: "One approach shadows single-turn parts and tests whole sessions by other suitable means" (slug kept; current "For a multi-turn agent, shadow only single-turn parts with tools stubbed, and use a canary for whole-session behaviour")
 - Path: direct statement edit with History at the theme closeout.
 
 ## dry-run-rule-over-history (technique; no direct record; evidence/dry-run-rule-over-history.md)
@@ -60,7 +60,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## guard-metric-with-rollback (technique; no direct record; evidence/guard-metric-with-rollback.md)
 - Conflict: its statement prescribes whole-population rollout with rollback on regression; it reports one team's post-trial rollout, and improving-the-harness/7 sets no universal rollout or rollback rule. Cited by the theme; attached to stage-harness-change-live as its second home.
 - Current (26 words): "Roll a feature out to the whole population while monitoring safety metrics, such as time in review, beside the goal metric, and roll back on regression."
-- Draft (28 words): "One team rolled a feature out to the whole population while monitoring safety metrics, such as time in review, beside the goal metric, and rolled back on regression."
+- Draft (23 words): "One team rolled a feature out to the whole population after trials, monitoring safety metrics beside its goal metric, with rollback on regression."
 - Display name: "One team rolled out with a guard metric watched beside the goal metric" (slug kept; current "Roll out with a guard metric watched beside the goal metric")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -85,13 +85,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | shadow-single-turns-canary-sessions | 58 | 56 | 150 |
 | dry-run-rule-over-history | 147 | 146 | 150 |
 | decision-point-off-shadow-active | 65 | 66 | 150 |
-| guard-metric-with-rollback | 35 | 37 | 150 |
+| guard-metric-with-rollback | 35 | 32 | 150 |
 | close-the-production-loop (/1 statement and capture note, then /7 shadow note) | 249 | 230 | 250 |
 
 ## Checked and left unchanged
 - Findings stated with their settings: ab-liking-promoted-sycophantic-update, postmortem-change-passed-evals-regressed-live, spotify-rollbacks-from-secondary-metrics (secondhand, uncounted), eval-gate-sent-every-change-to-ab (illustrative gate), frozen-offline-evaluator-predicted-ab-direction, offline-love-score-tracked-ab-then-gamed, completion-offline-online-r06-ab-confirmed; unchanged.
 - stage-harness-change-live's Implementations lines are bounded and labelled (unmeasured, stated condition); its relation to compare-like-windows already fits; its relation to select-changes-with-the-deployed-agent is queued by improving-the-harness/5 and stays exactly as queued. check-own-instructions-current's OpenShell line describes one implementation (unmeasured) and is kept.
-- Inventory: 14 bundle items = 2 ideas (2 drafted), 7 findings (0 drafted), 5 techniques (7 drafted); all 14 preread items read in full, plus the incoming close-the-production-loop and, on the reviewer's scope addition, the theme-cited decision-point-off-shadow-active and guard-metric-with-rollback, both attached to stage-harness-change-live as a second home and so outside the 14-item home bundle.
+- Inventory: 14 home-bundle items = 2 ideas (2 drafted), 7 findings (0 drafted), 5 techniques (all 5 drafted); plus 2 theme-cited techniques outside the home bundle, both drafted (7 technique drafts in all); all 14 preread items read in full, plus the incoming close-the-production-loop and, on the reviewer's scope addition, the theme-cited decision-point-off-shadow-active and guard-metric-with-rollback, both attached to stage-harness-change-live as a second home and so outside the 14-item home bundle.
 
 ## Summary table
 | Slug | Kind | Record | Current words | Draft words | Display name after |
@@ -101,10 +101,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | roll-back-to-shadow-before-kill-switch | technique | no direct record | 40 | 37 | One supervisor rolls back to shadow first, then the kill switch |
 | serve-new-while-old-runs-for-comparison | technique | no direct record | 38 | 40 | One rollout serves the new path while the old one still runs for comparison |
 | canary-mode-lets-only-low-risk-effects-act | technique | no direct record | 37 | 37 | One supervisor's canary mode lets only lower-risk effects act |
-| shadow-single-turns-canary-sessions | technique | no direct record | 40 | 38 | For a multi-turn agent, shadow single-turn parts and test whole sessions by other suitable means |
+| shadow-single-turns-canary-sessions | technique | no direct record | 40 | 38 | One approach shadows single-turn parts and tests whole sessions by other suitable means |
 | dry-run-rule-over-history | technique | no direct record | 25 | 24 | A labelling rule can be replayed over history before it acts |
 | decision-point-off-shadow-active | technique | no direct record | 33 | 34 | One design runs each model decision point off, shadow or active |
-| guard-metric-with-rollback | technique | no direct record | 26 | 28 | One team rolled out with a guard metric watched beside the goal metric |
+| guard-metric-with-rollback | technique | no direct record | 26 | 23 | One team rolled out with a guard metric watched beside the goal metric |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: decision:evaluation/3 holds guard-metric-with-rollback; decision:harness-engineering/1 holds decision-point-off-shadow-active.
