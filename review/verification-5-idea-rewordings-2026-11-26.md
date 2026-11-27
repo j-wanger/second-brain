@@ -4,14 +4,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## bind-check-to-hash (signed 2026-11-16T03:54:52.751Z)
 - Conflict: its statement voids a result on any write and binds it to a byte hash alone; verification/5 binds a result to the checked version and relevant conditions, invalidates only affected evidence (with justified reuse and broader checks when the boundary is uncertain), and says a matching fingerprint alone does not prove the check passed, was trustworthy or used the right conditions.
 - Current (33 words): "Hash what was checked before and after the check, and attach the result to that hash. Any write in between voids the result, so a review cannot approve work that changed under it."
-- Draft (38 words): "Bind a result to the version and conditions it checked, such as by fingerprinting a stable snapshot. A relevant change voids it; at the action, confirm the evidence still applies, since a matching fingerprint alone proves no pass."
+- Draft (36 words): "Bind each result to the version and conditions checked. When they change, recheck affected evidence or establish why it still applies; bind the action to the covered target, since a matching fingerprint alone proves no pass."
 - Display name: "A check holds only for what it actually checked" (slug kept; current "A check holds only for the exact bytes it saw").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## merge-gate-placement-by-merge-rate (unsigned; no direct record, not covered by any agreed bundle)
 - Conflict: its name makes merge rate decide where checks sit; verification/5 puts required checks before the action they protect and allows post-merge testing only when no required gate is bypassed, the change stays contained and failures are recoverable, saying a busy merge queue alone is not justification.
 - Current (38 words): "Testing every change before merge returns a failure to the writing agent while its context is alive, but serializes merges. At very high merge rates one company dropped the global lock and tests after merge and before deploy."
-- Draft (36 words): "Testing before merge can return a failure while its author's context remains, but can serialize merges. One company at very high merge rates tests after merge and before deploy; merge rate alone does not justify that."
+- Draft (37 words): "Put required checks before the action they protect. Test after merge only when no required gate is bypassed, the change stays contained until checks pass and failures can be recovered; merge rate alone does not justify it." (the high-volume company practice stays in the idea's annotations and History, not the statement)
 - Display name: "Place checks before the step that relies on them; merge rate alone does not move them" (slug kept; current "Where to test agent changes depends on the merge rate").
 - Path: direct edit with History at the theme closeout.
 
