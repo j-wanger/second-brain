@@ -37,3 +37,8 @@ Status: a plan for the reviewer's review, with the reversible candidate edits of
 2. Phase A: file the 28 signed proposals; build from a clean commit and commit the site; publish to the same Atlas URL with capabilities omitted; read back the served page; export before; present the exact proposal-acceptance and state plan (56 writes) for review; write; export after and verify; pull; apply the signed display names with History.
 3. Phase B: build and publish the final page; export before; plan the nine evaluation records, the five refreshes and the theme record from the served page; present the plan for review; write; export after and verify; pull; checklist receipt.
 No runtime experiment and no control change. HANDOFF.md, the preread inventories, the candidates file and the receipts are the reviewer's.
+
+## 7. Closeout receipt (2026-11-27)
+- Phase A recorded: 56 writes in two atomic 28-write batches (plan SHA-256 91c8fc97...c3bb07f), pull 19686436, snapshot review/atlas-pulls/2026-11-27-1, signed display names 28e6e371. Phase B recorded: 15 writes (plan SHA-256 8e4e1098...60d6db7), pull a22d60e1, snapshot review/atlas-pulls/2026-11-27-2. Both outcomes passed the reviewer's independent check against the actual tool responses.
+- After: 245 state and 82 proposal documents; 59 agreed decision records with current bundles; Evaluation 2,224 unique items, effective 2,218 agreed, 5 read and 1 reworded, the six explicit records unchanged by the closeout; theme:evaluation agreed.
+- Scope: record, content and unchanged-template checks only; no runtime or interface claim. Details in review/completion-checklist.md.
