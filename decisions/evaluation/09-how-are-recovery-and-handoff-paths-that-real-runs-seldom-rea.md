@@ -22,11 +22,11 @@ audit: passes
 - Question title renamed 2026-11-27 to the approved question ("How should we test recovery, interruption and handoff?"; was "How are recovery and handoff paths that real runs seldom reach evaluated?"); id evaluation/9 and the file name unchanged. The one citation each in evaluation/1, /7 and /8 is updated to the new text, citation only, their policies unchanged.
 - Governing-idea notes (flagged, not changed here): drafts and a metadata inventory are in review/evaluation-9-idea-rewordings-2026-11-27.md, for review and the theme closeout; not filed or applied.
 - Audit passes at e78c306c (reviewer receipt review/codex-review/evaluation-9-audit-2026-11-27.md) for this text; the earlier 2026-11-24 pass covers only the replaced text.
-- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" cross-references in this decision record the status when it was approved and are historical, not current. Policy, check and frontmatter unchanged.
+- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" references in this decision to other evaluation decisions record their status when it was approved and are historical, not current. References to decisions in other themes, such as improving-the-harness or review-surface, stay pending as stated. Policy, check and frontmatter unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
 - 2026-11-27: question title, principle, Default, Why, Changes when and check replaced per owner walkthrough ("Yes"); audit passes -> open for the new text. Ideas unchanged. Orchestrator edit; Atlas recording queued for the evaluation theme closeout.
 - 2026-11-27: on review: the Gap flags only unsupported generalization beyond demonstrated applicability; relevant evidence may transfer with a justified scope.
 - 2026-11-27: audit passes at e78c306c (reviewer receipt review/codex-review/evaluation-9-audit-2026-11-27.md); Atlas recording queued for the evaluation theme closeout.
-- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references historical); main text, check, frontmatter and audit unchanged.
+- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references to evaluation decisions historical, other themes still pending); main text, check, frontmatter and audit unchanged.

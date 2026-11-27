@@ -35,7 +35,7 @@ audit: passes
 - Pending cross-references (not adopted): evaluation/5 and evaluation/6 are related and pending; their prescriptions are not imported.
 - Governing-idea notes (flagged, not changed here): drafts and a metadata inventory are in review/evaluation-4-idea-rewordings-2026-11-27.md, for review and the theme closeout; not filed or applied.
 - Audit passes at 08a800f7 (reviewer receipt review/codex-review/evaluation-4-audit-2026-11-27.md) for this text; the earlier 2026-11-24 pass covers only the replaced text.
-- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" cross-references in this decision record the status when it was approved and are historical, not current. Policy, check and frontmatter unchanged.
+- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" references in this decision to other evaluation decisions record their status when it was approved and are historical, not current. References to decisions in other themes, such as improving-the-harness or review-surface, stay pending as stated. Policy, check and frontmatter unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
@@ -44,4 +44,4 @@ audit: passes
 - 2026-11-27: audit passes at 08a800f7 (reviewer receipt review/codex-review/evaluation-4-audit-2026-11-27.md); Atlas recording queued for the evaluation theme closeout.
 - 2026-11-27: citation text of evaluation/5 updated to its renamed question ("How do we know the reference answers, scoring tools and run records are trustworthy?"); policy, check, frontmatter and audit unchanged.
 - 2026-11-27: citation text of evaluation/6 updated to its renamed question ("How much evaluation is enough, and how should we express uncertainty?"); policy, check, frontmatter and audit unchanged.
-- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references historical); main text, check, frontmatter and audit unchanged.
+- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references to evaluation decisions historical, other themes still pending); main text, check, frontmatter and audit unchanged.

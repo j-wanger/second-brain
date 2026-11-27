@@ -22,7 +22,7 @@ Status: a plan for the reviewer's review, with the reversible candidate edits of
 
 ## 4. Decision records and bundle refreshes (phase B)
 - New records: decision:evaluation~1 to decision:evaluation~9, each from its audited text, with a bundle planned from the served page by scripts/plan_decision_records.py.
-- Status note: each evaluation decision's Open section gains one line that all nine are approved and earlier pending references are historical; main text, check and frontmatter unchanged.
+- Status note: each evaluation decision's Open section gains one line that all nine are approved and earlier pending references to other evaluation decisions are historical, while references to other themes (improving-the-harness, review-surface) stay pending; main text, check and frontmatter unchanged.
 - Bundle refreshes, policy unchanged and no new approvals: decision:agent-memory/1, decision:agent-memory/3, decision:context-engineering/4, decision:harness-engineering/6 and decision:map/1, each re-recorded with its existing decision text and a fresh bundle. The signed statements of gate-writes-by-expected-lifespan and match-compute-to-difficulty are untouched.
 - The signed theme:evaluation record is re-recorded from the edited theme.
 - Item effective states follow coverage precedence: an item's own record (signed or READ) overrides inherited coverage; the four READ records stay READ.
