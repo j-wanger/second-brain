@@ -1,5 +1,5 @@
 ---
-name: A before-and-after comparison counts only over comparable windows
+name: "A live before-and-after comparison needs comparable conditions or a qualified claim"
 aliases: [comparable task mix, comparison window]
 kind: principle
 parent: null
@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
-  - {to: ablation-ladder, type: contrasts, why: "that one isolates a part by adding ingredients one at a time on fixed tasks; this one credits a change made to a live system by comparing time windows, which holds only when the windows match"}
+  - {to: "ablation-ladder", type: "contrasts", why: "that one isolates a part by adding or removing ingredients on fixed tasks where its contribution matters; this one judges a change to a live system across time, which needs comparable windows or another suitable design, or a qualified claim"}
 ---
-Count a change to a live system as effective only when its before and after windows are comparable, such as in task mix. A repair seen within one window shows the repaired state, not that the change worked.
+Judge a change to a live system with comparable windows, fixed cohorts, concurrent controls or another suitable design, qualifying remaining confounds. A demonstrated defect's repair can justify the fix, not a general gain.
 
 ## Implementations
 - notes/items/gh-qoderai-better-harness.md: an intervention ledger flags each comparison window comparable, unverified or not-comparable, and counts a change effective only with comparable before and after windows (unmeasured)
@@ -21,3 +21,4 @@ Count a change to a live system as effective only when its before and after wind
 - 2026-11-17 f-b64: security-commits-rarely-cut-scanned-risk detached (verifier b64, log 9911); statement unchanged
 - 2026-11-17 b81: fixed-cohort-rules-out-mix-shift (technique) attached from the enterprise tool-routing paper; statement unchanged
 - 2026-11-18 b159: Implementations line from the SelfImprove-Bench repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); relation why (to ablation-ladder) revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

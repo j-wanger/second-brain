@@ -4,7 +4,7 @@ aliases: [snapshot and branch, stage isolation]
 kind: process
 parent: null
 theme: evaluation
-io: {input: "a multi-stage test (write, then use, then cleanup)", operation: verify and snapshot the state after a stage; run each later stage on an independent copy, output: per-stage results measured from the same starting bytes}
+io: {input: "a multi-stage test (write, then use, then cleanup)", operation: "where independent comparison or stage isolation fits the question, verify and snapshot the state after a stage and run later stages on separate copies, checking shared caches and services", output: "per-stage results from a verified common starting state, with remaining shared state disclosed"}
 hubs:
   - {hub: unattributed-results, role: primary}
 relations:
@@ -56,3 +56,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-18 b158: microsandbox snapshot line added; statement unchanged
 - 2026-11-18 b158: microsandbox warm-worker line added; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 evaluation closeout: io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

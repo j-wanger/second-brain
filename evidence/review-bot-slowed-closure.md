@@ -1,5 +1,5 @@
 ---
-name: Adopting an LLM review bot lengthened pull-request closure time
+name: "Pull-request closure time rose after an LLM review bot was adopted"
 kind: finding
 attached_to:
   - {to: measure-tool-benefit-not-perceived, as: evidence+}
@@ -11,3 +11,4 @@ After a company adopted an LLM review bot, median pull-request closure time rose
 
 ## History
 - 2026-11-17 b83: created from the Beko review-bot case study
+- 2026-11-27 evaluation closeout: name revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

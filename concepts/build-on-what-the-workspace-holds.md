@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: tests-own-their-data, type: contrasts, why: "this reuses declared project fixtures; that one warns against a shared mutable world other changes alter"}
   - {to: abstain-when-unsupported, type: contrasts, why: "that idea covers information never given; here the information is present and the agent guesses instead of using it"}
-  - {to: separate-retrieval-from-use, type: supports, why: "a miss whose information sat in the workspace is a never-read failure, fixed by pointing the agent there"}
+  - {to: "separate-retrieval-from-use", type: "supports", why: "information sitting in the workspace shows it was available, not that it was delivered, used or helped; pointing the agent there may improve access, without settling the diagnosis or the fix"}
 ---
 When what an agent needs already sits in its workspace, such as project fixtures, helpers or its own earlier verified work, tell it to build on those. Left alone, it copies precedent in files it edits, seldom from elsewhere.
 
@@ -61,3 +61,4 @@ When what an agent needs already sits in its workspace, such as project fixtures
 - 2026-11-18 c: agents-fall-back-on-shared-defaults demoted to finding agents-fall-back-on-shared-defaults, attached here (An observation ('agents fall back on their own implementation defaults', shared across providers), not a rule; it supports 'tell it to build on' what the workspace holds, since without precedent the agent defaults.)
 - 2026-11-16 p: owner accepted proposal build-on-what-the-workspace-holds@f-b52; statement replaced
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 evaluation closeout: relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.

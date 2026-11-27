@@ -32,6 +32,7 @@ audit: passes
 - Checker: The check is not concrete pass/fail. PASS does not require environment faults reported apart from agent faults, but PARTIAL lists 'environment faults are not separated', so a system that meets every P
 - Checker: The ALL entry in r6-input.json still carries the old 31-word principle ('fixed and checked ... every outcome kept beside'). Update it to the rewritten 29-word one.
 - Audit passes at 62168272 (reviewer receipt review/codex-review/evaluation-5-audit-2026-11-27.md) for this text; the 2026-11-24 audit (open) covered only the replaced text.
+- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" cross-references in this decision record the status when it was approved and are historical, not current. Policy, check and frontmatter unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
@@ -41,3 +42,4 @@ audit: passes
 - 2026-11-27: audit passes at 62168272 (reviewer receipt review/codex-review/evaluation-5-audit-2026-11-27.md); Atlas recording queued for the evaluation theme closeout.
 - 2026-11-27: citation text of evaluation/6 updated to its renamed question ("How much evaluation is enough, and how should we express uncertainty?"); policy, check, frontmatter and audit unchanged.
 - 2026-11-27: citation text of evaluation/7 updated to its renamed question ("How do we tell what a change improved, what caused it, and whether it was worth the cost?"); policy, check, frontmatter and audit unchanged.
+- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references historical); main text, check, frontmatter and audit unchanged.

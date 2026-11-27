@@ -4,16 +4,16 @@ aliases: [field baseline for autonomy, deployed-traffic measurement]
 kind: process
 parent: null
 theme: evaluation
-io: {input: sampled deployed agent traffic, operation: "label each item into a fixed form with a model validated on human-graded samples, count mechanical signals with plain telemetry, aggregate by cluster", output: a field baseline of autonomy, oversight and risk}
+io: {input: "records of relevant deployed agent use", operation: "measure authority, approvals, interventions and outcomes from existing records, observation, code or labels checked against credible references, reporting denominators and missing data", output: "a scoped baseline of autonomy, oversight and risk for the population and period covered"}
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: agent-oversteps-its-limits, role: also}
 relations:
-  - {to: check-the-scoring-instrument, type: supports, why: "the field rates are only as good as the labeller that produced them, so it is validated against human grades"}
+  - {to: "check-the-scoring-instrument", type: "supports", why: "the field rates are only as good as the labeller that produced them, so labels, human or model, are checked against credible references"}
   - {to: fixed-boundary-over-approvals, type: supports, why: "field data shows how approval habits shift with experience"}
-  - {to: close-the-production-loop, type: overlaps, why: "shared: signals come from real use, counted by code rather than by someone's recall; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials"}
+  - {to: "close-the-production-loop", type: "overlaps", why: "shared: signals come from real use, from relevant records, observations and attributed reports, with claims matched to the evidence; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials"}
 ---
-Pre-deployment evals do not show how much autonomy people actually give agents or how they oversee them. Measure that from sampled deployed traffic, with model labels checked against human grades and plain telemetry wherever code can count.
+Pre-deployment tests alone do not show how people delegate to or oversee agents. Measure that from relevant use, with records, observation or validated labels, distinguishing approvals, interventions and outcomes from proxies.
 
 ## Implementations
 - notes/items/anthropic-com-research-measuring-agent-autonomy.md: about 998k sampled API tool calls and 500k coding-agent sessions labelled into a fixed form, clustered, and checked against staff-graded samples; turn duration, auto-approve and interruption rates come from telemetry
@@ -31,3 +31,4 @@ Pre-deployment evals do not show how much autonomy people actually give agents o
 - 2026-11-19 b175: overlaps relation to close-the-production-loop added, the other side of the new idea's overlap; statement unchanged
 - 2026-11-23 b181: refined with the aider repo study (release authorship share from git attribution); statement unchanged
 - 2026-11-24 b182: refined with the engineering-reliable-coding-agents repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-idea-rewordings-2026-11-27.md); io revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); relation why (to check-the-scoring-instrument) revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); relation why (to close-the-production-loop) revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

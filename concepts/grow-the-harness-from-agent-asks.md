@@ -8,7 +8,7 @@ io: {input: "real agent sessions and escaped bugs", operation: "ask the agent wh
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: error-analysis-before-evaluators, type: overlaps, why: "shared: build checks from real failures, not up front; differs: this one also asks the agent itself what it lacked to check its work"}
+  - {to: "error-analysis-before-evaluators", type: "overlaps", why: "shared: build checks from real failures and work, with requirement-based preventive cases allowed; differs: this one also asks the agent itself what it lacked to check its work"}
   - {to: independent-verifier, type: borrows_from, why: "the rules part of the harness is a grader the agent does not control"}
   - {to: write-tools-during-the-task, type: overlaps, why: "shared: tools are built as needs appear rather than up front; differs: here people build what the agent asks for and it persists, there the agent writes its own tools inside one task and they are discarded"}
 ---
@@ -38,3 +38,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - 2026-11-17 b115: refined with the Codified Context companion repo; statement unchanged
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 f-b146: open-inspect__background-agents line removed (verifier b146, log 19596): the source states the opposite stance (give the agent everything up front), with no asks and no incremental building; no idea holds 'prove work with an engineer's tools'
+- 2026-11-27 evaluation closeout: relation why (to error-analysis-before-evaluators) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.

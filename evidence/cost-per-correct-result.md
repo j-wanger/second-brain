@@ -5,7 +5,7 @@ kind: technique
 attached_to:
   - {to: cost-beside-accuracy, as: technique}
 ---
-Report cost as total spend divided by correct fixes, not by attempts or by passes, so cheap wrong passes do not make a system look efficient.
+Cost per correct result, total spend over correct fixes rather than attempts or passes, keeps cheap wrong passes from looking efficient. It is one useful measure, with failed work visible, not a required metric.
 
 ## Sources
 - notes/items/arxiv-org-abs-2410-06992.md: SWE-Bench+ Section 5; the paper's own cost text and table disagree
@@ -18,3 +18,4 @@ Report cost as total spend divided by correct fixes, not by attempts or by passe
 - 2026-11-16 f-b9: check-the-scoring-instrument link removed (verifier b9: choosing the cost denominator is a metric design choice, not scoring code failing silently); attached only to cost-beside-accuracy
 - 2026-11-16 b18: Sources line from Token Reduction Is Not Cost Reduction; statement unchanged
 - 2026-11-18 f-b132: integrallis__act-context line moved here from cost-beside-accuracy (verifier b132, log 18261): tokens per resolve is the technique's spend divided by correct results, so a Sources line on cost-per-correct-result, not an Implementations line on its parent
+- 2026-11-27 evaluation closeout: statement revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

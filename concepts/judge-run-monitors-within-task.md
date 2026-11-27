@@ -1,5 +1,5 @@
 ---
-name: Judge a run-success monitor within one task
+name: "Judge a run-success monitor for the decision it serves"
 aliases: [within-task AUC, pooled AUC measures difficulty]
 kind: principle
 parent: null
@@ -10,7 +10,7 @@ relations:
   - {to: cost-beside-accuracy, type: supports, why: "both demand a simple baseline: here a per-task base rate and matched random choice"}
   - {to: spend-before-the-run, type: supports, why: "a monitor that only sees difficulty cannot pick which run to stop"}
 ---
-A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty.
+Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; a pooled score can mostly reflect task difficulty, as in one study.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-35971.md: compares pooled and within-task AUC for count, embedding, logistic and fine-tuned monitors on 147,002 recorded coding-agent traces, with cluster bootstrap and permutation controls
@@ -27,3 +27,4 @@ A monitor that predicts whether a run will succeed is judged on runs of the same
 - 2026-11-18 b158: overlaps relation to length-match-before-ranking-monitors added; statement unchanged
 - 2026-11-18 b164: Implementations line from the Failure as a Process replication package; statement unchanged
 - 2026-11-18 c: length-match-before-ranking-monitors demoted to technique length-match-before-ranking-monitors, attached here ('Compare monitors on length-matched runs' is a second confound control in the choice decided by 'judged on runs of the same task, against a per-task base rate'.)
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md); READ record (2026-11-16T21:07:42.484Z) unchanged; Atlas recording at the evaluation theme closeout.

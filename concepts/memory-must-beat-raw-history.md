@@ -8,7 +8,7 @@ hubs:
   - {hub: memory-recall-misses, role: primary}
 relations:
   - {to: keep-loaded-context-small, type: contrasts, why: "shared: both weigh what history reaches the reader; differs: that one keeps every-turn context small, while here sending the whole history was often the more accurate choice while it fit"}
-  - {to: ablation-ladder, type: supports, why: "the raw-history run is the baseline rung a memory system must beat before its gain counts"}
+  - {to: "ablation-ladder", type: "supports", why: "a raw-history run may be a useful baseline for a memory system's gain where appropriate, feasible and permitted"}
 ---
 Build agent memory only where it beats sending the raw history whole to the same reader. While history fits the window, raw history usually matches or beats memory on accuracy; memory can pay beyond the window or in cost.
 
@@ -18,3 +18,4 @@ Build agent memory only where it beats sending the raw history whole to the same
 
 ## History
 - 2026-11-19 b168: created by the promotion pass (theme gap: whether memory pays for itself against no memory) from findings already in the store; no live idea made the build-or-not decision
+- 2026-11-27 evaluation closeout: relation why (to ablation-ladder) revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

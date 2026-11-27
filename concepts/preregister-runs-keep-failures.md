@@ -1,15 +1,15 @@
 ---
 name: "Record every attempt before it runs, failures included"
-aliases: [run manifest first, append-only run ledger, no silent retries]
+aliases: ["plan before results", "attempt accounting", "no silent retries"]
 kind: process
 parent: null
 theme: evaluation
-io: {input: a set of benchmark or experiment runs, operation: "write the manifest before admission; log skipped, timed-out and infra-failed attempts; audit winning trajectories for shortcuts", output: a result set that cannot be cherry-picked}
+io: {input: "a set of benchmark or experiment runs", operation: "for a planned comparison, fix the plan before inspecting results; keep failed, skipped, unfinished and retried attempts with reasons; audit wins for shortcuts", output: "a result set with every attempt accounted for"}
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
   - {to: small-gaps-need-intervals, type: supports, why: a dropped failed run shifts a score more than run noise}
-  - {to: append-only-memory, type: borrows_from, why: the ledger adds and never rewrites}
+  - {to: "append-only-memory", type: "borrows_from", why: "attempt records are added and corrected visibly, not silently rewritten"}
 ---
 Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.
 
@@ -152,3 +152,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-18 f-b151: verifier b151 (log 20219): the Ouroboros paper note line already holds this system's audit of the wins and keeping of failed attempts on this idea; razzant__ouroboros line removed; statement unchanged
 - 2026-11-18 f-b154: verifier b154 (log 20489): an ungraded run silently stored as a failure is a dropped outcome by another route, so the scaleapi__SWE-bench_Pro-os line is the case to avoid, not an instance; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
+- 2026-11-27 evaluation closeout: io.operation revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); io.output revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); aliases revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to append-only-memory) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

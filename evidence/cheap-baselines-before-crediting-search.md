@@ -5,7 +5,7 @@ kind: technique
 attached_to:
   - {to: ablation-ladder, as: technique}
 ---
-Before crediting a search, score on fresh tasks: obvious hand fixes in every combination, one model call rewriting the seed, the seed rerun k times at matched cost, and the found agent minus each edit.
+Before crediting a search, compare it with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call or seed reruns at matched cost, on fresh tasks where the claim needs them.
 
 ## Sources
 - notes/items/gh-tejasvi-self-improving-agents-textbook-baselines.md: harness/grid/, exp/oneshot_redesign*.py, exp/lineage_ablate.py; fresh set of 232 problems no loop saw
@@ -20,3 +20,4 @@ Before crediting a search, score on fresh tasks: obvious hand fixes in every com
 - 2026-11-16 b9: Sources line from AI Agents That Matter; statement unchanged
 - 2026-11-16 b16: Sources line from Large Language Monkeys; statement unchanged
 - 2026-11-17 b116: Sources line from the agent-evals repo note; statement unchanged
+- 2026-11-27 evaluation closeout: statement revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

@@ -1,5 +1,5 @@
 ---
-name: An eval decides only if spread between systems beats rerun noise
+name: "Judge an eval's power to distinguish options by spread against rerun noise"
 aliases: [benchmark signal-to-noise ratio, decision accuracy]
 kind: principle
 parent: small-gaps-need-intervals
@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: search-on-denser-proxy, type: supports, why: "a continuous score raises the ratio, so a denser metric decides more often"}
+  - {to: "search-on-denser-proxy", type: "supports", why: "a valid continuous score can raise the ratio, so a denser metric can decide more often"}
 ---
-Applied to choosing an eval: whether it can rank options depends on the spread between compared systems divided by one system's rerun noise. Neither alone predicts it; raise the ratio by dropping noisy items or scoring continuously.
+Applied to choosing an eval to distinguish options: assess relevant differences against measurement variation. Improve useful signal without discarding important cases or changing the outcome measured; all-pass regression or safety checks can serve their purpose.
 
 ## Implementations
 - bound: notes/items/arxiv-org-abs-2505-15055.md: with tens of examinees, a four-parameter-per-item fit is badly underdetermined; simple per-item statistics are the usable form (unmeasured)
@@ -56,3 +56,4 @@ Applied to choosing an eval: whether it can rank options depends on the spread b
 - 2026-11-17 b131: Implementations line from the onlycodes repo study; most-instances-unanimous-across-arms attached
 - 2026-11-18 b137: refined with the deepagents repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md); READ record (2026-11-16T21:01:53.375Z) unchanged; relation why (to search-on-denser-proxy) revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

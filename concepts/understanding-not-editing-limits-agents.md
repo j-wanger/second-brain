@@ -1,5 +1,5 @@
 ---
-name: Coding agents are limited by understanding code, not editing it
+name: "Understanding code, not editing it, can limit coding agents"
 aliases: [code understanding bottleneck, lines edited as a difficulty proxy]
 kind: principle
 parent: null
@@ -7,10 +7,10 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: give-the-located-target, type: supports, why: "if reading and understanding is the hard part, handing over where the edit goes removes much of the difficulty"}
-  - {to: human-time-is-a-chosen-difficulty-scale, type: overlaps, why: "shared: a size or length proxy is a weak gauge of how hard a task is for an agent; differs: here lines edited, there human time and who set it"}
+  - {to: "give-the-located-target", type: "supports", why: "where understanding is the hard part, handing over where the edit goes can remove some of the difficulty"}
+  - {to: "human-time-is-a-chosen-difficulty-scale", type: "overlaps", why: "shared: a size or length proxy can misgauge how hard a task is for an agent; differs: here lines edited, there human time and who set it"}
 ---
-For tool-using coding agents, understanding code, not editing it, is the hard part: lines edited can be a poor gauge of difficulty, and size alone is often scripted around. The measured link to failure is weak so far.
+For tool-using coding agents, understanding code can be harder than editing it: lines edited can misgauge difficulty and size alone is sometimes scripted around. Static size and patch features predicted failure in other studies.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-10610.md: count Read and Analyze tool calls before the first edit, per run, as a cheap trace diagnostic from rules on tool names (the note's inference, unmeasured)
@@ -28,3 +28,4 @@ For tool-using coding agents, understanding code, not editing it, is the hard pa
 - 2026-11-17 b79: lines-deleted-and-hunks-predicted-failure attached as evidence- from the issue-resolution difficulty paper; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
 - 2026-11-23 b181: gold-edits-grew-agent-patches-lagged attached as evidence- from the APR agents study repo; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
 - 2026-11-24 b184: patch-transformation-led-difficulty-predictors attached as evidence- from the DARE difficulty paper; statement unchanged, since "can be a poor gauge" does not assert the disputed part as settled
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/2 (sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md; review/evaluation-2-idea-rewordings-2026-11-27.md); relation why (to give-the-located-target) revised per evaluation/2 (sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md; review/evaluation-2-metadata-2026-11-27.json); relation why (to human-time-is-a-chosen-difficulty-scale) revised per evaluation/2 (sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md; review/evaluation-2-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

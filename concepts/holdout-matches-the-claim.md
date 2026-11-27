@@ -7,7 +7,7 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: freeze-memory-before-scoring, type: supports, why: "both keep what the agent was tuned on away from what it is scored on; this one sets how far away the scored set must be"}
+  - {to: "freeze-memory-before-scoring", type: "supports", why: "both keep unintended answers away from what is scored; this one sets how independent the scored cases must be for the claim, while declared learning sequences and regression cases are scored as such"}
 ---
 Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.
 
@@ -118,3 +118,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 f-fix-b163: author-corpus-perfect-real-history-not dropped and weakening-checker-third-worth-a-look attached as evidence+ in its place (verifier fix-b163, log 21959): one narc result is stored once; statement unchanged
 - 2026-11-18 c: fit-on-training-items-only demoted to technique fit-on-training-items-only, attached here ("Fit them on training items only" because "a fit on all items leaks the test outcomes" is a way to keep the held-out set actually held out, as holdout-matches-the-claim requires ("score ... on held-out data").)
 - 2026-11-23 b177: retriever-gain-on-dev-flat-on-heldout (evidence+) attached from Agent Retrieval Bench; statement unchanged
+- 2026-11-27 evaluation closeout: relation why (to freeze-memory-before-scoring) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

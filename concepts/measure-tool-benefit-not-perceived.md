@@ -1,5 +1,5 @@
 ---
-name: Measure whether an AI tool helps; do not ask its users
+name: "Measure whether an AI tool helps; do not take perceived speed-ups as measured"
 aliases: [perceived speedup, self-reported productivity]
 kind: principle
 parent: null
@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: grade-by-world-evidence, type: supports, why: "a user's or agent's report that a tool helped is a report, not evidence; judge by measured outcomes"}
+  - {to: "grade-by-world-evidence", type: "supports", why: "reports can provide evidence of experience or recorded observations; perceived speed alone does not establish actual productivity or causal savings, whose claims need suitable supporting evidence"}
 ---
-Whether an AI tool speeds up its users is measured, not asked: randomize tasks between with and without it, and time them. Users' own sense of benefit can be wrong in sign and survive the experience.
+Whether an AI tool speeds up its users needs a credible comparison; randomized comparisons are one option, other justified comparisons another. Reports are evidence of experience, but perceived speed-ups can be wrong in sign.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2507-09089.md: METR randomized 246 issues between AI-allowed and AI-disallowed for 16 experienced maintainers; the measured slowdown contradicted developers' forecasts and their beliefs afterwards
@@ -27,3 +27,4 @@ Whether an AI tool speeds up its users is measured, not asked: randomize tasks b
 - 2026-11-17 b125: refined with the fallow repo study; statement unchanged
 - 2026-11-24 b182: refined with the withmartian code-review-benchmark repo study; statement unchanged
 - 2026-11-24 b183: refined with Google's enterprise RCT; transcript-time-savings-upper-bound (technique) attached from METR's transcript note; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-idea-rewordings-2026-11-27.md); relation why (to grade-by-world-evidence) revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

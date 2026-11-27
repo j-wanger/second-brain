@@ -8,7 +8,7 @@ hubs:
   - {hub: wasted-model-calls, role: primary}
 relations:
   - {to: small-model-for-narrow-helpers, type: overlaps, why: "shared: spend model capacity where the job needs it; differs: this one picks how extra inference compute is spent, that one the model size per role"}
-  - {to: cost-beside-accuracy, type: supports, why: "a strategy is judged at matched compute, so its cost must be reported beside its accuracy"}
+  - {to: "cost-beside-accuracy", type: "supports", why: "a strategy's cost is reported beside its accuracy; matched compute is one way to test efficiency"}
   - {to: spend-before-the-run, type: overlaps, why: "shared: how a fixed budget is spent moves the result; differs: that idea is about choosing continuation, reset or restart from evidence, this one about how extra inference compute is spent"}
   - {to: coverage-then-selection, type: overlaps, why: "shared: how extra inference compute pays; differs: this one picks the compute method by what earns its cost, that one splits any sampling gain into coverage and selection"}
 ---
@@ -58,3 +58,4 @@ The best way to spend extra inference compute (parallel samples, verifier search
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to small-model-for-narrow-helpers); relation why (to spend-before-the-run); relation why (to coverage-then-selection)
 - 2026-11-26 p: owner accepted proposal match-compute-to-difficulty@he-walkthrough-2026-11-26; statement replaced
 - 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-6-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)
+- 2026-11-27 evaluation closeout: relation why (to cost-beside-accuracy) revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

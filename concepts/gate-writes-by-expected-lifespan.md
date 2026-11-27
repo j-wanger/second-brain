@@ -8,7 +8,7 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
 relations:
   - {to: deterministic-baseline-first, type: supports, why: an LLM gate lost to no gate; a code rule is the cheaper first try}
-  - {to: ablation-ladder, type: supports, why: the no-gate arm is the mandatory baseline}
+  - {to: "ablation-ladder", type: "supports", why: "an optional comparison without the content filter, keeping protected admission and access checks, can show the gate's value"}
 ---
 The bet is placed before writing: skip material unlikely to be needed again for this user (a one-off chat) so a fixed budget keeps what their ongoing work needs. A gate that guesses poorly does worse than storing everything.
 
@@ -54,3 +54,4 @@ The bet is placed before writing: skip material unlikely to be needed again for 
 - 2026-11-18 f-b147: refined with the Serena repo study's memory write rule (verifier b147 missed item); statement unchanged
 - 2026-11-18 b159: Implementations line from the claude-mem repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 evaluation closeout: relation why (to ablation-ladder) revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

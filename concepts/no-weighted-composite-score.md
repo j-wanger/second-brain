@@ -1,6 +1,6 @@
 ---
 name: "Score per class, not one combined number"
-aliases: [avoid weighted composite scores, per-competency scoring]
+aliases: ["visible score components", "per-group reporting"]
 kind: principle
 parent: null
 theme: evaluation
@@ -106,3 +106,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-18 b164: refined with the mergetrain repo study; statement unchanged
 - 2026-11-23 b177: best-retriever-flips-by-task-family (evidence+) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-23 b177: reflection-memory-led-only-on-clean-starts (evidence+) attached from DreamBench-SWE; statement unchanged
+- 2026-11-27 evaluation closeout: aliases revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: open-output-over-multiple-choice, type: contrasts, why: "that one avoids offered options for open output; here sub-decisions that are discrete choices in real use are posed as options, scored with their probabilities"}
+  - {to: "open-output-over-multiple-choice", type: "contrasts", why: "that one scores the output form real use has; here sub-decisions that are discrete choices in real use are posed as options, scored with their probabilities"}
 ---
-Pose an agent's discrete sub-decisions, such as which tool comes next or whether the task is finished, as typed questions each model answers with a probability over the options. Then compare models on accuracy and calibration.
+Where an agent's discrete sub-decisions matter, one option poses them as typed questions answered with probabilities over the options and compares models on accuracy and calibration. Probability output is not required for every agent.
 
 ## Implementations
 - sources/repos/TianyuCodings__S1-Arena.md: S1-Arena poses sub-decisions (next tool, task finished) as typed questions every model answers with a probability distribution, scored by accuracy and Brier score (unmeasured as a design)
@@ -18,3 +18,4 @@ Pose an agent's discrete sub-decisions, such as which tool comes next or whether
 ## History
 - 2026-11-17 f-b106: created (verifier b106, log 15188): S1-Arena's typed-decision item moved from answers-code-reads-go-through-typed-tools; no idea held scoring decisions by their probabilities
 - 2026-11-17 b127: refined; Implementations line from the Graphiti repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md); relation why (to open-output-over-multiple-choice) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

@@ -1,10 +1,10 @@
 ---
-name: A harness change counts as effective only against a comparable window
+name: "Record a harness change with its comparison window and comparability"
 kind: technique
 attached_to:
   - {to: compare-like-windows, as: technique}
 ---
-Record each harness change with baseline, primary metric, guardrail metric, a comparison window flagged comparable, unverified or not-comparable, and a stop-or-revert condition. Count it effective only with comparable before and after windows.
+Record each harness change with baseline, primary and guardrail metrics, the window's comparability and a stop-or-revert condition. Comparable windows or another suitable design support an effect claim; a demonstrated fix needs no matched windows.
 
 ## Sources
 - notes/items/gh-qoderai-better-harness.md: intervention-ledger.mjs; same-window repair proves repair state, not effectiveness; unmeasured
@@ -14,3 +14,4 @@ Record each harness change with baseline, primary metric, guardrail metric, a co
 - 2026-11-16 b47: created from the Better Harness study
 - 2026-11-16 f-b47: moved from ablation-ladder to the new idea compare-like-windows (verifier b47)
 - 2026-11-17 b103: Sources line from the better-harness repo study
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

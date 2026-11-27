@@ -1,5 +1,5 @@
 ---
-name: Score how an agent worked from its log, beside whether it succeeded
+name: "Read how an agent worked from its log, beside the outcome"
 aliases: [process defects, execution quality, trajectory scorecard]
 kind: principle
 parent: null
@@ -10,7 +10,7 @@ relations:
   - {to: count-feedback-rounds, type: overlaps, why: "shared: a final pass hides how costly the path to it was; differs: that counts correction rounds with a user, this scores waste and loops read from the agent's own log"}
   - {to: cost-beside-accuracy, type: supports, why: "process defects such as duplicate steps are where extra cost shows"}
 ---
-Two runs with the same outcome can differ a lot in waste and looping. Score process defects from the agent's log, such as duplicate or unused steps, beside the outcome, as a diagnostic, not a replacement for outcome grading.
+Two runs with the same outcome can differ in waste and looping. Process signals in the agent's log, such as duplicate or unused steps, can diagnose beside the outcome; repeated reads or calls are clues, not proof of waste.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-20251.md: ProcCtrlBench defines 11 process defects in four groups (context, tool use, workflow, tool ecosystem) detected from logs of 11 agent and model pairs
@@ -30,3 +30,4 @@ Two runs with the same outcome can differ a lot in waste and looping. Score proc
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b154: Implementations line from the grite-corpus repo study; statement unchanged
 - 2026-11-18 f-b138: bound line from the letta-leaderboard repo study (verifier b138, log 18898), in place of the dropped technique zero-correct-answer-on-wrong-tools
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

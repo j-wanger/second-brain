@@ -1,11 +1,11 @@
 ---
-name: "Zero events in n trials bounds the rate, it does not erase it"
+name: "Zero observed events do not prove no risk"
 kind: technique
 attached_to:
   - {to: small-gaps-need-intervals, as: technique}
 cap_exempt: "2026-11-18 set on main: demoted idea zero-count-bounds-the-rate, its lines kept verbatim"
 ---
-No events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero.
+No observed events does not prove no risk. Where the claim needs a bound, choose a method suited to the sample size, dependence and stopping procedure, state its assumptions and distinguish untested cases.
 
 ## Sources
 
@@ -20,3 +20,4 @@ No events in n independent trials does not mean no risk, since the 95% upper bou
 - sources/repos/golang__build.md: watchflakes counts builds on the affected builders since the last flake, not elapsed time, needing 20 before silence counts, and counts flakes sharing one commit once so the rate is not overstated (unmeasured)
 ## History
 - 2026-11-18 c: demoted from idea zero-count-bounds-the-rate: 'Applied to a zero count... the 95% upper bound on the rate is about 3/n. Report that bound' is a specific way to 'compute intervals and report the spread with each score' at the edge case of zero events.
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md); READ record (2026-11-16T21:07:06.020Z) unchanged; Atlas recording at the evaluation theme closeout.

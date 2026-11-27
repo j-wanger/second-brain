@@ -1,10 +1,10 @@
 ---
-name: Real use becomes a regression case only after approval
+name: "Real use becomes a regression case once confirmed"
 kind: technique
 attached_to:
   - {to: bad-runs-become-regression-cases, as: technique}
 ---
-Capture real skill use as observations and turn each into a candidate regression case, written only after the user approves the specific observation and the shown candidate.
+Capture real skill use as observations and keep each as a candidate regression case now. Treat it as established only once the failure is confirmed and its expected outcome is grounded in the requirements; per-case user approval is optional.
 
 ## Sources
 - notes/items/gh-alibaba-skill-up.md: skills/skill-upper/references/observations.md and the Codex and DSH plugins
@@ -15,3 +15,4 @@ Capture real skill use as observations and turn each into a candidate regression
 - 2026-11-17 b81: created from Alibaba's skill-up
 - 2026-11-17 b112: Sources line from the skill-up repo study
 - 2026-11-24 b182: Sources line from the config-drift-checker repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-idea-rewordings-2026-11-26.md); Atlas recording at the evaluation theme closeout.

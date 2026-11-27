@@ -1,13 +1,13 @@
 ---
 name: Score an online decision on what it knew then
-aliases: [no hindsight labels, "re-run don't simulate"]
+aliases: ["no future knowledge attributed", "label simulated outcomes"]
 kind: principle
 parent: null
 theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: freeze-memory-before-scoring, type: overlaps, why: "shared: information from later must not flatter the score; differs: there the leak enters the agent's context, here it enters the grading of its past decisions"}
+  - {to: "freeze-memory-before-scoring", type: "overlaps", why: "shared: later information must not be passed off as available to the agent; differs: there it leaks into the agent's context, here into grading its past decisions, where later outcome evidence can still establish what happened"}
 ---
 When a system decides as a stream goes by, grade each decision as it stood at that moment, and measure its effect by re-running with it in place. Labels revised later and outcomes simulated after the fact overstate it.
 
@@ -21,3 +21,4 @@ When a system decides as a stream goes by, grade each decision as it stood at th
 - 2026-11-16 b13: evidence-sufficiency-step-marker (technique) attached from ImpasseBench; statement unchanged
 - 2026-11-16 b22: hide-later-calls-when-scoring (technique) attached from METR inspect-agents; statement unchanged
 - 2026-11-16 b38: replay-with-runs-before-cutoff (technique) attached from siftwise; statement unchanged
+- 2026-11-27 evaluation closeout: aliases revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); relation why (to freeze-memory-before-scoring) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

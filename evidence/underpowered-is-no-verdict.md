@@ -1,12 +1,12 @@
 ---
-name: Report "underpowered, no verdict" apart from "rejected"
+name: "Report an inconclusive result apart from a rejection"
 aliases: [minimum detectable effect beside each verdict]
 kind: technique
 attached_to:
   - {to: small-gaps-need-intervals, as: technique}
   - {to: grader-surfaces-uncertainty, as: technique}
 ---
-Report the minimum detectable effect beside every promote or reject call, and make "underpowered, no verdict" a third outcome separate from "rejected".
+Where sensitivity matters, report the minimum detectable effect; keep inconclusive results apart from rejections and never veto results by retrospective power alone.
 
 ## Sources
 - notes/items/arxiv-org-abs-2010-06595.md: proposed by the note author after Card et al.; untested
@@ -26,3 +26,4 @@ Report the minimum detectable effect beside every promote or reject call, and ma
 - 2026-11-16 b23: Sources line from cap-evolve; statement unchanged
 - 2026-11-16 b68: Sources line from agent-eval
 - 2026-11-18 b153: conflicts line added; the agentstats repo calls an underpowered verdict from the observed effect the post-hoc power fallacy
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md) (shortened to fit the body cap; accepted by the reviewer); Atlas recording at the evaluation theme closeout.

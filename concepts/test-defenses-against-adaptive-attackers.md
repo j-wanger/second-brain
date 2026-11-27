@@ -1,5 +1,5 @@
 ---
-name: A defense counts only against an attacker who adapts to it
+name: "Test a defense against the adversary its claim covers"
 aliases: [adaptive attack evaluation, the attacker moves second]
 kind: principle
 parent: null
@@ -8,10 +8,10 @@ hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
-  - {to: lethal-trifecta, type: supports, why: "prompting defenses and detectors fall to adaptive attacks, leaving removal of a leg as the defense that holds"}
+  - {to: "lethal-trifecta", type: "supports", why: "in one study prompting defenses and detectors fell to adaptive attacks; removing a leg does not depend on detection"}
   - {to: keep-detectors-out-of-the-objective, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: here the optimizer is an attacker, and the claim is about how to score the defense"}
 ---
-Judge a defense against injection, jailbreaks or sandbox escape by an attacker who knows its design and adapts to it. Near-zero success against a fixed attack set says little about what an adapting attacker achieves.
+Test a defense against the adversary its claim covers, with access, knowledge and resources specified, adapting when the claim is resistance to an adapting attacker. Fixed attack sets catch regressions but do not prove general safety.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2510-09023.md: The Attacker Moves Second runs one propose, score, select, update loop as gradient search, RL, a genetic search and a human contest against 12 published defenses
@@ -35,3 +35,4 @@ Judge a defense against injection, jailbreaks or sandbox escape by an attacker w
 - 2026-11-18 b135: refined with the cc-safety-net repo study; statement unchanged
 - 2026-11-18 b149: syntax-allow-list-evaluator-escaped (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged
 - 2026-11-23 b181: signed-memory-lineage-zero-asr-finite-harness attached as evidence+ from the gh-cao repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md); READ record (2026-11-16T21:08:07.615Z) unchanged; relation why (to lethal-trifecta) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

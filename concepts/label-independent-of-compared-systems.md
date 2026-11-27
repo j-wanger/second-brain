@@ -9,8 +9,8 @@ hubs:
   - {hub: misleading-scores, role: also}
 relations:
   - {to: planted-ground-truth, type: supports, why: "planted items are one way to fix labels before any system runs"}
-  - {to: check-the-scoring-instrument, type: supports, why: "a label set built from one system is an instrument that favours it"}
-  - {to: check-the-scoring-instrument, type: overlaps, why: "shared: a comparison run by an interested party favours that party; differs: this idea is about labels drawn from one system, that one about uncaught harness and pricing errors"}
+  - {to: "check-the-scoring-instrument", type: "supports", why: "a label set validated only by one system's output is an instrument that can favour it"}
+  - {to: "check-the-scoring-instrument", type: "overlaps", why: "shared: a measurement can favour what built or validated it; differs: this idea is labels validated by one system, that one grading, logging and cost code"}
 ---
 Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
 
@@ -76,3 +76,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-18 f-b152: verifier b152 (log 20324): the same repository's same claim is already cited on this item: the ReviewBench post note already records the agent-dependent augmented-recall denominator; review-bench__ReviewBench line removed; statement unchanged
 - 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged
 - 2026-11-18 f-b166b: owner ruling on verifier b166 (log 22226): planted-test labelling added as an unmeasured Implementations line, not evidence; statement unchanged
+- 2026-11-27 evaluation closeout: relation why (to check-the-scoring-instrument, type supports) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to check-the-scoring-instrument, type overlaps) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

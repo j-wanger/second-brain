@@ -7,8 +7,8 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: keep-detectors-out-of-the-objective, type: supports, why: "a structure measure stays a secondary signal; optimized directly, such as line count, it breaks"}
-  - {to: deterministic-baseline-first, type: borrows_from, why: "the structure measure is plain code, not a model judge"}
+  - {to: "keep-detectors-out-of-the-objective", type: "supports", why: "optimizing a structure proxy such as line count directly risks gaming it; a validated maintainability measure can still be a product requirement"}
+  - {to: "deterministic-baseline-first", type: "borrows_from", why: "a structure measure can be plain code where it meets the need, validated as a proxy"}
   - {to: pass-rate-hides-code-efficiency, type: overlaps, why: "shared: a pass rate hides a quality of code that passes; differs: this one is structure growing verbose across iterations, that one is how fast the passing code runs"}
 ---
 Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
@@ -105,3 +105,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-18 c: agents-add-more-test-doubles demoted to finding agents-add-more-test-doubles, attached here ('add tests, and test doubles in them, more often... harm is unmeasured' is an observed rate, not a decision; it is one way 'agent code can pass its tests while' weak checking hides behind 'a pass rate'.)
 - 2026-11-18 c: agents-skip-test-cleanup demoted to finding agents-skip-test-cleanup, attached here ('add tests more often... but modify or delete existing ones less' is a measured pattern; the decision it informs (track what a pass rate hides beside it) is decided by 'a pass rate hides it. Track structure... beside the pass rate'.)
 - 2026-11-18 c: healthy-code-breaks-less demoted to finding healthy-code-breaks-less, attached here ("Refactoring edits by medium-size models broke healthier single-file code less often" is a measured result, not a rule; it supports passing-code-still-erodes's point that code structure matters beside the pass rate ("Track structure with a deterministic measure").)
+- 2026-11-27 evaluation closeout: relation why (to keep-detectors-out-of-the-objective) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); relation why (to deterministic-baseline-first) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

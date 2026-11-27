@@ -5,7 +5,7 @@ kind: technique
 attached_to:
   - {to: ablation-ladder, as: technique}
 ---
-Beside the arm with a context layer, run a placebo arm (domain-mismatched text of equal length) and a shuffled arm (the same text, seeded shuffle), so gains from length or wording are separated from gains from content.
+Where length or wording could explain a context layer's gain, add a placebo arm of equal-length mismatched text or a shuffled arm. These controls test specific explanations, not every mechanism.
 
 ## Sources
 - notes/items/gh-intel-dokimi.md: dokimi's novelty controls
@@ -18,3 +18,4 @@ Beside the arm with a context layer, run a placebo arm (domain-mismatched text o
 - 2026-11-16 b58: Sources line from the rule-file study; statement unchanged
 - 2026-11-17 b80: Sources line from the prompt-component factorial study
 - 2026-11-17 b108: Sources line from the TASEF repo
+- 2026-11-27 evaluation closeout: statement revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

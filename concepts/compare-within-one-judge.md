@@ -1,6 +1,6 @@
 ---
-name: Compare conditions within one judge, not score levels across judges
-aliases: [judge-conditional levels, second-judge rescore]
+name: "Compare conditions under common or reconciled scoring"
+aliases: ["judge-conditional levels", "common scoring"]
 kind: principle
 parent: null
 theme: evaluation
@@ -8,7 +8,7 @@ hubs:
   - {hub: misleading-scores, role: primary}
 relations: []
 ---
-Model judges agree more on which condition is better than on score levels. Compare conditions under one fixed judge, never levels across judges, and re-score a headline gain under a second judge before trusting its size.
+In one study, model judges agreed more on which condition was better than on score levels. Compare conditions under common scoring or established comparability; a second judge can help with meaningful uncertainty, but agreement is not proof.
 
 ## Implementations
 - sources/repos/kruthof__driftbench.md: runs are scored under two common judges, and know-but-violate levels and the model ranking are reported as judge-conditional
@@ -16,3 +16,4 @@ Model judges agree more on which condition is better than on score levels. Compa
 
 ## History
 - 2026-11-19 b169: created by the catch-all consolidation of check-the-scoring-instrument (review/consolidate/check-the-scoring-instrument.json): three independent sources show judge choice moving levels, not the compared effect; admission rechecked
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md); aliases revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

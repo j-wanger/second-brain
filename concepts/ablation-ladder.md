@@ -4,12 +4,12 @@ aliases: [ablation ladder]
 kind: process
 parent: null
 theme: evaluation
-io: {input: a system with several ingredients, operation: "score baseline, then each added piece in turn (instructions only, raw history, curated memory)", output: the effect of each piece}
+io: {input: "a system with several ingredients", operation: "score a fair baseline and add or remove pieces where their contribution matters (such as instructions, raw history or curated memory), checking interactions where justified", output: "evidence on what each tested piece contributed, given the others"}
 hubs:
   - {hub: unattributed-results, role: primary}
   - {hub: self-improvement-stalls, role: also}
 relations:
-  - {to: separate-retrieval-from-use, type: supports, why: both split one result into causes}
+  - {to: "separate-retrieval-from-use", type: "supports", why: "both split one result: this one credits added ingredients, that one measures information stages, which by itself does not establish cause"}
   - {to: cost-beside-accuracy, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: that idea keeps cost as a reported axis of every comparison"}
 ---
 Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.
@@ -214,3 +214,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 f-b157: verifier b157 (log 20886): CodeScaleBench Implementations line removed: the truncated-source confound is already the statement of search-arm-confounded-small-gain, evidence+ here from the same report, and one item is not stored twice; statement unchanged
 - 2026-11-18 c: baseline-before-blaming-a-component demoted to technique baseline-before-blaming-a-component, attached here (Opens 'Applied to failures after adding a component': 'rerun the same tasks without it first' is the 'baseline' rung of ablation-ladder applied to failure rates.)
 - 2026-11-18 c: memory-can-raise-task-outcomes demoted to technique memory-can-raise-task-outcomes, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
+- 2026-11-27 evaluation closeout: relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

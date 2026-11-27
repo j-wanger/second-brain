@@ -4,7 +4,7 @@ kind: technique
 attached_to:
   - {to: freeze-memory-before-scoring, as: technique}
 ---
-Log every allowed or blocked request as one JSON line (host, method, path without query, status, secrets injected). With an allowlist of only the model host, a log showing no other host shows the run fetched nothing else.
+Where isolation matters, log allowed and blocked requests (host, method, path without query, status, names of injected secrets, never values). With only the model host allowed, a clean log is evidence, not proof, of no other fetch.
 
 ## Sources
 - notes/items/gh-antfu-dev-container.md: the broker's request log; the isolation-evidence use is the note's proposal, unmeasured
@@ -16,3 +16,4 @@ Log every allowed or blocked request as one JSON line (host, method, path withou
 - 2026-11-17 b77: Sources line from AgentSight
 - 2026-11-17 b77: Sources line from mitmproxy
 - 2026-11-17 f-b77: mitmproxy Sources line gets the log-hosts-not-payloads point (verifier b77, log 11880), moved from keep-private-values-out-of-context
+- 2026-11-27 evaluation closeout: statement revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

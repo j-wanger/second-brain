@@ -1,5 +1,5 @@
 ---
-name: Turn bad real runs into test cases and re-run them
+name: "Turn confirmed bad runs into regression cases"
 aliases: [span to dataset, production failures as regression cases]
 kind: principle
 parent: null
@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: repeated-mistakes, role: primary}
 relations:
-  - {to: error-analysis-before-evaluators, type: overlaps, why: "shared: both start from real traces of what went wrong; differs: that idea names failure categories before building checks, this one keeps the bad runs themselves as cases to re-run"}
+  - {to: "error-analysis-before-evaluators", type: "overlaps", why: "shared: both start from real traces of what went wrong; differs: that idea reads failures before they become rules, this one keeps the confirmed bad runs themselves as cases to re-run"}
 ---
-Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them.
+Where feasible, turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions. Keep uncertain observations as candidates; familiar replays alone do not establish broader claims.
 
 ## Implementations
 - notes/items/gh-arize-ai-phoenix.md: Phoenix copies chosen trace spans into versioned dataset examples linked back to the span, and runs experiments over a pinned dataset version (unmeasured)
@@ -28,3 +28,4 @@ Turn real runs of an agent or LLM app that went wrong into test cases, and re-ru
 - 2026-11-17 b134: refined with the haechi repo study; statement unchanged
 - 2026-11-24 b182: refined with the Gemini CLI repo study; statement unchanged
 - 2026-11-24 b184: refined with Anthropic's agent-eval guide; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-idea-rewordings-2026-11-26.md); relation why (to error-analysis-before-evaluators) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.

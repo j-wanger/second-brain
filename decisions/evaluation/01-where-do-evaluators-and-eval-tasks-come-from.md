@@ -26,6 +26,7 @@ audit: passes
 - Pending cross-references (not adopted): improving-the-harness/1, evaluation/9 and evaluation/2 to /8 are related and pending; their prescriptions are not imported.
 - Governing-idea notes (flagged, not changed here): drafts and a metadata inventory are in review/evaluation-1-idea-rewordings-2026-11-26.md, for review and the theme closeout; not filed or applied. The signatures of error-analysis-before-evaluators, label-first-unrecoverable-step and separate-retrieval-from-use stay intact until their closeout proposals.
 - Audit passes at 31d4564d (reviewer receipt review/codex-review/evaluation-1-audit-2026-11-26.md) for this text; the earlier 2026-11-24 pass covers only the replaced text.
+- Status note 2026-11-27 (evaluation theme closeout): all nine Evaluation decisions are now owner-approved; "pending" cross-references in this decision record the status when it was approved and are historical, not current. Policy, check and frontmatter unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
@@ -33,3 +34,4 @@ audit: passes
 - 2026-11-26: on review: replay or comparison may strengthen a causal claim; broader claims may use familiar replays only with suitable independent evidence; the Why bounds the model-judged memory-use metrics; Changes when scopes reliability checks to consequential reliance.
 - 2026-11-26: audit passes at 31d4564d (reviewer receipt review/codex-review/evaluation-1-audit-2026-11-26.md); Atlas recording queued for the evaluation theme closeout.
 - 2026-11-27: citation text of evaluation/9 updated to its renamed question ("How should we test recovery, interruption and handoff?"); policy, check, frontmatter and audit unchanged.
+- 2026-11-27: closeout status note added to Open (all nine Evaluation decisions approved; earlier pending references historical); main text, check, frontmatter and audit unchanged.

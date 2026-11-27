@@ -7,8 +7,8 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: pretraining-familiarity-need-not-help, type: contrasts, why: "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items inflate a score, there familiarity with a codebase gave no measured gain on new work it cannot have memorised"}
-  - {to: freeze-memory-before-scoring, type: overlaps, why: "shared: test answers reaching the model inflate the score; differs: here through training data, there through learned memory or context helpers"}
+  - {to: "pretraining-familiarity-need-not-help", type: "contrasts", why: "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items can inflate a score, there one two-organization comparison found no significant advantage from likely codebase familiarity, not proof of equivalence or absence"}
+  - {to: "freeze-memory-before-scoring", type: "overlaps", why: "shared: test answers reaching the model can inflate the score or give unintended assistance, though exposure alone is not proven impact; differs: here through training data, there through learned memory or context helpers"}
 ---
 A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.
 
@@ -71,3 +71,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-18 b159: Implementations line from the DebugBench repo study; statement unchanged
 - 2026-11-18 f-assess: contrasts relation to pretraining-familiarity-need-not-help added (assessment item 6); its RevMate finding is not counter-evidence, since live new patches have no memorisable answers; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 evaluation closeout: relation why (to freeze-memory-before-scoring) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); relation why (to pretraining-familiarity-need-not-help) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

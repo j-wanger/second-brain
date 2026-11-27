@@ -1,5 +1,5 @@
 ---
-name: Stratify a cheap benchmark subset by each item's past outcomes
+name: "A stratified subset can estimate a full benchmark's rate"
 aliases: [consistency groups, representative eval subset, benchmark subset selection, tinyBenchmarks, anchor points, eval subset selection, "A small anchor subset may stand in for a costly full eval, with drifting weights"]
 kind: process
 parent: null
@@ -11,7 +11,7 @@ hubs:
 relations:
   - {to: judge-eval-by-signal-to-noise, type: borrows_from, why: "both use per-item outcomes from repeat runs; this one to keep the subset's mix of always, sometimes and never-passing items"}
 ---
-To estimate a full benchmark's rate from a small subset across reruns, stratify items by their past pass count, not at random or by repository. Even a good subset can miss by several points, so use it for trends.
+To estimate a full benchmark's rate from a subset across reruns, stratifying items by past pass count is one option. Check its accuracy for the intended use; it can support rate decisions, never claims that every required case passed.
 
 ## Implementations
 
@@ -31,3 +31,4 @@ To estimate a full benchmark's rate from a small subset across reruns, stratify 
 - 2026-11-17 b103: refined with the subset-selection replication package; statement unchanged
 - 2026-11-17 b120: refined with the CooperBench repo study; statement unchanged
 - 2026-11-18 c: merged in anchor-subset-predicts-full-eval (Same rule: "a small anchor subset weighted by past models' item results may predict the full score" vs "estimate a full benchmark's rate from a small subset ... stratify items by their past pass count"; both pick a cheap subset by past item outcomes and warn it can miss; the target is older with more sources.)
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md) (shortened by one word to fit the body cap; accepted by the reviewer); Atlas recording at the evaluation theme closeout.

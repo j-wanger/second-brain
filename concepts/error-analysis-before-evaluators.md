@@ -4,13 +4,13 @@ aliases: [error analysis, failure taxonomy, open coding of traces]
 kind: process
 parent: null
 theme: evaluation
-io: {input: about 100 real traces, operation: "note the first thing that went wrong in each; group notes into 5-10 named categories; count; fix plain bugs; build checks for what remains", output: a counted failure taxonomy and a short list of evaluators worth building}
+io: {input: "real traces, failure reports and the requirements they bear on", operation: "read each record for what went wrong, what was expected and what is uncertain; keep planted, synthetic and unconfirmed reports apart from real incidents; group recurring patterns where useful, weighing severity and exposure; fix clear bugs when authorized and keep a regression check", output: "read failures, any grouped patterns with priorities, and candidate checks"}
 hubs:
   - {hub: misleading-scores, role: primary}
   - {hub: unattributed-results, role: also}
 relations:
-  - {to: separate-retrieval-from-use, type: supports, why: "found-versus-used is one split that reading failures can turn up"}
-  - {to: deterministic-baseline-first, type: supports, why: "per category, a code check is preferred over a model judge"}
+  - {to: "separate-retrieval-from-use", type: "supports", why: "finding, receiving, using and benefiting are one split that reading failures can turn up"}
+  - {to: "deterministic-baseline-first", type: "supports", why: "where a read failure becomes a check, use code where it meets the requirements and model judgment where needed"}
 ---
 Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain.
 
@@ -88,3 +88,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-18 f-b148: verifier b148 (log 19850): the idea already cites the TRAIL paper's taxonomy as a ready label set; naming two of its categories adds a nuance, not an instance; patronus-ai__trail-benchmark line removed; statement unchanged
 - 2026-11-18 b155: commit-anchored-session-timeline and turns-split-at-real-prompts (technique) attached from the claude-code-transcripts repo study; statement unchanged
 - 2026-11-18 f-b138: bound line from the langfuse repo study (verifier b138, log 18848), in place of the dropped technique judge-reports-most-damaging-cause
+- 2026-11-27 evaluation closeout: io.input revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.output revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to deterministic-baseline-first) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.

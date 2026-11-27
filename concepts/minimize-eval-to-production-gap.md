@@ -1,5 +1,5 @@
 ---
-name: Make an eval look like production, since an agent that knows it is tested may act differently
+name: "Check how an eval differs from production, since a tested agent may act differently"
 aliases: [eval awareness, neutral harness names]
 kind: principle
 parent: null
@@ -7,9 +7,9 @@ theme: evaluation
 hubs:
   - {hub: misleading-scores, role: primary}
 relations:
-  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: an eval result holds only for the setup the agent will really run in; differs: this one removes cues that tell the agent it is being tested"}
+  - {to: "select-changes-with-the-deployed-agent", type: "overlaps", why: "shared: an eval result may not hold beyond the setup tested; differs: this one checks production differences, including cues that can tell the agent it is being tested"}
 ---
-An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names.
+An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues; its source shows no measured behaviour benefit.
 
 ## Implementations
 - sources/repos/harbor-framework__harbor.md: Harbor renamed its branded paths, environment variables, generated agent instructions and identities, and tool directories to neutral names (unmeasured)
@@ -19,3 +19,4 @@ An agent that can tell it is in an evaluation may behave differently, so a score
 ## History
 - 2026-11-17 f-b130: created (verifier b130, missed Harbor item 16): the eval-awareness point the resolver said would ride on the phase-scoped-network line was never recorded, and no held idea covers it
 - 2026-11-18 b149: refined with the Terminal-Bench Karotte port repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md); relation why (to select-changes-with-the-deployed-agent) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.

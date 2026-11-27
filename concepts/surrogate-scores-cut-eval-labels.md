@@ -1,5 +1,5 @@
 ---
-name: A corrected cheap surrogate cuts the labels an eval needs
+name: "A corrected cheap surrogate can cut the labels an eval needs"
 aliases: [prediction-powered inference, PPI, active evaluation, label-efficient eval]
 kind: pattern
 parent: small-gaps-need-intervals
@@ -10,7 +10,7 @@ relations:
   - {to: subset-stratified-by-past-outcome, type: overlaps, why: "shared: both cut what a full eval costs and fill gaps with predictions; differs: that one predicts unseen items from item behaviour on past models, this one corrects a surrogate with random gold labels"}
   - {to: stop-repeats-on-the-decision, type: overlaps, why: "shared: both stop labelling once an interval or test is settled; differs: this one cuts labels with a corrected surrogate, that one prices the stop rule itself"}
 ---
-Applied to evals where true labels are costly: score every item with a cheap surrogate, such as a judge, and correct its bias with true labels on a random subset. The interval stays valid and narrows as the surrogate improves.
+Applied to evals where true labels are costly: a cheap surrogate, such as a judge, corrected with credible labels on a suitable sample, can save labels. Savings and interval validity depend on the correction and the method's assumptions.
 
 ## Implementations
 - notes/items/icml-cc-virtual-2026-80000.md: CELEUS scores a pool with an untrained small model, labels items in proportion to label-free proxies of surrogate error, and corrects with an inverse-probability-weighted residual
@@ -27,3 +27,4 @@ Applied to evals where true labels are costly: score every item with a cheap sur
 - 2026-11-17 b78: overlaps relation from the new idea anchor-subset-predicts-full-eval
 - 2026-11-17 b110: refined with ppi_py repo study (another implementation)
 - 2026-11-23 b177: model-severity-labels-skewed-low (evidence+) attached from ReviewBench; statement unchanged
+- 2026-11-27 evaluation closeout: statement and display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.

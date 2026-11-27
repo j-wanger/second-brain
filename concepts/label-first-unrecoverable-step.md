@@ -4,7 +4,7 @@ aliases: [critical step, first unrecoverable step, root-cause localization]
 kind: process
 parent: error-analysis-before-evaluators
 theme: evaluation
-io: {input: one failed trajectory, operation: "find the earliest step the run never recovers from (not the first error) and give it one root cause from a fixed taxonomy", output: "a step index and one category per failed run"}
+io: {input: "one failed trajectory", operation: "cite the events supporting an explanation; keep the first mistake, first visible symptom and point beyond recovery apart; allow several, disputed or unknown causes; check label reliability before consequential reliance", output: "an evidence-based diagnosis per failed run, with its uncertainty"}
 hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
@@ -42,3 +42,4 @@ Applied to one failed run: label the earliest step the run never recovers from, 
 - 2026-11-18 b145: refined with the AgentCompass repo study; statement unchanged
 - 2026-11-18 b155: refined with the engineering-reliable-coding-agents repo study; compaction-fixture-one-event-four-gates (evidence+) attached; statement unchanged
 - 2026-11-16 p: owner accepted proposal label-first-unrecoverable-step@f-b82; statement replaced
+- 2026-11-27 evaluation closeout: io.operation revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.output revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.

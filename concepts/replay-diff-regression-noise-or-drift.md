@@ -8,7 +8,7 @@ hubs:
   - {hub: unattributed-results, role: primary}
 relations: []
 ---
-When replaying recorded agent runs to catch regressions, tell a true regression apart from run-to-run noise and from an outside fact that changed, such as an exchange rate, before counting a difference as a regression.
+A replay difference may reflect a regression, noise, a scoring change, a changed world or several. A noisy control does not clear the candidate by itself, and drift can still reveal a real product failure.
 
 ## Implementations
 - notes/items/gh-lloydjf-ratchet.md: Ratchet replays each contested pair once more with the unchanged parent skill to catch noise, and runs a web search for whether a world fact moved before a difference counts (unmeasured)
@@ -23,3 +23,4 @@ When replaying recorded agent runs to catch regressions, tell a true regression 
 - 2026-11-17 b133: refusal-shaped-failure-not-drift (technique) attached from the config-drift-checker repo study; statement unchanged
 - 2026-11-18 f-b146: Implementations line from the OpenAI Agents SDK repo study, the known-good control of extraction item 35 (verifier b146, missed); statement unchanged
 - 2026-11-18 b156: no-regression-veto-blocked-noise (evidence+) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-27 evaluation closeout: statement revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md); Atlas recording at the evaluation theme closeout.
