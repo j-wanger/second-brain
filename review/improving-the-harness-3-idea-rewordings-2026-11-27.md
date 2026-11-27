@@ -18,7 +18,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## evolve-the-mutation-instructions (idea; signed (agreed 2026-11-17); concepts/evolve-the-mutation-instructions.md)
 - Conflict: its statement says one fixed mutation prompt loses diversity as fact; improving-the-harness/3 treats learned proposal instructions as an option justified by value, and the flattening is the authors' account in one study.
 - Current (36 words): "Applied to the proposal step: let the instructions that produce mutations evolve with the candidates, since one fixed mutation prompt loses diversity and its gains flatten. Its value is shown only with thousands of cheap evaluations."
-- Draft (37 words): "Applied to the proposal step: the instructions that produce mutations can evolve with the candidates; in one study a fixed mutation prompt's gains flattened, the authors' account. Its value was observed only with thousands of cheap evaluations."
+- Draft (39 words): "Applied to the proposal step: the instructions that produce mutations can evolve with the candidates; in one study a fixed mutation prompt's gains flattened, the authors' account; that study used thousands of cheap evaluations, a scale, not a threshold."
 - Display name: "Mutation instructions can evolve along with the candidates" (slug kept; current "Evolve the mutation instructions along with the candidates")
 - Path: ./sb propose and owner acceptance at the theme closeout.
 
@@ -30,16 +30,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: ./sb propose and owner acceptance at the theme closeout.
 
 ## search-memory-as-tested-factors (idea; signed (agreed 2026-11-16); concepts/search-memory-as-tested-factors.md)
-- Conflict: its statement makes tested named factors the memory form and free text the weaker form; improving-the-harness/3 allows summaries, lessons, hypotheses and factors, tests a factor's effect before treating it as established, and does not presume prose untestable.
+- Conflict: its statement makes tested named factors the memory form and free text the weaker form; improving-the-harness/3 allows summaries, lessons, hypotheses and factors, supports claimed effects with appropriate evidence, existing or new, without automatic causal inference, and does not presume prose untestable.
 - Current (40 words): "When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form."
-- Draft (35 words): "A search's memory of past candidates can hold named factors, summaries, lessons or hypotheses. Test a factor's effect before treating it as established; score correlations are not automatically causal, and prose is not presumed untestable."
-- Display name: "Search memory: test a factor before treating it as established" (slug kept; current "A search remembers named factors whose effect is tested, not summaries of past candidates")
+- Draft (36 words): "A search's memory of past candidates can hold summaries, lessons, hypotheses or named factors. Support a claimed effect with appropriate evidence, existing or new, without inferring cause from score correlation; ablation is one way to investigate."
+- Display name: "Search memory may hold summaries, lessons, hypotheses or factors, with claimed effects evidenced" (slug kept; current "A search remembers named factors whose effect is tested, not summaries of past candidates")
 - Path: ./sb propose and owner acceptance at the theme closeout.
 
 ## size-search-budget-in-proposals (idea; no direct record; concepts/size-search-budget-in-proposals.md)
-- Conflict: its statement scales the budget with the selection-set size to buy enough proposals; improving-the-harness/3 sets the budget for the likely value with no proposal count or multiple, records how much exploration happened, and keeps the one-proposal warning.
+- Conflict: its statement scales the budget with the selection-set size to buy enough proposals; improving-the-harness/3 sets the budget for the likely value with no proposal count or multiple, records how much exploration happened; one proposal may be adequate but does not establish a broad search.
 - Current (37 words): "Set a self-improvement search's evaluation budget so it buys enough proposals, scaling it with the size of the selection set. A budget too small for the set stops after one proposal yet still reports a best candidate."
-- Draft (38 words): "Set a search's budget for the likely value of the exploration it buys, with no fixed proposal count or multiple of the selection-set size. A budget too small can stop after one proposal yet still report a best."
+- Draft (36 words): "Set a search's budget for the likely value of its exploration, with no fixed proposal count or selection-set multiple. One proposal may be adequate but does not establish a broad search, so report how much happened."
 - Display name: "Size a search budget by the exploration it buys, and record how much happened" (slug kept; current "Size a search budget by the proposals it buys, not by a default")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -82,21 +82,21 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its momentum variant tells the optimizer that similar feedback means the changes are insufficient; repeated feedback can also reflect checker or context issues.
 - Current (27 words): "Give the rewriting call its last N feedbacks; a momentum variant also shows past values and says that similar feedback across steps means the changes are insufficient."
 - Draft (36 words): "Give the rewriting call its last N feedbacks; a momentum variant also shows past values and says similar feedback across steps may mean the changes are insufficient, though checker or context issues can also repeat it."
-- Display name: unchanged ("Show the optimizer its recent feedback, and read repeats as too-small changes")
+- Display name: "Show the optimizer its recent feedback; repeats may mean too-small changes" (slug kept; current "Show the optimizer its recent feedback, and read repeats as too-small changes")
 - Path: direct statement edit with History at the theme closeout.
 
 ## weight-parents-by-descendants (technique; no direct record; evidence/weight-parents-by-descendants.md)
 - Conflict: its statement prescribes weighting parents by lineage; improving-the-harness/3 requires no parent rule.
 - Current (23 words): "Its own benchmark score weakly predicts how good its self-modified descendants will be. Weight parents by the pooled results of their lineage instead."
 - Draft (30 words): "A candidate's own benchmark score weakly predicted how good its self-modified descendants would be; one design weights parents by their lineage's pooled results instead, an option rather than a rule."
-- Display name: unchanged ("Weight a parent by its descendants' results, not its own score")
+- Display name: "Weighting a parent by its descendants' results is one option beside its own score" (slug kept; current "Weight a parent by its descendants' results, not its own score")
 - Path: direct statement edit with History at the theme closeout.
 
 ## merge-variants-by-behaviour (technique; no direct record; evidence/merge-variants-by-behaviour.md)
 - Conflict: its statement says merge gains were within seed noise and a gated merge did not beat no merge; merge effects were often comparable to seed variation, behaviour predicted merge acceptance, not deployment quality, and the gate did not reliably beat no merge.
 - Current (34 words): "Behaviour on examples, such as where exactly one is right, predicts kept merges far better than prompt text. Merge gains were small, within seed noise, and a behaviour-gated merge did not beat no merge."
 - Draft (34 words): "Behaviour on examples predicted kept merges far better than prompt text did, which is not deployment quality. Merge effects were small, often comparable to seed variation, and gated merges did not reliably beat none."
-- Display name: unchanged ("Combine search variants by their behaviour, not their text")
+- Display name: "Behaviour predicted kept merges better than text; merges seldom beat none" (slug kept; current "Combine search variants by their behaviour, not their text")
 - Path: direct statement edit with History at the theme closeout.
 
 ## record-variant-parent (technique; no direct record; evidence/record-variant-parent.md)
@@ -110,12 +110,34 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement treats a perfect minibatch score as nothing to learn; improving-the-harness/3 says a perfect score on a small sample does not settle cost, reliability or remaining needs.
 - Current (28 words): "Before mutating a parent, check its score on the sampled minibatch; if it already scores perfect there, try no mutation, since the sample gives nothing to learn from."
 - Draft (40 words): "Before mutating a parent, check its score on the sampled minibatch; one design skips mutation when it scores perfect there, as that sample gives no failure to learn from, though a perfect sample does not show all needs are met."
-- Display name: unchanged ("Spend no mutation on a parent already perfect on the sample")
+- Display name: "A parent perfect on the sample may be skipped for mutation" (slug kept; current "Spend no mutation on a parent already perfect on the sample")
+- Path: direct statement edit with History at the theme closeout.
+
+## one-change-per-variant (technique; no direct record; evidence/one-change-per-variant.md)
+- Conflict: its statement says each variant's effect can be traced to one change; recording a one-field diff is not causal evidence, and improving-the-harness/3 does not take a parent link or recorded change as cause.
+- Current (34 words): "In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant's effect can be traced to one change."
+- Draft (40 words): "In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant differs by one recorded change; that diff is not causal evidence by itself."
+- Display name: unchanged ("Change one field of a fixed schema per proposal")
+- Path: direct statement edit with History at the theme closeout.
+
+## reward-against-same-generation-random (technique; no direct record; evidence/reward-against-same-generation-random.md)
+- Conflict: its statement says the normalization removes drift; it adjusts against a contemporaneous baseline and cannot guarantee drift is removed.
+- Current (26 words): "Z-score each guided action's reward against the same generation's random slots, which removes drift, and keep 40-60% of slots random every generation as an exploration floor."
+- Draft (34 words): "Z-score each guided action's reward against the same generation's random slots, adjusting against a contemporaneous baseline rather than guaranteeing drift is removed, and keep 40-60% of slots random every generation as an exploration floor."
+- Display name: unchanged ("Score guided actions against the same generation's random slots")
+- Path: direct statement edit with History at the theme closeout.
+
+## proposer-inputs-as-files-with-history (technique; no direct record; evidence/proposer-inputs-as-files-with-history.md)
+- Conflict: its statement says a missing output falls back to the parent so acceptance rejects it; noise can rescore a no-op differently, so the fallback is recorded honestly as a no-op.
+- Current (39 words): "Give an agent proposer the parent and its feedback as files, not in the prompt, plus a history rebuilt each iteration from every prior plan and score; a missing output falls back to the parent, so acceptance rejects it."
+- Draft (39 words): "Give an agent proposer the parent and its feedback as files, plus a history rebuilt each iteration from prior plans and scores; a missing output falls back to the parent, recorded as a no-op since noise can rescore it."
+- Display name: unchanged ("Give a coding-agent proposer its inputs as files plus a rebuilt history")
 - Path: direct statement edit with History at the theme closeout.
 
 ## Checked and left unchanged (bounded observations or optional techniques)
 - Findings stated with their settings and limits: parent-inheritance-beat-seed-reset, population-evidence-beat-parent-only, population-evidence-fewer-tokens, population-solves-more-than-best, population-block-shifted-proposals, wider-evidence-not-extra-step, comparative-diagnosis-beat-single-failure, lineage-weighted-search-beat-dgm, dgm-best-agent-did-not-beat-start, resampling-matches-evolution (second-hand, stated), pareto-selection-little-difference, diverse-sample-helped-only-seed-reset, factor-guided-search-results, summaries-of-past-programs-stall (not shown for coding agents), evolved-prompts-beat-baselines-unmatched, hypermutation-highest-operator-yield (one benchmark), mutator-ignored-fitness-numbers, meta-optimized-proposer-mixed, demo-choice-and-tip-most-important, weighted-parents-and-bandit-beat-greedy (one search), multi-task-search-beat-single-task-reruns (selection stated), mfea-transfer-often-sped-convergence (not prompts or programs), behaviour-gated-merge-no-better, hill-climbed-skill-beat-gepa-claim (unverified claims), proposer-read-82-files.
-- Techniques describing one implementation, optional under the decision, with their constants as examples: the remaining 48 techniques of the bundle (parent samplers, bandits, archives and niches, ledgers and cards, merges, screens, repair, replay and the proposer-context designs).
+- Techniques describing one implementation, optional under the decision, with their constants as examples: the remaining 50 of the bundle's 60 techniques (parent samplers, bandits, archives and niches, ledgers and cards, merges, screens, repair, replay and the proposer-context designs).
+- Inventory: 94 items = 8 ideas (all drafted), 26 findings (1 drafted, 25 unchanged above), 60 techniques (10 drafted, 50 unchanged).
 - Incoming: evaluate-some-of-what-the-filter-skips and many-comparisons-inflate-the-best relate to search-from-an-archive in terms that stay true of an optional archive; unchanged.
 
 ## Summary table
@@ -123,23 +145,26 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 |---|---|---|---|---|---|
 | build-on-the-surviving-parent | idea | signed (agreed 2026-11-16) | 32 | 38 | Under a small budget, building on the best so far can beat restarting |
 | search-from-an-archive | idea | signed (agreed 2026-11-16) | 40 | 37 | A search may draw parents from an archive of varied variants |
-| evolve-the-mutation-instructions | idea | signed (agreed 2026-11-17) | 36 | 37 | Mutation instructions can evolve along with the candidates |
+| evolve-the-mutation-instructions | idea | signed (agreed 2026-11-17) | 36 | 39 | Mutation instructions can evolve along with the candidates |
 | mutation-reads-the-population | idea | signed (agreed 2026-11-16) | 37 | 39 | The mutation step can read evidence from the wider population |
-| search-memory-as-tested-factors | idea | signed (agreed 2026-11-16) | 40 | 35 | Search memory: test a factor before treating it as established |
-| size-search-budget-in-proposals | idea | no direct record | 37 | 38 | Size a search budget by the exploration it buys, and record how much happened |
+| search-memory-as-tested-factors | idea | signed (agreed 2026-11-16) | 40 | 36 | Search memory may hold summaries, lessons, hypotheses or factors, with claimed effects evidenced |
+| size-search-budget-in-proposals | idea | no direct record | 37 | 36 | Size a search budget by the exploration it buys, and record how much happened |
 | optimize-related-tasks-together | idea | no direct record | 37 | 36 | unchanged |
 | pick-proposer-model-by-gain | idea | no direct record | 39 | 35 | A bandit over past gains is one way to pick each proposal's model |
 | archive-beats-greedy-search | evidence | no direct record | 32 | 35 | In two studies, drawing parents from a varied pool beat greedy choice |
 | count-repeat-proposals-by-hash | technique | no direct record | 17 | 26 | unchanged |
 | coverage-gap-metric | technique | no direct record | 29 | 38 | unchanged |
-| optimizer-sees-recent-feedback | technique | no direct record | 27 | 36 | unchanged |
-| weight-parents-by-descendants | technique | no direct record | 23 | 30 | unchanged |
-| merge-variants-by-behaviour | technique | no direct record | 34 | 34 | unchanged |
+| optimizer-sees-recent-feedback | technique | no direct record | 27 | 36 | Show the optimizer its recent feedback; repeats may mean too-small changes |
+| weight-parents-by-descendants | technique | no direct record | 23 | 30 | Weighting a parent by its descendants' results is one option beside its own score |
+| merge-variants-by-behaviour | technique | no direct record | 34 | 34 | Behaviour predicted kept merges better than text; merges seldom beat none |
 | record-variant-parent | technique | no direct record | 31 | 39 | unchanged |
-| skip-perfect-parents | technique | no direct record | 28 | 40 | unchanged |
+| skip-perfect-parents | technique | no direct record | 28 | 40 | A parent perfect on the sample may be skipped for mutation |
+| one-change-per-variant | technique | no direct record | 34 | 40 | unchanged |
+| reward-against-same-generation-random | technique | no direct record | 26 | 34 | unchanged |
+| proposer-inputs-as-files-with-history | technique | no direct record | 39 | 39 | unchanged |
 
 ## Decision text and bundle impacts at the closeout
-- Item-based: decision:agent-memory/7 holds induce-routines-from-successes and decision:harness-engineering/3 holds seed-the-loop-with-a-draft, each with a queued relation reason. agent-memory/7 is already queued for a citation-only refresh by improving-the-harness/1; that one refresh at the closeout covers both changes (no second entry). harness-engineering/3 is a new refresh. Cumulative refreshes after /3: five (evaluation/8, agent-memory/7, verification/6, evaluation/1, harness-engineering/3).
+- Item-based: decision:agent-memory/7 holds induce-routines-from-successes and decision:harness-engineering/3 holds seed-the-loop-with-a-draft, each with a queued relation reason. agent-memory/7 is already queued for a citation-only refresh by improving-the-harness/1; that one refresh at the closeout covers both changes (no second entry). harness-engineering/3 is a new refresh. No other agreed bundle holds a changed item; one-change-per-variant, reward-against-same-generation-random and proposer-inputs-as-files-with-history are in none (evaluation/7's recorded bundle does not hold one-change-per-variant). Cumulative refreshes after /3: five (evaluation/8, agent-memory/7, verification/6, evaluation/1, harness-engineering/3).
 - Text: the title change updated one citation in improving-the-harness/4, which is pending and unrecorded, so no refresh. improving-the-harness/3 itself is recorded at the closeout.
 - Overlap with the improving-the-harness/1 and /2 queues: none of these items or fields; those queues stay exactly as accepted.
-- Earlier queues naming these items: build-on-the-surviving-parent in review/harness-engineering-closeout-metadata-2026-11-26.json; search-from-an-archive in review/verification-7-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-3-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-closeout-metadata-2026-11-26.json. Each was applied at its own theme closeout; every "before" value here is the current post-closeout text, so nothing conflicts.
+- Earlier queues naming these items: build-on-the-surviving-parent in review/harness-engineering-closeout-metadata-2026-11-26.json; search-from-an-archive in review/verification-7-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-3-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-closeout-metadata-2026-11-26.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
