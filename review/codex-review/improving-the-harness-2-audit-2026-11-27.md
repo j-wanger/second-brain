@@ -33,7 +33,7 @@ Ten unsigned direct statement edits with History, exact text and names in `revie
 - verification-threshold-no-sft-difference: 33 words.
 - render-missing-apis-as-code-calls: 37 words.
 - gepa-matched-sft-cheaper-combo-higher: 35 words.
-- unverified-trajectories-still-teach: 36 words.
+- unverified-trajectories-still-teach: 39 words after the exact clarification verified below.
 
 The statistical finding, generated-explanation and patch-recall titles now preserve their substantive limits. Shared-format benefits are conditional. Rendered APIs must actually exist in the target runtime; argument validity alone cannot supply them. The active evidence/unverified-trajectories-still-teach.md is the target; its dropped concepts archive remains untouched, as does the scaffold-self-improvement archive. No direct signed or READ record is targeted.
 
@@ -50,3 +50,9 @@ No overlap with /1 candidates or fields, and no additional existing-bundle refre
 - Root `./sb lint` actual exit 0: 0 errors, 99 warnings, 340 ideas, 8,468 evidence items, 19 hubs. `./sb decisions check`: 72 files, 303 placements, 34 loose, 3 unhomed, 0 errors. `git diff --check` passes. The final subsequent edit changes only unapplied candidate wording; its exact diff, parity and simulated caps were checked. Helper `/tmp/check-improving-2-review.py`, results `/tmp/improving-2-root-check.txt`, lint `/tmp/improving-2-root-lint.txt`.
 
 Next /3 remains unapproved. Its exact 684-word question is stored in `review/codex-review/improving-the-harness-3-preread-2026-11-27.json` and `/tmp/second-brain-improving3-pending-question.md`, SHA256 `903de9581fe5d3aa34e98b57a315dc9c2e380719ee8c9b3e69f5dcfeddd30ebe`. Reading covers all 94 filed items, ten complete local notes, Items 16/23/27 of one repository filing and four incoming concepts' main/frontmatter/relations. No /3 policy implementation before the actual answer.
+
+## Audit stamp and final clarification verified
+
+`a7841333ead0ed76993fce51da3548ae90beab19` changes exactly the decision, draft queue and completion checklist. Only audit changes among frontmatter; the main/check and all previous decision lines remain. Complete draft/checklist bytes are preserved as prefixes before their appends. The appended JSON matches the reviewed candidates. Theme, delta, metadata and all other files are unchanged.
+
+`c8b882d77bae75247b18cab3a8aec289dbb3d860` changes only the queued unverified-trajectory finding: its concluding sentence is now “This does not establish equivalence or replace independent acceptance evidence.” The exact two prose/JSON substitutions and count/table changes are independently verified, with no other difference. This avoids categorically denying that observed comparisons can be informative. Final statement 39 words, simulated body 79. The full helper passes after this correction, including JSON parity. Working tree was clean before root bookkeeping. No live write. HANDOFF advances to 61 chat approvals, 59 live records, 11 remaining and the exact unapproved /3 question.
