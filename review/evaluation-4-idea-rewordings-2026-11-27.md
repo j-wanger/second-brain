@@ -267,3 +267,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 08a800f7; review/codex-review/evaluation-4-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the nineteen drafts above (40, 37, 38, 40, 36, 36, 40, 37, 35, 38, 33, 36, 33, 33, 32, 40, 30, 36 and 37 words as listed), with their display names, and the fourteen typed metadata entries in review/evaluation-4-metadata-2026-11-27.json.
+- Signed (3; ./sb propose, owner acceptance under the standing recording authorization, export, pull at the closeout; signatures intact until then): holdout-matches-the-claim, benchmark-contamination, freeze-memory-before-scoring.
+- READ-recorded (2; direct edits with History; READ records and overrides preserved exactly, with no proposal or invented agreement): judge-run-monitors-within-task, test-defenses-against-adaptive-attackers.
+- Direct edits with History (14): close-easier-paths-to-the-goal, verify-arm-isolation, minimize-eval-to-production-gap, plan-benchmark-retirement, score-under-meaning-preserving-changes, simulated-attackers-pass-when-goal-fails, task-instruction-matches-hidden-tests, pretraining-familiarity-need-not-help, simulated-user-via-real-client, spec-and-tests-cover-each-other, fail-contaminated-trials-refuse-resume, graded-prompt-rewrites-to-typing, canary-isolation-calibration, egress-log-as-isolation-evidence.
+- The evaluation/3-queued freeze-memory-before-scoring relation to score-decisions-as-made is preserved and not duplicated. No bundle refresh from evaluation/4; the cumulative evaluation queue is 50 drafts, 39 unique metadata fields and one bundle refresh (decision:context-engineering/4).
