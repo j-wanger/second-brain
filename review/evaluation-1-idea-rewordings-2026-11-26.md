@@ -11,7 +11,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## label-first-unrecoverable-step (process; signed 2026-11-18T14:49:46.662Z)
 - Conflict: its statement requires one root cause from a fixed list at the earliest unrecovered step; evaluation/1 treats diagnosis as an evidence-based explanation that keeps the first mistake, first visible symptom and point beyond recovery apart, allows several, disputed or unknown causes, and checks a label's reliability before consequential reliance, with no single-cause label or fixed taxonomy required.
 - Current (40 words): "Applied to one failed run: label the earliest step the run never recovers from, if any, not the first error, with one root cause from a fixed list. Errors the run recovers from, and later symptoms, are not the cause."
-- Draft (38 words): "Applied to one failed run: explain the failure from cited events, keeping the first mistake, first visible symptom and point beyond recovery apart. Allow several, disputed or unknown causes, and check a label's reliability before relying on it."
+- Draft (37 words): "Applied to one failed run: explain the failure from cited events, keeping the first mistake, first visible symptom and point beyond recovery apart. Allow several, disputed or unknown causes, and check a label's reliability before consequential reliance."
 - Display name: "Diagnose a failed run from its cited events" (slug kept; current "Blame a failed run on the first step it never recovers from").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -25,28 +25,28 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## bad-runs-become-regression-cases (principle; no direct record)
 - Conflict: its statement turns any run that went wrong into a test case; evaluation/1 keeps confirmed failures as repeatable cases with expected outcomes grounded in the requirements, keeps uncertain observations as candidates, and treats familiar-case replays as regression protection, not alone evidence for broader claims.
 - Current (21 words): "Turn real runs of an agent or LLM app that went wrong into test cases, and re-run later versions against them."
-- Draft (38 words): "Turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions against them. Keep uncertain observations as candidates; replays alone do not support broader claims."
+- Draft (39 words): "Where feasible, turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions. Keep uncertain observations as candidates; familiar replays alone do not establish broader claims."
 - Display name: "Turn confirmed bad runs into regression cases" (slug kept; current "Turn bad real runs into test cases and re-run them").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## structured-synthetic-eval-inputs (principle; no direct record)
 - Conflict: its statement limits synthetic dimensions to targeting failures and rules out asking a model for queries; evaluation/1 lets synthetic cases explore meaningful dimensions, boundaries and combinations real records do not cover, checks their realism and expected outcomes, and lets a model help draft them with no mandatory process or format.
 - Current (31 words): "Build synthetic eval inputs over dimensions chosen to target failures, not by asking a model for test queries. Unstructured generation gives generic, repetitive, happy-path cases that miss the failures that matter."
-- Draft (36 words): "Build synthetic eval inputs over meaningful dimensions, boundaries and combinations that real records do not cover, and check their realism and expected outcomes. A model can help draft them; unstructured generation tends toward generic, happy-path cases."
+- Draft (29 words): "Build synthetic eval inputs over meaningful dimensions, boundaries and combinations that real records do not cover, and check their realism and expected outcomes. A model can help draft them."
 - Display name: "Build synthetic eval inputs over chosen dimensions" (slug kept; current "Build synthetic eval inputs over failure-targeted dimensions").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## two-step-synthetic-inputs (technique; no direct record)
 - Conflict: its statement prescribes a two-step generation process; evaluation/1 requires no mandatory two-step generation process or format.
 - Current (34 words): "Generate synthetic eval inputs in two steps: first tuples over dimensions chosen to target failures, then a separate prompt that turns each tuple into a query. Generating both in one step gives repetitive phrasing."
-- Draft (36 words): "One way to generate synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Generating both in one step gave repetitive phrasing; no fixed sequence is required."
+- Draft (32 words): "One optional recipe for synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Its source claims, unmeasured, that one-step generation repeats phrasing."
 - Display name: unchanged ("Generate synthetic eval inputs from dimension tuples, then phrase them").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## approved-observation-to-regression-case (technique; no direct record)
 - Conflict: its statement makes a user's approval of each observation the condition for a regression case; evaluation/1 lets capture, drafting and maintenance proceed within existing authority, with no owner approval for every case, while keeping uncertain observations as candidates.
 - Current (27 words): "Capture real skill use as observations and turn each into a candidate regression case, written only after the user approves the specific observation and the shown candidate."
-- Draft (36 words): "Capture real skill use as observations and turn each into a candidate regression case, added once confirmed with an agreed expected outcome. The source had the user approve each one; per-case approval is optional, not required."
+- Draft (39 words): "Capture real skill use as observations and keep each as a candidate regression case now. Treat it as established only once the failure is confirmed and its expected outcome is grounded in the requirements; per-case user approval is optional."
 - Display name: "Real use becomes a regression case once confirmed" (slug kept; current "Real use becomes a regression case only after approval").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -54,12 +54,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
 | error-analysis-before-evaluators | process | signed 2026-11-16T12:50:38.981Z | 38 | 40 | Read failures before turning them into rules |
-| label-first-unrecoverable-step | process | signed 2026-11-18T14:49:46.662Z | 40 | 38 | Diagnose a failed run from its cited events |
+| label-first-unrecoverable-step | process | signed 2026-11-18T14:49:46.662Z | 40 | 37 | Diagnose a failed run from its cited events |
 | separate-retrieval-from-use | principle | signed 2026-11-16T05:56:41.205Z | 27 | 39 | Judge finding, receiving, using and benefiting apart |
-| bad-runs-become-regression-cases | principle | no direct record | 21 | 38 | Turn confirmed bad runs into regression cases |
-| structured-synthetic-eval-inputs | principle | no direct record | 31 | 36 | Build synthetic eval inputs over chosen dimensions |
-| two-step-synthetic-inputs | technique | no direct record | 34 | 36 | unchanged |
-| approved-observation-to-regression-case | technique | no direct record | 27 | 36 | Real use becomes a regression case once confirmed |
+| bad-runs-become-regression-cases | principle | no direct record | 21 | 39 | Turn confirmed bad runs into regression cases |
+| structured-synthetic-eval-inputs | principle | no direct record | 31 | 29 | Build synthetic eval inputs over chosen dimensions |
+| two-step-synthetic-inputs | technique | no direct record | 34 | 32 | unchanged |
+| approved-observation-to-regression-case | technique | no direct record | 27 | 39 | Real use becomes a regression case once confirmed |
 
 ## Flagged, not drafted
 - Implementation lines quoting sources (e.g. error-analysis-before-evaluators' hook-bypass and push-protection lines, label-first-unrecoverable-step's fixed-category benchmarks) report what sources do; they are not rewritten.
@@ -80,7 +80,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "label-first-unrecoverable-step",
-  "draft": "Applied to one failed run: explain the failure from cited events, keeping the first mistake, first visible symptom and point beyond recovery apart. Allow several, disputed or unknown causes, and check a label's reliability before relying on it.",
+  "draft": "Applied to one failed run: explain the failure from cited events, keeping the first mistake, first visible symptom and point beyond recovery apart. Allow several, disputed or unknown causes, and check a label's reliability before consequential reliance.",
   "display_name": "Diagnose a failed run from its cited events"
  },
  {
@@ -90,22 +90,22 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "bad-runs-become-regression-cases",
-  "draft": "Turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions against them. Keep uncertain observations as candidates; replays alone do not support broader claims.",
+  "draft": "Where feasible, turn confirmed bad runs of an agent or LLM app into repeatable cases with expected outcomes grounded in the requirements, and re-run later versions. Keep uncertain observations as candidates; familiar replays alone do not establish broader claims.",
   "display_name": "Turn confirmed bad runs into regression cases"
  },
  {
   "slug": "structured-synthetic-eval-inputs",
-  "draft": "Build synthetic eval inputs over meaningful dimensions, boundaries and combinations that real records do not cover, and check their realism and expected outcomes. A model can help draft them; unstructured generation tends toward generic, happy-path cases.",
+  "draft": "Build synthetic eval inputs over meaningful dimensions, boundaries and combinations that real records do not cover, and check their realism and expected outcomes. A model can help draft them.",
   "display_name": "Build synthetic eval inputs over chosen dimensions"
  },
  {
   "slug": "two-step-synthetic-inputs",
-  "draft": "One way to generate synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Generating both in one step gave repetitive phrasing; no fixed sequence is required.",
+  "draft": "One optional recipe for synthetic eval inputs: first tuples over chosen dimensions, then a separate prompt that phrases each tuple as a query. Its source claims, unmeasured, that one-step generation repeats phrasing.",
   "display_name": null
  },
  {
   "slug": "approved-observation-to-regression-case",
-  "draft": "Capture real skill use as observations and turn each into a candidate regression case, added once confirmed with an agreed expected outcome. The source had the user approve each one; per-case approval is optional, not required.",
+  "draft": "Capture real skill use as observations and keep each as a candidate regression case now. Treat it as established only once the failure is confirmed and its expected outcome is grounded in the requirements; per-case user approval is optional.",
   "display_name": "Real use becomes a regression case once confirmed"
  }
 ]
