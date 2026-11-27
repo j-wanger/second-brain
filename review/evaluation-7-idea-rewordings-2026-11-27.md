@@ -387,3 +387,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 80e198ee; review/codex-review/evaluation-7-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the 28 drafts above, with their display names, and the 11 typed metadata entries in review/evaluation-7-metadata-2026-11-27.json (including the canonical relations-array repair of judge-part-changes-by-whole-run).
+- Signed (5; ./sb propose, owner acceptance under the standing recording authorization, export, pull at the closeout; signatures intact until then): ablation-ladder, attribute-by-run-boundary, cost-beside-accuracy, fork-state-per-stage, judge-part-changes-by-whole-run.
+- Direct edits with History (23): compare-like-windows, replay-diff-regression-noise-or-drift, absent-everything-control, before-after-windows-must-match, compare-only-where-event-fired, control-replay-with-unchanged-parent, cost-per-correct-result, fairness-contract-across-surfaces, incident-origin-gap-fix-fields, length-matched-placebo-text, price-build-with-break-even, require-the-arm-fired, state-counts-only-with-a-reader, teacher-force-each-step, world-drift-check-before-regression, reject-variant-with-unused-feature, cheap-baselines-before-crediting-search, eval-every-chain-one-change-per-run, savings-measured-only-by-holdout, label-unisolated-edits-confounded, split-cost-change-price-vs-workload, environment-evidence-scale, cache-hits-report-zero-tokens.
+- Bundle refreshes from evaluation/7: decision:agent-memory/1, decision:agent-memory/3 and decision:harness-engineering/6 (relation-reason edits only; the signed statements of gate-writes-by-expected-lifespan and match-compute-to-difficulty untouched). Cumulative evaluation queue: 102 drafts, 60 unique metadata fields and four bundle refreshes (with decision:context-engineering/4).
