@@ -21,6 +21,7 @@ audit: passes
 
 ## Open
 - Revised 2026-11-26 (owner walkthrough, sources/owner/2026-11-26-walkthrough-context-engineering-8-missing-information.md; answer "Yes"): gaps classified as fact, owner or product choice, or authorization; existing answers and records used with proportionate investigation, code not owner intent; consequence-based choice, material gaps without an acceptable default resolved before dependent work, routine reversible defaults visible; targeted early questions, as few as needed, with independent work continuing; unavailable owner leaves necessary dependent parts pending, silence not approval, existing authorization counts; no fabrication, false and unknown distinguished, labelled hypotheses allowed; working interpretations labelled for other agents, actual answers saved through the memory path; outcome-based checks; gates, bans and protected controls at every level kept; exhaustive grading. The earlier audit pass (2026-11-24) does not cover this text. Question title kept. Audited 2026-11-26 by the reviewer at cdc3780f: audit passes (review/codex-review/context-engineering-8-audit-2026-11-26.md).
+- Cross-reference note 2026-11-26: [decision: "What does done mean, and when is it agreed?"] is now owner-approved in chat (sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md; not yet recorded in the Atlas). It resolves material gaps before dependent work under this decision and adds no new record, form or gate, so this decision's main text, which calls it pending, stays compatible and unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
@@ -28,3 +29,4 @@ audit: passes
 - 2026-11-26: on review: the rule applies before and during work, and the pending verification/1 cross-reference imports no new agreement, form or gate.
 - 2026-11-26: on review: the clean-specification result stated as a write-then-ask approach in one setup.
 - 2026-11-26: audit passes at cdc3780f (reviewer receipt review/codex-review/context-engineering-8-audit-2026-11-26.md); Atlas recording queued for the Context engineering theme closeout.
+- 2026-11-26: Open note: verification/1 now owner-approved and compatible; main text, check, frontmatter and audit unchanged.
