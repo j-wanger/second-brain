@@ -1,6 +1,6 @@
 # Verification theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked; shortened to the same meaning in the verification/2 candidate to fit the cap); sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md (owner answer "Agreed" on verification/2), for the opening's checking sentence, the who-checks and what-the-checker-is-given sections, the false-pass cost line, trials 2 and 3, the independence tension and two project grades (marked as prior assessments, not rechecked); sources/owner/2026-11-26-walkthrough-verification-3-check-forms.md (owner answer "Yes" on verification/3), for the what-the-checker-is-given Default's check-form and judge clauses; sources/owner/2026-11-26-walkthrough-verification-4-evidence.md (owner answer "Yes" on verification/4), for the summary's evidence sentence, the what-counts-as-evidence Default, the judge-probe clause and the authoritative-records cost line; sources/owner/2026-11-26-walkthrough-verification-5-when-and-which-version.md (owner answer "Yes" on verification/5), for the evidence Default's binding sentence and the evidence Why's "Without version binding". The reviewer's findings on the earlier candidates are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until these candidates).
+Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked; shortened to the same meaning in the verification/2 candidate to fit the cap); sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md (owner answer "Agreed" on verification/2), for the opening's checking sentence, the who-checks and what-the-checker-is-given sections, the false-pass cost line, trials 2 and 3, the independence tension and two project grades (marked as prior assessments, not rechecked); sources/owner/2026-11-26-walkthrough-verification-3-check-forms.md (owner answer "Yes" on verification/3), for the what-the-checker-is-given Default's check-form and judge clauses; sources/owner/2026-11-26-walkthrough-verification-4-evidence.md (owner answer "Yes" on verification/4), for the summary's evidence sentence, the what-counts-as-evidence Default, the judge-probe clause and the authoritative-records cost line; sources/owner/2026-11-26-walkthrough-verification-5-when-and-which-version.md (owner answer "Yes" on verification/5), for the evidence Default's binding sentence and the evidence Why's "Without version binding"; sources/owner/2026-11-26-walkthrough-verification-6-lasting-corrections.md (owner answer "Yes" on verification/6), for the how-checks-feed-the-loop Default's correction sentence and trial 4. The reviewer's findings on the earlier candidates are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until these candidates).
 
 ## The previous signed record (preserved, unchanged)
 - consumption/agreed.json key theme:verification, state agreed, at 2026-11-22T00:46:06.521Z; statement SHA-256 1b6fa386412fcaa18828fb41e16620c4d1d22bba20931b7539b73c88af4d460a, equal byte for byte to the theme body at 70910d48.
@@ -67,6 +67,14 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
 - Before:
 
+      **Default:** Attach a correction to the moment it applies (before an action, on an artifact, at delivery) as a check that can send work back [[enforce-advice-at-action-points]].
+
+  After:
+
+      **Default:** Make a correction effective where it applies (before an action, on an artifact, at delivery) by the simplest means meeting the needed reliability [[enforce-advice-at-action-points]].
+
+- Before:
+
       Most expensive, and silent: a checker that passes wrong work. It stops the loop and nothing downstream looks again [[independent-verifier]]; one consumer project does not measure it, the other only on planted panels with one model. Close behind: a wrong premise, which passes every review. Check the premise at plan time [[review-checks-correctness-not-need]].
       Silent and hard to undo: a verdict not bound to what was checked [[bind-check-to-hash]], records the agent can rewrite [[records-out-of-the-agents-reach]], and a waiver that under-approximates and lets a real failure through [[approximate-toward-the-cheap-error]]. These need code, not judgement.
 
@@ -79,19 +87,15 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
       2. **Another family as a filtered extra finder.** A same-family named-check pair plus an other-family run, against the same pair plus a third same-family run, each arm's third run filtered by the same blind recheck, on plants hard enough to avoid the ceiling. Run count is held equal, so the control separates family from one more run. If the other-family mix catches more at no more false alarms, the second family becomes a default. Settles the cross-family question in [[union-of-checkers-catches-more]] [[other-family-lens-verifier-caught-same-family-misses]].
       3. **A selector for merged runs.** Keep a flag only if a second run or recheck confirms it, against merging with no selector. If the selector keeps the merged catches at fewer false alarms, it becomes the default. Settles [[rerun-one-checker-and-merge]].
+      4. **Advise or block.** One quality check run both ways on the same tasks, scored on violations, false passes and cost. If advising matches blocking on both at lower cost, quality checks advise; otherwise they keep blocking. Settles [[advise-not-gate-quality-checks]] against [[edit-time-guard-no-gain-over-prose]].
+      5. **Agree done first.** Reviewer agrees the validation line before the build, against after; count send-backs and wrong premises caught. If agreeing first catches no more and saves no send-backs, it becomes optional. Settles [[agree-done-before-work]].
 
   After:
 
       2. **Another family as a filtered extra finder.** A same-family named-check pair plus an other-family run, against the same pair plus a third same-family run, each arm's third run filtered by the same blind recheck, on plants hard enough to avoid the ceiling. Run count is held equal, so the control separates family from one more run. If its catches justify the full cost, delay and false alarms, it is used where misses cost most. Settles the cross-family question in [[union-of-checkers-catches-more]] [[other-family-lens-verifier-caught-same-family-misses]].
       3. **Combining findings.** Compare evidence-based filtering with unfiltered merging; retain demonstrated defects even when reruns miss them. Adopt filtering only when its catches, false alarms, full cost and delay justify it. Settles [[rerun-one-checker-and-merge]].
-
-- Before:
-
-      **Agree done first.** Reviewer agrees the validation line before the build, against after; count send-backs and wrong premises caught. If agreeing first catches no more and saves no send-backs, it becomes optional.
-
-  After:
-
-      **How to establish the basis.** Every arm sets outcome, scope and check before the build; compare existing records against a written reviewer agreement, counting send-backs, wrong premises and lost behaviour caught. If the heavier way catches no more, the lighter becomes the default.
+      4. **Advise or block.** An ordinary quality check whose advisory or blocking use policy permits, run both ways on the same tasks, scored on actual outcomes, missed violations, false blocks and full cost. Keep the cheaper arrangement only where required reliability and controls hold. Settles [[advise-not-gate-quality-checks]] against [[edit-time-guard-no-gain-over-prose]].
+      5. **How to establish the basis.** Every arm sets outcome, scope and check before the build; compare existing records against a written reviewer agreement, counting send-backs, wrong premises and lost behaviour caught. If the heavier way catches no more, the lighter becomes the default. Settles [[agree-done-before-work]].
 
 - Before:
 
@@ -126,7 +130,9 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 - decisions/verification/02-who-checks-the-work-and-what-are-they-given.md: principle, Default, Why, Changes when and check replaced (audit passes at f416b8e9).
 - decisions/verification/03-what-form-does-a-check-take.md: principle, Default, Why, Changes when and check replaced (audit passes at e657fc93).
 - decisions/verification/04-what-counts-as-evidence-for-a-verdict.md: principle, Default, Why, Changes when and check replaced (audit passes at f5f04478); Open note on the owner-approved verification/5 (Open and History only).
-- decisions/verification/05-when-and-on-which-bytes-is-an-agent-change-verified-before-i.md: principle, Default, Why, Changes when and check replaced; audit open.
+- decisions/verification/05-when-and-on-which-bytes-is-an-agent-change-verified-before-i.md: principle, Default, Why, Changes when and check replaced (audit passes at dab66858).
+- decisions/verification/06-where-are-standing-corrections-enforced.md: principle, Default, Why, Changes when and check replaced; audit open.
+- decisions/improving-the-harness/01 and /06: Open and History only (verification/6; /06 gains an Open section); main texts unchanged, their pending policy not adopted.
 - decisions/harness-engineering/04: Open and History only (verification/5); main text unchanged.
 - decisions/context-engineering/08-what-does-the-agent-do-when-task-information-is-missing-or-a.md: Open and History only (verification/1).
 - decisions/harness-engineering/03, /07, /10 and /11, and decisions/review-surface/01 and /02: Open and History only (verification/2); main texts unchanged, review-surface policy not adopted.

@@ -19,5 +19,9 @@ audit: passes
 **Why:** With a monitor in the reward, a coding agent kept hacking while the monitor's recall fell to near zero. Pass/fail judge verdicts cannot show a policy stretching its scores away from the cutoff; three grades can.
 **Changes when:** A detector in the reward is refreshed against new hacks and audited on held-out labels: in coding training a hack-classifier penalty and one added tag detector each cut hacking, so that setup is the case to test before admitting a detector.
 
+## Open
+- Cross-reference note 2026-11-26: [decision: "Where are standing corrections enforced?"] is now owner-approved in chat (sources/owner/2026-11-26-walkthrough-verification-6-lasting-corrections.md; not yet recorded in the Atlas). It lets a reliable check of an agreed requirement block where policy calls and keeps unvalidated proxies advisory, compatible with this decision's text, which is unchanged; nothing of this pending decision is adopted there.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
+- 2026-11-26: Open section added with a note: verification/6 now owner-approved; nothing adopted; main text, check, frontmatter and audit unchanged.
