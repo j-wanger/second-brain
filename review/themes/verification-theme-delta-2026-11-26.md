@@ -24,7 +24,7 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
   After:
 
       **Default:** Define success from the intended outcome and agreed constraints, including whether the work serves the request and the project's purpose; passing tests alone do not show it was worth doing [[review-checks-correctness-not-need]]. Before implementation, establish outcome, scope, what must survive and the check, from existing records where adequate, with no mandatory negotiation or form; a predicted file list is neither proof nor permission [[agree-done-before-work]]. Seek unstated cases in proportion; show multi-site completeness by suitable evidence, a search proving only what it detects [[completeness-query-before-work]]. Report verified, partial, blocked or untested.
-      **Why:** Model reviewers check whether code is correct, not whether it should exist; in one case a wrong premise passed four AI reviewers and every gate [[review-checks-correctness-not-need]]. A zero-match search shows a token is gone, not that behaviour survived.
+      **Why:** Checks of code correctness can miss whether the work should exist; in one case a wrong premise passed four AI reviewers and every gate [[review-checks-correctness-not-need]]. A zero-match search shows a token is gone, not that behaviour survived.
       **Changes when:** Tasks show intent missed, required behaviour lost or a prediction or search taken as proof: change how the basis is set or checked. Where a heavier way adds cost and catches nothing, use a lighter one (trial 5), never dropping the basis, preserved behaviour or required controls [[agree-done-before-work]].
 
 - Before:

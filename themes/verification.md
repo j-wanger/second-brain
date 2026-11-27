@@ -8,7 +8,7 @@ Before implementation, establish what success means from the intended outcome, i
 
 ### What done means
 **Default:** Define success from the intended outcome and agreed constraints, including whether the work serves the request and the project's purpose; passing tests alone do not show it was worth doing [[review-checks-correctness-not-need]]. Before implementation, establish outcome, scope, what must survive and the check, from existing records where adequate, with no mandatory negotiation or form; a predicted file list is neither proof nor permission [[agree-done-before-work]]. Seek unstated cases in proportion; show multi-site completeness by suitable evidence, a search proving only what it detects [[completeness-query-before-work]]. Report verified, partial, blocked or untested.
-**Why:** Model reviewers check whether code is correct, not whether it should exist; in one case a wrong premise passed four AI reviewers and every gate [[review-checks-correctness-not-need]]. A zero-match search shows a token is gone, not that behaviour survived.
+**Why:** Checks of code correctness can miss whether the work should exist; in one case a wrong premise passed four AI reviewers and every gate [[review-checks-correctness-not-need]]. A zero-match search shows a token is gone, not that behaviour survived.
 **Changes when:** Tasks show intent missed, required behaviour lost or a prediction or search taken as proof: change how the basis is set or checked. Where a heavier way adds cost and catches nothing, use a lighter one (trial 5), never dropping the basis, preserved behaviour or required controls [[agree-done-before-work]].
 
 ### Who checks, and how many
@@ -92,3 +92,4 @@ Cheap to try and reverse, not to get wrong: how many checkers to merge [[reviewe
 - 2026-11-18 p: signed off in the Atlas
 - 2026-11-26 (verification/1 candidate, for review): summary opening, the what-done-means section, the premise cost line, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked) aligned with the owner-approved verification/1 (sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md); the signed theme record is unchanged until the theme closeout.
 - 2026-11-26 (verification/1 candidate, on review): "before implementation" in the opening; the premise claim bounded to its one case in the section's Why and the cost line; Changes when, trial 5 and the matching tension compare proportionate ways of establishing the basis and never drop the basis, preserved behaviour or required controls.
+- 2026-11-26 (verification/1 candidate, on review): the section's Why opens with the bounded "Checks of code correctness can miss whether the work should exist".

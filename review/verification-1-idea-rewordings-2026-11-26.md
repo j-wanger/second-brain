@@ -11,7 +11,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## completeness-query-before-work (signed 2026-11-16T21:24:50.951Z)
 - Conflict: its statement prescribes one zero-result query written into the task; verification/1 allows an appropriate inventory, search, structural check or other evidence and says a search returning no old wording proves only what it can detect.
 - Current (33 words): "Applied to a change spread over many sites: finding every site is the hard part, so write a query that returns nothing once the change is complete into the task before work starts."
-- Draft (40 words): "Applied to a change spread over many sites: finding every site is the hard part, so plan before work how completeness will be shown, by an inventory, search or structural check. A zero-result search proves only what it can detect."
+- Draft (40 words): "Applied to a change spread over many sites: finding every site is the hard part, so plan before implementation how completeness will be shown, by an inventory, search or structural check. A zero-result search proves only what it can detect."
 - Display name: "Plan how a many-site change will be shown complete" (slug kept; current "Prove a many-site change complete with a query set before work").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
@@ -32,7 +32,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## review-checks-correctness-not-need (signed 2026-11-16T21:24:08.004Z)
 - Conflict: its statement says a wrong premise passes every review, a universal claim the evidence (one agent-built tool whose PRs passed four AI reviewers and the gates) does not support and verification/1 bounds; and it locates the premise check at plan time against the owner's intent, where verification/1 checks the work against the request and the project's purpose before implementation, allowing investigation first.
 - Current (38 words): "Model reviewers and gates check whether code is correct, not whether it should exist, so a wrong premise passes every review and its tests make it look careful. Check the premise at plan time, against the owner's intent."
-- Draft (40 words): "Model reviewers and gates mostly check whether code is correct, not whether it should exist, so a wrong premise can pass review and its tests make it look careful. Check the work against the request and project purpose before implementation."
+- Draft (30 words): "Checks of code correctness can miss whether the work should exist; a wrong premise can pass review and tests. Before implementation, check the work against the request and project purpose."
 - Display name: kept.
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout; its direct record stays intact until then.
 
@@ -47,9 +47,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | agree-done-before-work | io.operation | the maker proposes done criteria and how each is checked; the checker reviews until both agree in writing | establish the outcome, scope, behaviour to keep and how success is checked, from existing records where adequate |
 | agree-done-before-work | io.output | an agreed contract the checker grades against | an acceptance basis the result is checked against |
 | agree-done-before-work | relation why (to completeness-query-before-work) | this one a negotiated contract between two roles | this one the acceptance basis for the task |
-| agree-done-before-work | relation why (to checker-sees-intent-not-code) | the contract is written from intent before any code exists | the acceptance basis is set from intent before any code exists |
-| completeness-query-before-work | io.operation | write a query that returns nothing once every site is changed, before work starts; run it at the end | plan an inventory, search or structural check before work and run it at the end, with checks that kept behaviour survived |
-| completeness-query-before-work | io.output | empty result, or the sites still missed | the sites still missed, within what the check can detect |
+| agree-done-before-work | relation why (to checker-sees-intent-not-code) | the contract is written from intent before any code exists | the acceptance basis is grounded in intent |
+| completeness-query-before-work | io.operation | write a query that returns nothing once every site is changed, before work starts; run it at the end | plan an inventory, search or structural check before implementation and run it at the end, with checks that kept behaviour survived |
+| completeness-query-before-work | io.output | empty result, or the sites still missed | completeness evidence, or the sites the check still finds |
 | review-checks-correctness-not-need | relation why (to independent-verifier) | an independent checker still judges only whether the work is right, not whether it is needed | an independent checker may still judge only whether the work is right, not whether it is needed |
 | choose-the-work-mode | relation why (to review-checks-correctness-not-need) | since review of the work does not check it | since review of the work may not check it |
 | controls-follow-cost-level | relation why (to review-checks-correctness-not-need) | which review of the work does not check | which review of the work may not check |
