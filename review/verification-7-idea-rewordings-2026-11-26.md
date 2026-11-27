@@ -62,3 +62,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to six entries).
+
+## Closeout queue (reviewer-accepted 2026-11-26 at f40d3b43; review/codex-review/verification-7-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the six drafts above (39, 39, 37, 32, 39 and 35 words), with their display names, and the six metadata entries in review/verification-7-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct records intact until then): feedback-names-the-failure, refine-to-green-overfits, self-correction-needs-external-signal and green-steps-or-the-agent-cheats; own-unchecked-output-compounds and verbal-reflection-on-failure keep their statements, with relation reasons only. Unsigned (direct edit with History at the closeout): flaky-results-mislead-agents and revise-self-tests-or-code.
+- Bundle refreshes: none new from verification/7; the eight already queued remain.
