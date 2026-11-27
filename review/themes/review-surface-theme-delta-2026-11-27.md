@@ -1,6 +1,6 @@
 # Review surface theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md (owner answer "Yes" on review-surface/1), for the summary's scope phrase (what a person sees to make an informed review or approval, then what a reviewer sees first), the Strategy section's settled-so-far paragraph and the Tensions note that the other four review-surface decisions remain pending and the stub's one-line descriptions of them are not settled policy. sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md (owner answer "Yes" on review-surface/2), for the summary's scope phrase (what a reviewer sees first and how they reach more detail), the Strategy section's also-settled paragraph and the Tensions note narrowed to the three remaining pending decisions. The reading otherwise stays not yet written. Compared with themes/review-surface.md at 742684e9; the delta is cumulative for this theme's walkthrough (every Before is nonempty and occurs exactly once in the baseline; applying the blocks in order reconstructs the current file exactly).
+Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md (owner answer "Yes" on review-surface/1), for the summary's scope phrase (what a person sees to make an informed review or approval, then what a reviewer sees first), the Strategy section's settled-so-far paragraph and the Tensions note that the other four review-surface decisions remain pending and the stub's one-line descriptions of them are not settled policy. sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md (owner answer "Yes" on review-surface/2), for the summary's scope phrase (what a reviewer sees first and how they reach more detail), the Strategy section's also-settled paragraph and the Tensions note narrowed to the three remaining pending decisions. sources/owner/2026-11-27-walkthrough-review-surface-3-queue-priorities-and-capacity.md (owner answer "Yes" on review-surface/3), for the summary's scope phrase (how a review queue is prioritized and kept manageable), the Strategy section's second also-settled paragraph and the Tensions note narrowed to the two remaining pending decisions. The reading otherwise stays not yet written. Compared with themes/review-surface.md at 742684e9; the delta is cumulative for this theme's walkthrough (every Before is nonempty and occurs exactly once in the baseline; applying the blocks in order reconstructs the current file exactly).
 
 ## Changes (4 blocks)
 - Before:
@@ -9,7 +9,7 @@ Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md
 
   After:
 
-      How agent work is presented to the person overseeing it: what a person sees to make an informed review or approval, what a reviewer sees first and how they reach more detail, the order and size of a review queue, how a running agent reports its state, and how a review surface is tested (by reviewers' accuracy on planted errors). Reading not yet written.
+      How agent work is presented to the person overseeing it: what a person sees to make an informed review or approval, what a reviewer sees first and how they reach more detail, how a review queue is prioritized and kept manageable, how a running agent reports its state, and how a review surface is tested (by reviewers' accuracy on planted errors). Reading not yet written.
 
 - Before:
 
@@ -24,6 +24,8 @@ Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md
 
       Also settled ([decision: "What should a reviewer see first, and how should they reach more detail?"], owner-approved 2026-11-27): organize the first view and the route to detail around the person's task and responsibility. A summary, a small artifact, a diff or a critical failure may start the view; simple views and useful layers are both allowed, with no fixed word limit, compulsory summary, full transcript or one-click rule. Keep relevant evidence, failures and omissions inspectable, keep access boundaries, and distinguish proposed from observed or applied work. Fit planning and implementation views to their needs, route suggested fixes to the people who must act on or assess them without hiding applied changes or necessary evidence, and treat an unaided human first pass as an option, not a rule. Confidence, preference or speed alone does not establish accuracy.
 
+      Also settled ([decision: "How should a review queue be prioritized and kept manageable?"], owner-approved 2026-11-27): order review by the consequences of a mistake or delay, urgency, dependencies and benefit, keeping deferred work discoverable and reconsidered; group related work without hiding distinct decisions, dependencies, the combined effect or required checks; fit the workload to the review needed and the capacity available, deferred, unread or timed-out work never becoming approved by default. Reviewer-state signals such as long sessions or approval streaks are clues, not proof, and breaks, rotation, spacing or second looks are options. Judge changes by mistakes caught and missed, wrongful rejections, delay, rework and effort with proportionate evidence; no compulsory logs, monitoring, session limit or experiment, and observation stays within access, privacy, consent and retention rules. Review efficiency never changes authority, and extra review volume never automatically lowers controls.
+
 
 - Before:
 
@@ -31,7 +33,7 @@ Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md
 
   After:
 
-      Reading not yet written. Open conflicts are listed on the decisions themselves. The other three review-surface decisions (queue order and size, running-state updates and testing the review surface) remain pending; this stub's one-line descriptions of them are not settled policy.
+      Reading not yet written. Open conflicts are listed on the decisions themselves. The other two review-surface decisions (running-state updates and testing the review surface) remain pending; this stub's one-line descriptions of them are not settled policy.
 
 - Before:
 
@@ -42,3 +44,4 @@ Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md
       - 2026-11-24: stub created with the v2 decision layer (theme added by owner decision, FRAMEWORK §8d); reading not yet written
       - 2026-11-27: aligned with review-surface/1 only (sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md; owner answer "Yes"): summary scope phrase for the approved question, a settled-so-far paragraph in Strategy and a pending note in Tensions; the other four decisions remain pending; reading otherwise not yet written.
       - 2026-11-27: aligned with review-surface/2 (sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the three remaining decisions; reading otherwise not yet written.
+      - 2026-11-27: aligned with review-surface/3 (sources/owner/2026-11-27-walkthrough-review-surface-3-queue-priorities-and-capacity.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the two remaining decisions; reading otherwise not yet written.
