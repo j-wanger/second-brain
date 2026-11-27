@@ -16,6 +16,10 @@ audit: passes
 **Why:** One large analyzer program judged each check by defects fixed, not reported, and put checks with a high not-useful rate on probation; checks that cry wolf teach people to bypass them. Acted-on is not validity: a right finding can be rejected, and one bug finder reported the share of reports valid and the share worth reporting apart. An exception with no checked exit goes stale unseen and keeps hiding what it covers, as skip lists that silently removed whole files' coverage did.
 **Changes when:** The acted-on rate tracks the team or review UI rather than the check (many rejected bot comments were valid; acceptance moved with whether the UI forced a verdict, and forced resolution labels were mostly resolved), or the reader is a model that acts on most feedback: judge that check on labelled outcomes under [decision: "How do you know a check can be trusted?"] instead of on action.
 
+## Open
+- Cross-reference note 2026-11-26: [decision: "How do you know a check can be trusted?"] is now owner-approved in chat (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md; not yet recorded in the Atlas). It judges a check on what it accepts and rejects against independent expectations, in proportion to the consequences, with no mandatory scored panel for every check; this decision's references to a check's labelled score are read as that evidence. Its text is unchanged and nothing of this pending decision is adopted there.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
 - 2026-11-24: corrected after independent review: unacted findings no longer counted as false positives regardless of correctness; validity, actionability and acted-on share tracked apart, demotion only where findings are also judged low-value; security and logic exception kept
+- 2026-11-26: Open section added with a note: verification/9 now owner-approved; compatible; main text, check, frontmatter and audit unchanged.

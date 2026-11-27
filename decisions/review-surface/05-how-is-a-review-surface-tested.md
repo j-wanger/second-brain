@@ -16,6 +16,8 @@ audit: passes
 
 ## Open
 - Conflict (review-surface/5 vs evaluation/8): A team claims its new review surface improves oversight. review-surface/5 counts the claim as met when reviewers are scored on a labelled set of known right and wrong items, which is an offline test. evaluation/8 says oversight figures must come from sampled deployed sessions with model labels checked against human grades, 'not offline evals'. The same claim is met under one decision and a gap under the other. State that review-surface/5 governs accuracy on known verdicts while evaluation/8 governs oversight as observed in deployment, or let one take precedence.
+- Cross-reference note 2026-11-26: [decision: "How do you know a check can be trusted?"] is now owner-approved in chat (sources/owner/2026-11-26-walkthrough-verification-9-check-reliability.md; not yet recorded in the Atlas). It counts both missed defects and wrongly rejected work against independent expectations, in proportion to the consequences; this decision's text, which scores reviewer and surface on right and wrong items and reports acceptance of wrong items on its own line, stays compatible and unchanged, and nothing of this pending decision is adopted there.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
+- 2026-11-26: Open note: verification/9 now owner-approved; compatible; main text, check, frontmatter and audit unchanged.
