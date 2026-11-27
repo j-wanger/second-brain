@@ -44,8 +44,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## Compatible, unchanged
-- own-unchecked-output-compounds (signed; "can carry" errors, cut by an outside check in a controlled test) and the loose verbal-reflection-on-failure (signed; its statement keeps the diagnosis only if it beats the raw log alone, which fits verification/7's optional diagnosis) stay unchanged; only verbal-reflection-on-failure's relation reason is a metadata candidate below.
-- The other relations of these ideas and the incoming relations from count-feedback-rounds, debug-from-runtime-facts, enforce-advice-at-action-points, freeze-accepted-stages, pair-guides-with-sensors, few-visible-examples-for-builders, judge-on-executed-outputs, keep-detectors-out-of-the-objective, practice-on-self-made-tasks, reflect-only-on-fixable-failures, search-from-an-archive, unverified-trajectories-still-teach and success-decays-with-horizon are descriptive and compatible.
+- own-unchecked-output-compounds (signed; "can carry" errors, cut by an outside check in a controlled test; its statement unchanged, only two relation reasons are candidates below) and the loose verbal-reflection-on-failure (signed; its statement keeps the diagnosis only if it beats the raw log alone, which fits verification/7's optional diagnosis) stay unchanged; only verbal-reflection-on-failure's relation reason is a metadata candidate below.
+- The other relations of these ideas and the incoming relations from count-feedback-rounds, debug-from-runtime-facts, enforce-advice-at-action-points, freeze-accepted-stages, pair-guides-with-sensors, few-visible-examples-for-builders, judge-on-executed-outputs, practice-on-self-made-tasks, search-from-an-archive and success-decays-with-horizon are descriptive and compatible; keep-detectors-out-of-the-objective's relation is descriptive and its own policy stays pending, not adopted here.
+- Excluded as archival records, not rewritten: reflect-only-on-fixable-failures and unverified-trajectories-still-teach (status dropped), each with a relation to self-correction-needs-external-signal.
 - No idea-and-field pair here duplicates the verification/1 to /6 inventories.
 
 ## Metadata inventory (exact before and after, each before string verified once in its file)
@@ -55,6 +56,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | revise-self-tests-or-code | relation why (to checker-sees-intent-not-code) | tests revised beside the code drift into agreement with it, so they still miss what the code misses | tests revised beside the code can drift into agreement with it and then miss what the code misses |
 | green-steps-or-the-agent-cheats | relation why (to abstain-when-unsupported) | this one gives it a path of passing steps | this one gives it a workable path of checkable steps |
 | verbal-reflection-on-failure | relation why (to self-correction-needs-external-signal) | reflection only helps when paired with a test signal | checked feedback can ground a diagnosis, but a written reflection is not proof of its cause |
+| own-unchecked-output-compounds | relation why (to build-on-what-the-workspace-holds) | explains why that idea limits reuse of the agent's own work to work already verified | explains why earlier work keeps its status and is checked as the next use requires, rather than assumed correct |
+| own-unchecked-output-compounds | relation why (to derive-from-raw-not-prior-summaries) | a model conditioning on its own earlier output compounds its errors | a model conditioning on its own earlier output can compound its errors |
 
 ## Bundle refreshes at the closeout
-- None: no agreed decision bundle includes these ideas.
+- None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to five entries).
