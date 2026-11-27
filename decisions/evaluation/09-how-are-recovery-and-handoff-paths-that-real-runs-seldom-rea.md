@@ -15,5 +15,8 @@ audit: passes
 **Why:** A capable agent usually passes on its first try, so its verify-and-fix path rarely runs and real failed traces seldom show it; one test drive planted a pre-existing bug so verification failed and the fixer and retry ran (unmeasured). Real work is paused and handed over, and that cost is invisible to single-run scores; one benchmark froze repos at handoff points in 75 SWE-bench tasks to measure it.
 **Changes when:** Real runs already enter the recovery path often (the agent regularly fails its first try; inferred from the idea's premise): read failures cover it and planted faults add less. The product never pauses or hands over work: resumption scoring does not apply.
 
+## Open
+- Cross-reference note 2026-11-26: [decision: "Where do evaluators and eval tasks come from?"] is now owner-approved in chat (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; not yet recorded in the Atlas). It no longer builds evaluation from failure categories: cases come from requirements and relevant experience together, and important risks and new capabilities can be tested before a production failure. This decision's sentence that these tasks do not wait for a failure category under it is unchanged and still holds; nothing of this pending decision is adopted there.
+
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
