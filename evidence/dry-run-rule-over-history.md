@@ -1,11 +1,11 @@
 ---
-name: Replay a labelling rule over history before it acts
+name: "A labelling rule can be replayed over history before it acts"
 aliases: [query mode, dry run on past data]
 kind: technique
 attached_to:
   - {to: stage-harness-change-live, as: technique}
 ---
-Run a new labelling rule over past records without posting or acting, and explain each label it would change, before trusting it on live data.
+Replaying a labelling rule over past records without acting, explaining changed labels, can check its decisions before live use; live consequences need suitable evidence.
 
 ## Sources
 - notes/items/go-dev-wiki-watchflakes.md: watchflakes query mode runs one pattern over history without posting; proposed for replaying a rerun rule over past red runs
@@ -21,3 +21,4 @@ Run a new labelling rule over past records without posting or acting, and explai
 - 2026-11-16 b67: Sources line from BAGEN
 - 2026-11-17 b119: Sources line from the eslint-pattern-rules repo study; statement unchanged
 - 2026-11-19 b169: moved from check-the-scoring-instrument to stage-harness-change-live (consolidation): runs a new rule without acting before it goes live, a pre-live stage
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/7 (sources/owner/2026-11-27-walkthrough-improving-the-harness-7-rollout-and-recovery.md; review/improving-the-harness-7-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

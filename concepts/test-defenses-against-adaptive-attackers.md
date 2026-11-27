@@ -9,7 +9,7 @@ hubs:
   - {hub: untrusted-input-steers-the-agent, role: also}
 relations:
   - {to: "lethal-trifecta", type: "supports", why: "in one study prompting defenses and detectors fell to adaptive attacks; removing a leg does not depend on detection"}
-  - {to: keep-detectors-out-of-the-objective, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: here the optimizer is an attacker, and the claim is about how to score the defense"}
+  - {to: keep-detectors-out-of-the-objective, type: overlaps, why: "shared: an optimizer that can query a detector can learn around it; differs: here the optimizer is an attacker, and the claim is about how to score the defense"}
 ---
 Test a defense against the adversary its claim covers, with access, knowledge and resources specified, adapting when the claim is resistance to an adapting attacker. Fixed attack sets catch regressions but do not prove general safety.
 
@@ -36,3 +36,4 @@ Test a defense against the adversary its claim covers, with access, knowledge an
 - 2026-11-18 b149: syntax-allow-list-evaluator-escaped (evidence+) attached from the benchmark-test-weakening repo study; statement unchanged
 - 2026-11-23 b181: signed-memory-lineage-zero-asr-finite-harness attached as evidence+ from the gh-cao repo study; statement unchanged
 - 2026-11-27 evaluation closeout: statement and display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md); READ record (2026-11-16T21:08:07.615Z) unchanged; relation why (to lethal-trifecta) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 improving-the-harness closeout: relation why (to keep-detectors-out-of-the-objective) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

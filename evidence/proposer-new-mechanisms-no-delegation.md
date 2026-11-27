@@ -1,10 +1,10 @@
 ---
-name: An agent proposer builds new mechanisms and does not delegate
+name: "One loop's proposer builds new mechanisms and does not delegate"
 kind: technique
 attached_to:
   - {to: regularize-search-moves, as: technique}
 ---
-Tell an agent proposer to build new mechanisms rather than parameter-only variants, which almost always regress or tie, to work in its main session since constraints get lost when delegated, and to report on each past iteration.
+One loop tells an agent proposer to build new mechanisms rather than parameter-only variants, which it reports mostly regressed or tied (unmeasured), to work in its main session so constraints are not lost in delegation, and to report past iterations.
 
 ## Sources
 - sources/repos/gepa-ai__gepa.md: src/gepa/oa/engines/meta_harness.py; reports of at most 30 lines; per-example frontier winners read to design combinations; unmeasured
@@ -15,3 +15,4 @@ Tell an agent proposer to build new mechanisms rather than parameter-only varian
 - 2026-11-17 b127: created from the GEPA repo study
 - 2026-11-18 b150: Sources line from the Proteus repo study; statement unchanged
 - 2026-11-18 b157: Sources line from the Meta-Harness repo study; statement unchanged
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

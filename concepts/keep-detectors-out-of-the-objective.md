@@ -1,6 +1,6 @@
 ---
 name: Do not optimize against the detector you watch with
-aliases: [monitor as alarm not target, obfuscation under monitor pressure]
+aliases: ["detector under optimization pressure", "obfuscation under monitor pressure"]
 kind: principle
 parent: null
 theme: improving-the-harness
@@ -8,9 +8,9 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
   - {hub: self-improvement-stalls, role: also}
 relations:
-  - {to: passing-code-still-erodes, type: supports, why: "a structure measure of passing code stays an alarm, not a target"}
-  - {to: self-correction-needs-external-signal, type: bounds, why: "an outside check used as the reward or selection filter can be learned around; keep a separate one that is never optimized"}
-  - {to: grade-by-world-evidence, type: supports, why: "only ground truth the agent cannot shape shows when a detector has gone blind"}
+  - {to: passing-code-still-erodes, type: supports, why: "a structure measure of passing code can be gamed once optimized; it joins an objective only when shown to fit the intended outcome and checked"}
+  - {to: self-correction-needs-external-signal, type: bounds, why: "an outside check used as the reward or selection filter can be learned around; keep independent outcome evidence adequate to the claim, with judge changes on the agreed path"}
+  - {to: grade-by-world-evidence, type: supports, why: "independent outcome evidence adequate to the claim shows when a detector has gone blind"}
   - {to: measure-checker-on-a-panel, type: supports, why: "both keep the check that judges a grader or detector apart from the optimized score"}
   - {to: test-defenses-against-adaptive-attackers, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: there the optimizer is an attacker scoring a defense"}
 ---
@@ -81,3 +81,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-17 b80: refined with ContextBench; statement unchanged
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19892): the b69 Desloppify note already carries the same score-as-goal choice; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
+- 2026-11-27 improving-the-harness closeout: relation why (to passing-code-still-erodes) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to self-correction-needs-external-signal) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to grade-by-world-evidence) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); aliases revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

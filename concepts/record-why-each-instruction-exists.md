@@ -1,5 +1,5 @@
 ---
-name: Record why each instruction line exists, for its maintainers
+name: "Keep enough rationale for instruction lines, for their maintainers"
 aliases: [instruction files only grow, maintainer comments]
 kind: principle
 parent: note-is-a-bet
@@ -8,10 +8,10 @@ hubs:
   - {hub: store-fills-with-the-wrong-things, role: primary}
   - {hub: context-budget, role: also}
 relations:
-  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: each entry carries what decides its retirement; differs: that one is a verified exit condition, this one is the failure behind an instruction and whether it recurred"}
-  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: record the failure each aid or instruction addresses and remove it once that failure stops; differs: this one keeps the reason out of the agent's view, uses recurrence as the retirement test and explains why instruction files only grow"}
+  - {to: exceptions-retire-by-check, type: overlaps, why: "shared: each keeps enough rationale and applicable reconsideration conditions to decide whether an entry still serves its purpose; differs: that one is a verified exit condition, this one the reason behind an instruction, with no per-line rule"}
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: keep enough rationale to decide whether an aid or instruction still serves its purpose; differs: this one keeps rationale available to maintainers, its visibility to the agent chosen for its useful role (one source tested hidden comments), and explains why instruction files grow"}
 ---
-Applied to instruction files: they only grow, since a line's reason is cheap to note when added and costly to rebuild later. Record each line's failure and whether it recurred, where maintainers see it and the agent does not.
+Applied to instruction files: they tend to grow, since a reason is cheap to note when added and costly to rebuild. Keep enough rationale where maintainers can see it, such as the need and evidence; no per-line note is required.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2608-11095.md: field study of agent instruction files in 1,867 repos, then a controlled test of per-instruction comments a maintainer model reads and code strips before the executor sees the prompt
@@ -31,3 +31,4 @@ Applied to instruction files: they only grow, since a line's reason is cheap to 
 - 2026-11-17 f-b111: agents.md line marked as the contrary placement (verifier b111, log 15771): its reason is stated in the agent's own file, in the agent's view; unmarked, it read as an instance; statement unchanged
 - 2026-11-17 f-b124: Implementations line from the AgentSight repo study (verifier b124 missed item, one-in-one-out rule); statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to exceptions-retire-by-check)
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-idea-rewordings-2026-11-27.md); relation why (to scaffolding-expires-with-the-model) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); relation why (to exceptions-retire-by-check) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

@@ -1,6 +1,6 @@
 ---
 name: Self-improvement search draws parents from an archive, not only the best
-aliases: [stepping-stone archive, open-ended search, keep more than the champion]
+aliases: ["stepping-stone archive", "open-ended search", "keep varied variants"]
 kind: pattern
 parent: null
 theme: improving-the-harness
@@ -8,9 +8,9 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: store-fills-with-the-wrong-things, role: also}
 relations:
-  - {to: note-is-a-bet, type: contrasts, why: "there, low performers are retired; here, lower-scoring variants are kept because a later improvement may build on them"}
-  - {to: self-correction-needs-external-signal, type: borrows_from, why: "the benchmark score that weights parents is the outside check"}
-  - {to: build-on-the-surviving-parent, type: contrasts, why: "here parents come from an archive, not only the best; there, under a small evaluation budget, rewriting the greedy best beat rewriting the seed, with no archive in either arm"}
+  - {to: note-is-a-bet, type: contrasts, why: "both weigh a variant's future usefulness: there, low performers may be retired; here, a lower-scoring variant may be kept when it could aid later exploration, with neither automatic"}
+  - {to: self-correction-needs-external-signal, type: borrows_from, why: "the outside score that weights parents informs exploration; it is not the independent acceptance a change still needs"}
+  - {to: build-on-the-surviving-parent, type: contrasts, why: "here parents may come from an archive of varied variants rather than only the best; there, under a small evaluation budget, rewriting the greedy best beat rewriting the seed, with no archive in either arm"}
 ---
 When an agent searches over its own harness or prompts, keep varied variants in an archive and draw parents from it, weighting good and little-explored ones, rather than only improving the current best. Whether it beats greedy search is disputed.
 
@@ -107,3 +107,4 @@ When an agent searches over its own harness or prompts, keep varied variants in 
 - 2026-11-18 c: merge-variants-by-behaviour demoted to technique merge-variants-by-behaviour, attached here ('combining two variants ... behaviour on examples ... predicts kept merges' is a way to carry out 'draw parents from [an archive]' when two archive members are crossed, and its own statement says merge gains were within seed noise; paper and its repo count once.)
 - 2026-11-18 c: weight-parents-by-descendants demoted to technique weight-parents-by-descendants, attached here ('Weight parents by the pooled results of their lineage' is a specific weighting for 'draw parents from it, weighting good and little-explored ones'; the HGM paper and its repo count as one source.)
 - 2026-11-19 f-owner: owner ruling 2026-11-19 recorded as a Notes line; evidence+ items without an archive comparison detached (17 moved to the ideas or techniques they bear on, 2 left on their other ideas); statement unchanged
+- 2026-11-27 improving-the-harness closeout: aliases revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to note-is-a-bet) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to self-correction-needs-external-signal) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to build-on-the-surviving-parent) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

@@ -1,5 +1,5 @@
 ---
-name: Pick a change by how the deployed agent does with it
+name: "Check a change on the configuration that will run it"
 aliases: [evaluator-executor mismatch, matched selection]
 kind: principle
 parent: null
@@ -11,7 +11,7 @@ relations:
   - {to: record-harness-version, type: overlaps, why: "shared: a result belongs to one model plus harness; differs: this is about who picks a change, not how results are recorded and compared"}
   - {to: grade-by-world-evidence, type: supports, why: running the change yields execution records that can support a judgment; the judge's conclusion stays a claim to check}
 ---
-A change's value, such as a repair or prompt edit, belongs to the agent that will run it: model, prompt, history handling and decoding. Confirm changes by that agent's own runs, not a stronger model, replay or judge.
+A change's value, such as a repair or prompt edit, belongs to the configuration that will run it: model, prompt, tools, history handling and decoding. Check it on that configuration where needed; other models, replays or judges help where valid.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-38610.md: matched selection picks single-step repairs for failed runs from the deployed 7-8B agent's own rollouts; greedy replay, a 14B model and a log-reading judge each lose value against it
@@ -80,3 +80,4 @@ A change's value, such as a repair or prompt edit, belongs to the agent that wil
 - 2026-11-18 c: gate-consolidation-on-replayed-tasks demoted to technique gate-consolidation-on-replayed-tasks, attached here ('Replay held-out tasks under old and new text and stage only changes that score better' carries out 'Confirm changes by that agent's own runs' for memory rewrites; its parent capture-now-organize-later does not decide acceptance, but select-changes does.)
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/4 (review/verification-4-metadata-2026-11-26.json): relation why (to grade-by-world-evidence)
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md) (READ record preserved exactly; direct edit, no proposal); Atlas recording at the improving-the-harness theme closeout.

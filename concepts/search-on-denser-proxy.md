@@ -7,7 +7,7 @@ theme: improving-the-harness
 hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
-  - {to: judge-eval-by-signal-to-noise, type: supports, why: "a denser score raises signal-to-noise, so the search can tell small changes apart"}
+  - {to: judge-eval-by-signal-to-noise, type: supports, why: "a valid denser score can raise signal-to-noise, helping the search tell small changes apart"}
 ---
 When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.
 
@@ -31,3 +31,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-17 b81: finetune-raised-similarity-cut-coverage (evidence-) attached from the instruction-file template study; statement unchanged, no rewording proposed: it shows a misaligned proxy, a nuance, not a correction
 - 2026-11-17 b98: tiered-reward-integrity-zero (technique) attached from the ExecCritic repo; statement unchanged
 - 2026-11-17 f-fix-b95: exact-success-hidden-by-mean changed from evidence+ to evidence- (verifier fix-b95, log 14311); the statement's strict-at-the-end clause is what caught the drop, so no rewording proposed
+- 2026-11-27 improving-the-harness closeout: relation why (to judge-eval-by-signal-to-noise) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

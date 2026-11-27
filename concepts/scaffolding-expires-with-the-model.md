@@ -1,15 +1,15 @@
 ---
 name: Harness aids expire as models change
-aliases: [model-gated scaffolding, remove what the model outgrew]
+aliases: ["aid review by purpose", "keep, narrow or retire an aid"]
 kind: principle
 parent: null
 theme: improving-the-harness
 hubs:
   - {hub: context-budget, role: primary}
 relations:
-  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: a harness aid's effect depends on model strength; differs: this one removes aids a stronger model no longer needs, that one picks which models reveal an aid's effect"}
+  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: a harness aid's effect depends on the model and configuration; differs: this one keeps or retires aids by purpose and evidence, that one says what evidence fits a change"}
   - {to: exceptions-retire-by-check, type: overlaps, why: "shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: that idea covers any exception list with a verified exit"}
-  - {to: note-is-a-bet, type: borrows_from, why: each aid is a bet on a failure; it is retired when that failure stops showing}
+  - {to: note-is-a-bet, type: borrows_from, why: "each aid is a bet on a need; it is reconsidered when the need, the configuration or the evidence changes"}
   - {to: ablation-ladder, type: supports, why: removing one aid at a time is a ladder run downward}
   - {to: record-why-each-instruction-exists, type: overlaps, why: "shared: record the failure behind each aid or instruction and retire it once that failure stops; differs: that one keeps reasons where maintainers, not the agent, see them and tests recurrence"}
   - {to: dont-prescribe-the-investigation, type: overlaps, why: "shared: harness structure can hold a model below what it reaches alone; differs: this idea retires aids per model once their failure stops, that one says prescribed procedure underperforms free investigation for the current model"}
@@ -17,7 +17,7 @@ relations:
 An aid added for one model's weakness, such as a periodic reminder or a forced tool, can constrain a stronger model. Record the failure and model each aid addresses, and remove it per model once that failure stops.
 
 ## Implementations
-- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order, so todo tools were removed on newer models behind an escape flag
+- notes/items/claude-com-blog-seeing-like-an-agent.md: Claude Code injected a todo reminder every 5 turns for forgetful models; later models read it as an order, so todo tools were removed on newer models behind an escape flag Policy note: these designs are examples under improving-the-harness/8; an upgrade prompts reconsideration, not expiry.
 - notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: Cursor removed semantic search once models used grep well, then asked users for request IDs where work got worse, to decide whether it must come back (unmeasured)
 - bound: notes/items/forum-cursor-com-t-what-do-you-think-about-cursor-removing-the-codebase-indexing.md: the removal also dropped a search-only ignore layer users relied on and left grep as the only path, which ran at 100% CPU on one platform; check unofficial uses and keep safety checks on the remaining path (unmeasured)
 - bound: notes/items/vercel-com-blog-we-removed-80-percent-of-our-agents-tools.md: safety came from the sandbox, not the cut tools; keep the isolation layer (unmeasured)
@@ -137,3 +137,4 @@ An aid added for one model's weakness, such as a periodic reminder or a forced t
 - 2026-11-18 b147: refined with the OpenAI skills catalog repo study; statement unchanged
 - 2026-11-18 f-b160: refined with the trailofbits skills repo study (verifier b160, log 21320): verification scaffolding written for older models now hurts and can be removed at no cost, this idea's claim; statement unchanged
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/11 (review/verification-11-metadata-2026-11-26.json): relation why (to exceptions-retire-by-check)
+- 2026-11-27 improving-the-harness closeout: aliases revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); relation why (to select-changes-with-the-deployed-agent) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); relation why (to note-is-a-bet) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Implementations line (notes/items/claude-com-blog-seeing-like-an-agent.md) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

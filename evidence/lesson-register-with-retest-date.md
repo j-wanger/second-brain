@@ -1,11 +1,11 @@
 ---
-name: Register each lesson with its model, anchor and retest date
+name: "One repository registers each lesson with its model, anchor and retest date"
 kind: technique
 attached_to:
   - {to: scaffolding-expires-with-the-model, as: technique}
   - {to: exceptions-retire-by-check, as: technique}
 ---
-Register each lesson with its file, anchor text, the model that motivated it, fix type, since date and retest date; a lint check warns when the anchor has left its file or the retest date has passed.
+One repository registers each lesson with its file, anchor text, motivating model, fix type, since date and retest date; a lint check warns when the anchor leaves its file or the retest date passes, prompting review.
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-32578.md: check 18 and the lessons register in the released template
@@ -14,3 +14,4 @@ Register each lesson with its file, anchor text, the model that motivated it, fi
 ## History
 - 2026-11-16 b43: created from Lessons Outlive Their Failures
 - 2026-11-17 b115: Sources line from the divan repo study; statement unchanged
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

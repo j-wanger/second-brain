@@ -1,10 +1,10 @@
 ---
-name: "Run a cheap metric passively before optimising it"
+name: "A proposed check for a cheap optimization metric"
 kind: technique
 attached_to:
   - {to: search-on-denser-proxy, as: technique}
 ---
-Before making a cheap metric a search target, compute it passively on existing runs; promote it only if it varies between candidates and correlates with the main score.
+A proposed check: measure a cheap metric on existing runs for variation and alignment with the intended outcome; correlation alone does not validate it for optimization.
 
 ## Sources
 - notes/items/gh-stamp-project-pitest-descartes.md: Descartes note's plan for pseudo-tested counts against planted-bug kills (proposed)
@@ -19,3 +19,4 @@ Before making a cheap metric a search target, compute it passively on existing r
 - 2026-11-16 b55: Sources line added, from the test-smell census note
 - 2026-11-16 b57: Sources line from jscpd
 - 2026-11-17 b70: Sources line added, from JNose
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

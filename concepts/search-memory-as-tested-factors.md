@@ -8,8 +8,8 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: search-from-an-archive, type: supports, why: "the archive supplies the varied candidates whose factor labels are compared; this idea decides what the search remembers about them"}
-  - {to: ablation-ladder, type: borrows_from, why: "a factor's value is its score contrast, as an ingredient's value is its rung on the ladder"}
-  - {to: induce-routines-from-successes, type: overlaps, why: "shared: past runs are turned into reusable lessons; differs: here each lesson is a factor the search can add, remove or vary, admitted only after its effect on score is tested"}
+  - {to: ablation-ladder, type: borrows_from, why: "ablation, as on the ladder, is one way to investigate a factor's contribution; a score correlation alone does not establish it"}
+  - {to: induce-routines-from-successes, type: overlaps, why: "shared: past runs are turned into reusable lessons; differs: here lessons may be summaries, hypotheses or factors, with any claimed effect supported by appropriate evidence"}
 ---
 When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.
 
@@ -39,3 +39,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 improving-the-harness closeout: relation why (to ablation-ladder) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to induce-routines-from-successes) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

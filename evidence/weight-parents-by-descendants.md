@@ -1,10 +1,10 @@
 ---
-name: "Weight a parent by its descendants' results, not its own score"
+name: "Weighting a parent by its descendants' results is one option beside its own score"
 kind: technique
 attached_to:
   - {to: search-from-an-archive, as: technique}
 ---
-Its own benchmark score weakly predicts how good its self-modified descendants will be. Weight parents by the pooled results of their lineage instead.
+A candidate's own benchmark score weakly predicted how good its self-modified descendants would be; one design weights parents by their lineage's pooled results instead, an option rather than a rule.
 
 ## Sources
 - notes/items/arxiv-org-abs-2510-21614.md: the Huxley-Godel Machine scores each agent by pooling the 0/1 task results of it and all its descendants and Thompson-samples the parent to expand from them
@@ -14,3 +14,4 @@ Its own benchmark score weakly predicts how good its self-modified descendants w
 
 ## History
 - 2026-11-18 c: demoted from idea weight-parents-by-descendants: 'Weight parents by the pooled results of their lineage' is a specific weighting for 'draw parents from it, weighting good and little-explored ones'; the HGM paper and its repo count as one source.
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

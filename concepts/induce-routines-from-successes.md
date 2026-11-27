@@ -11,8 +11,8 @@ hubs:
 relations:
   - {to: freeze-memory-before-scoring, type: supports, why: learned lessons must not be learned on scored items}
   - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: a lesson is written in general form, not as the concrete case; differs: that one starts from a correction and warns against an exception list"}
-  - {to: search-memory-as-tested-factors, type: overlaps, why: "shared: past runs become reusable lessons; differs: there each lesson is a factor admitted only after its score effect is tested"}
-  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: organized lessons are tested against the raw runs before use; differs: there an offline rewrite of standing memory is gated on replayed tasks"}
+  - {to: search-memory-as-tested-factors, type: overlaps, why: "shared: past runs become reusable lessons; differs: there lessons may be summaries, hypotheses or factors, with any claimed effect supported by appropriate evidence"}
+  - {to: select-changes-with-the-deployed-agent, type: overlaps, why: "shared: organized lessons are checked before use; differs: there a change is checked on the configuration that will run it, replaying tasks being one way where valid"}
 ---
 Organize successful runs into a few reusable lessons (routines with placeholders, or a verified tool) for later tasks. Test them against the raw runs they came from; raw sometimes wins.
 
@@ -95,3 +95,4 @@ Organize successful runs into a few reusable lessons (routines with placeholders
 - 2026-11-18 b157: bound line from the DSPy repo study; statement unchanged
 - 2026-11-18 b158: Dynamic Cheatsheet repo-study line added; statement unchanged
 - 2026-11-18 c: learn-the-fix-not-the-failure demoted to technique learn-the-fix-not-the-failure, attached here (Mining "a failed action followed by the action that fixed it" and writing it "into the agent's instruction file" is a specific way to carry out induce-routines-from-successes's "organize successful runs into a few reusable lessons ... for later tasks".)
+- 2026-11-27 improving-the-harness closeout: relation why (to search-memory-as-tested-factors) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to select-changes-with-the-deployed-agent) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

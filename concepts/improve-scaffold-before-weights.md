@@ -1,6 +1,6 @@
 ---
-name: Scaffold edits keep credit traceable; weight edits hide it
-aliases: [scaffold over weights, theta versus Sigma]
+name: "Choose scaffold or weight changes by need; neither keeps credit traceable by itself"
+aliases: ["scaffold or weights", "theta versus Sigma"]
 kind: principle
 parent: null
 theme: improving-the-harness
@@ -8,9 +8,9 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
   - {hub: unattributed-results, role: also}
 relations:
-  - {to: ablation-ladder, type: supports, why: "scaffold edits can be removed one at a time and scored, so their credit can be measured; weight edits cannot"}
+  - {to: ablation-ladder, type: supports, why: "ablation can separate the contributions of scaffold or model components where the claim needs it; neither format guarantees it"}
 ---
-When an agent improves itself from its own runs, scaffold edits (prompts, memory, tools, control logic) are fast and reversible and keep credit traceable; weight edits hide which change earned a gain.
+Choose scaffold edits (prompts, memory, tools, control logic), weight training or both by need, feasibility and total cost. Neither is inherently reversible or traceable: record versions, and credit the whole tested change unless evidence separates contributions.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-13104.md: a survey of self-improving agents models an agent as weights plus scaffold and states this as a design claim (unmeasured)
@@ -38,3 +38,4 @@ When an agent improves itself from its own runs, scaffold edits (prompts, memory
 - 2026-11-18 c: scaffold-self-improvement-varies-by-task demoted to finding scaffold-self-improvement-varies-by-task, attached here (A measured result ("gain on multi-step coding tasks yet give little on reasoning benchmarks") that limits the scaffold lever improve-scaffold-before-weights prefers; it decides no choice itself.)
 - 2026-11-23 b181: refined with the DSPy repo study (cost reason; plateau and tunable-model conditions for switching); statement unchanged
 - 2026-11-24 b182: extended the Hermit line with its stated reason for leaving weights out (closed base agents expose no weights or log-probabilities); statement unchanged
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/2 (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md; review/improving-the-harness-2-idea-rewordings-2026-11-27.md); aliases revised per improving-the-harness/2 (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md; review/improving-the-harness-2-metadata-2026-11-27.json); relation why (to ablation-ladder) revised per improving-the-harness/2 (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md; review/improving-the-harness-2-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

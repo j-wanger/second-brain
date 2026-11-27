@@ -26,9 +26,11 @@ audit: passes
 - Question title renamed 2026-11-27 to the approved question ("When should we change the agent's supporting system, its model, or both?"; was "Should the agent be improved by changing the scaffold or the weights?"); id improving-the-harness/2 and the file name unchanged. No decision cites the old title.
 - Governing-idea notes (flagged, not changed here): drafts and a metadata inventory are in review/improving-the-harness-2-idea-rewordings-2026-11-27.md and review/improving-the-harness-2-metadata-2026-11-27.json, for review and the theme closeout; not filed or applied.
 - Audit passes at cbdde17c (reviewer receipt review/codex-review/improving-the-harness-2-audit-2026-11-27.md) for this text; the earlier 2026-11-24 pass covers only the replaced text. Closeout queue accepted for the improving-the-harness theme closeout only: 10 drafts and 4 metadata fields; no bundle refresh; not filed or applied.
+- Status 2026-11-27 (improving-the-harness theme closeout): all eight improving-the-harness decisions are owner-agreed in chat; notes above calling another improving-the-harness decision pending, or declining to adopt its prescriptions, are historical. Each decision's own text governs its question.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: passes
 - 2026-11-27: question title, principle, Default, Why, Changes when and check replaced per owner walkthrough ("Yes"); audit passes -> open for the new text; pending decisions not imported. Ideas unchanged. Orchestrator edit; Atlas recording queued for the improving-the-harness theme closeout.
 - 2026-11-27: on review: pending improving-the-harness/5 and /7 no longer cited as the agreed acceptance and activation paths (those in force are meant; later decisions may refine them, not adopted); the reasoning-benchmark result narrowed to the tested scaffold changes.
 - 2026-11-27: audit passes at cbdde17c (reviewer receipt review/codex-review/improving-the-harness-2-audit-2026-11-27.md); Atlas recording queued for the improving-the-harness theme closeout.
+- 2026-11-27 improving-the-harness closeout: Open status note added (same-theme pending notes are historical); principle, Default, Why, Changes when, check and frontmatter unchanged.

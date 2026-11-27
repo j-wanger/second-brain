@@ -6,7 +6,7 @@ attached_to:
   - {to: search-from-an-archive, as: technique}
   - {to: ablation-ladder, as: technique}
 ---
-In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant's effect can be traced to one change.
+In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant differs by one recorded change; that diff is not causal evidence by itself.
 
 ## Sources
 - notes/items/arxiv-org-abs-2610-12289.md: TestHelix mutates an 11-field strategy schema, one field per proposal; +4.33-4.67 points
@@ -31,3 +31,4 @@ In a self-improvement loop, describe the strategy as a fixed schema and let each
 - 2026-11-16 b31: Sources line from the ACE repo; statement unchanged
 - 2026-11-17 b94: Sources line from the AFlow repo note
 - 2026-11-17 b127: Sources line from the GEPA repo study; statement unchanged
+- 2026-11-27 improving-the-harness closeout: statement revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

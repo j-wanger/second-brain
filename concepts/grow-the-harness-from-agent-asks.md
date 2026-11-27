@@ -1,18 +1,18 @@
 ---
-name: Grow the agent's verification harness one ask at a time
+name: "Grow the agent's verification harness from its asks, judged by need"
 aliases: [ask the agent what it needs, incremental harness, harness by request]
 kind: process
 parent: null
 theme: improving-the-harness
-io: {input: "real agent sessions and escaped bugs", operation: "ask the agent what it needs to check its work; build each ask or each escape's missing check", output: "tools, context and rules the agent uses to verify its own changes"}
+io: {"input": "real agent sessions and escaped bugs", "operation": "ask the agent what it lacks to check its work and check what already exists; build, adapt, defer or decline each ask, or an escape's missing check, by need and expected value", "output": "tools, context and rules the agent uses to verify its own changes"}
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
   - {to: "error-analysis-before-evaluators", type: "overlaps", why: "shared: build checks from real failures and work, with requirement-based preventive cases allowed; differs: this one also asks the agent itself what it lacked to check its work"}
   - {to: independent-verifier, type: borrows_from, why: "the rules part of the harness is a grader the agent does not control"}
-  - {to: write-tools-during-the-task, type: overlaps, why: "shared: tools are built as needs appear rather than up front; differs: here people build what the agent asks for and it persists, there the agent writes its own tools inside one task and they are discarded"}
+  - {to: write-tools-during-the-task, type: overlaps, why: "shared: tools are built as needs appear rather than up front; differs: here people decide on what the agent asks for and what they build persists, there the agent writes its own tools inside one task and they are discarded"}
 ---
-Build the harness an agent checks its work with (tools to run and test code, context on booting it, rules) as needs appear: ask the agent in real sessions what it needs, and build each ask, not all up front.
+Grow the harness an agent checks its work with (tools, context, rules) from real needs: ask the agent what it lacked, checking what already exists, then build, adapt, defer or decline each request by need and value.
 
 ## Implementations
 - notes/items/heal-dev-verification-harness.md: engineers asked the coding agent in most sessions what it needed to test its code; ten of fifteen asks over about four weeks were built, from seed data to injected-bug beds (unmeasured)
@@ -39,3 +39,4 @@ Build the harness an agent checks its work with (tools to run and test code, con
 - 2026-11-18 b146: refined with the Open-Inspect repo study; statement unchanged
 - 2026-11-18 f-b146: open-inspect__background-agents line removed (verifier b146, log 19596): the source states the opposite stance (give the agent everything up front), with no asks and no incremental building; no idea holds 'prove work with an engineer's tools'
 - 2026-11-27 evaluation closeout: relation why (to error-analysis-before-evaluators) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-idea-rewordings-2026-11-27.md); io.operation revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-metadata-2026-11-27.json); relation why (to write-tools-during-the-task) revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

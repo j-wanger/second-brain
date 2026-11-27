@@ -11,7 +11,7 @@ hubs:
 relations:
   - {to: "check-the-scoring-instrument", type: "supports", why: "the field rates are only as good as the labeller that produced them, so labels, human or model, are checked against credible references"}
   - {to: fixed-boundary-over-approvals, type: supports, why: "field data shows how approval habits shift with experience"}
-  - {to: "close-the-production-loop", type: "overlaps", why: "shared: signals come from real use, from relevant records, observations and attributed reports, with claims matched to the evidence; differs: this builds a baseline of how people oversee agents, that turns failure signals into notes and trials"}
+  - {to: "close-the-production-loop", type: "overlaps", why: "shared: signals come from real use, from relevant records, observations and attributed reports, with claims matched to the evidence; differs: this builds a baseline of how people oversee agents, that turns real-use signals into notes, corrections and trials"}
 ---
 Pre-deployment tests alone do not show how people delegate to or oversee agents. Measure that from relevant use, with records, observation or validated labels, distinguishing approvals, interventions and outcomes from proxies.
 
@@ -32,3 +32,4 @@ Pre-deployment tests alone do not show how people delegate to or oversee agents.
 - 2026-11-23 b181: refined with the aider repo study (release authorship share from git attribution); statement unchanged
 - 2026-11-24 b182: refined with the engineering-reliable-coding-agents repo study; statement unchanged
 - 2026-11-27 evaluation closeout: statement revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-idea-rewordings-2026-11-27.md); io revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); relation why (to check-the-scoring-instrument) revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); relation why (to close-the-production-loop) revised per evaluation/8 (sources/owner/2026-11-27-walkthrough-evaluation-8-real-use-and-human-effort.md; review/evaluation-8-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 improving-the-harness closeout: relation why (to close-the-production-loop) revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

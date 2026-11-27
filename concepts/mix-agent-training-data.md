@@ -1,5 +1,5 @@
 ---
-name: Fine-tune an agent model on many trajectory sources, not one
+name: "Mix agent training sources where they help coverage"
 aliases: [mixed agent training data, shared trajectory format]
 kind: pattern
 parent: null
@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: holdout-matches-the-claim, type: supports, why: "a model trained on one in-domain set can look strong only on that domain; mixing sources aims at the general claim"}
 ---
-When fine-tuning a model for agent work, mix trajectories from many datasets rather than only the in-domain one. One shared trajectory format makes mixing cost one converter per dataset plus one per harness.
+Mixing agent training sources can help coverage or performance; check each source's fit rather than assuming more variety helps. A shared format can cut conversion work across many sources and harnesses if it preserves meaning and earns its upkeep.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2510-24702.md: Agent Data Protocol converts 13 datasets once into one schema and then once per harness (OpenHands, SWE-agent, AgentLab) for fine-tuning
@@ -23,3 +23,4 @@ When fine-tuning a model for agent work, mix trajectories from many datasets rat
 - 2026-11-17 f-b100: reasoning-sft-lost-tool-calling dropped (verifier b100, log 14477); statement unchanged
 - 2026-11-18 b144: refined with the Agent Data Protocol repo; statement unchanged
 - 2026-11-18 f-b144: neulab__agent-data-protocol line removed (verifier b144, log 19419): the paper-note line already holds ADP's converter-in, converter-out design; a paper and its own repo, or a second study of one repository, is not a second source
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/2 (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md; review/improving-the-harness-2-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.

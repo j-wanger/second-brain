@@ -8,7 +8,7 @@ hubs:
   - {hub: self-improvement-stalls, role: primary}
 relations:
   - {to: mix-agent-training-data, type: supports, why: "both fine-tune a model on agent trajectories; that one says which sources to mix"}
-  - {to: improve-scaffold-before-weights, type: contrasts, why: "that one prefers scaffold edits for traceable credit; here weight edits from a small trajectory set gave the gain"}
+  - {to: improve-scaffold-before-weights, type: contrasts, why: "that one chooses between scaffold and weight changes by need and cost, neither inherently traceable; here weight edits from a small trajectory set gave the gain"}
 ---
 Fine-tuning a smaller model on agent trajectories, even a few hundred, from stronger models can raise its solve rate by many points. Gains are reported per scaffold and may differ on others.
 
@@ -29,3 +29,4 @@ Fine-tuning a smaller model on agent trajectories, even a few hundred, from stro
 - 2026-11-17 f-b112: SERA score moved here as an unmeasured-lift line; synthetic-trajectories-lifted-32b-to-51 dropped (verifier b112, log 15886); statement unchanged
 - 2026-11-18 f-b157: bootstrapped-trace-finetune-66-to-87 (evidence+) attached from the DSPy repo study (verifier b157, log 20908); statement unchanged
 - 2026-11-18 c: unverified-trajectories-still-teach demoted to finding unverified-trajectories-still-teach, attached here ('trajectories kept with no check taught about as well' is a measured result 'at small scale', not a design rule; it supports finetune-on-agent-trajectories' 'Fine-tuning a smaller model on agent trajectories... can raise its solve rate'.)
+- 2026-11-27 improving-the-harness closeout: relation why (to improve-scaffold-before-weights) revised per improving-the-harness/2 (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md; review/improving-the-harness-2-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

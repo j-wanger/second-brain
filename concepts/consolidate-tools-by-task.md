@@ -8,7 +8,7 @@ hubs:
   - {hub: agent-misuses-its-tools, role: primary}
   - {hub: context-budget, role: also}
 relations:
-  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: removing tools can help; differs: that one removes aids a stronger model outgrew, this one removes confusing duplicates while keeping alternatives that serve different needs"}
+  - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: removing tools can help; differs: that one keeps or retires aids by purpose and evidence, this one removes confusing duplicates while keeping alternatives that serve different needs"}
 ---
 Offer clear, task-shaped tools with the least powerful suitable capability, removing confusing duplicates where that helps but keeping alternatives that serve different needs; neither a fixed small count nor one tool per endpoint is the goal.
 
@@ -64,3 +64,4 @@ Offer clear, task-shaped tools with the least powerful suitable capability, remo
 - 2026-11-26 harness-engineering closeout: metadata aligned with the approved harness-engineering decisions (review/harness-engineering-closeout-metadata-2026-11-26.json): relation why (to scaffolding-expires-with-the-model)
 - 2026-11-26 p: owner accepted proposal consolidate-tools-by-task@he-walkthrough-2026-11-26; statement replaced
 - 2026-11-26 harness-engineering closeout: name replaced with the reviewer-accepted display name (review/harness-engineering-5-idea-rewordings-2026-11-26.md) after the signed rewording was accepted and pulled (33b07141)
+- 2026-11-27 improving-the-harness closeout: relation why (to scaffolding-expires-with-the-model) revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.

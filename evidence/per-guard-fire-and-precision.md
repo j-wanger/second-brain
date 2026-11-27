@@ -1,11 +1,11 @@
 ---
-name: "Report each guard's fires and precision, not a bundle score"
+name: "Report each guard's fires and precision as a diagnostic"
 kind: technique
 attached_to:
   - {to: checks-judged-by-action, as: technique}
   - {to: scaffolding-expires-with-the-model, as: technique}
 ---
-Report fires and precision per guard; a guard never firing, or whose fires are overridden, is a removal candidate.
+Per-guard fires and precision prompt review; silence or overrides do not establish uselessness. Protected controls retain their separate change path.
 
 ## Sources
 - notes/items/arxiv-org-abs-2607-07405.md: the note's lesson from the per-gate audit
@@ -27,3 +27,4 @@ Report fires and precision per guard; a guard never firing, or whose fires are o
 - 2026-11-16 f-m-b35: statement reworded shorter, meaning kept, and the restored CLEO clause written tightly, so the restored text fits the 150-word cap without shortening any other source's line
 - 2026-11-16 m-b39: union-merge duplicate of the arxiv-2611-03434 line removed (the fix lane's longer wording kept); b41 AgentSpec bare Sources line removed for room: the 150-word cap cannot hold it beside the fix lane's restored text, and AgentSpec's measured always-overruled categories stay in always-overruled-rule-categories; statement unchanged
 - 2026-11-16 f-fix-b39: "or overridden" reworded minimally to "or whose fires are overridden" (and "not per bundle", which the name keeps, dropped for room) (verifier fix-b39, log 6108): the original meant the guard's fires were later overridden; the full original wording does not fit the 150-word cap
+- 2026-11-27 improving-the-harness closeout: statement and display name revised per improving-the-harness/8 (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md; review/improving-the-harness-8-idea-rewordings-2026-11-27.md); Atlas recording at the improving-the-harness theme closeout.
