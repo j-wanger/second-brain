@@ -74,13 +74,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## Implementations annotation repairs (typed entries in the metadata file; source notes unchanged)
 - graded-verdicts-when-judge-is-reward, theorem line (notes/items/arxiv-org-abs-2609-35797.md): the identity conclusion is scoped to the paper's latent one-factor model and positive-stretch family; the invisibility of cutoff-fixing monotone transforms to binary verdicts stays general.
 - graded-verdicts-when-judge-is-reward, CATJudge line: recast from "the case to avoid" to a contrasting binary implementation, unmeasured, with no verdict on binary rewards in general, since improving-the-harness/6 keeps binary results valid for binary requirements. The line moves from uncounted (case to avoid) to counted.
-- keep-detectors-out-of-the-objective: one status line inserted first under Implementations marking the never-target and never-gate recommendations as conditional supporting material under improving-the-harness/6, not present policy; the existing annotation lines and the source notes stay verbatim. The insertion moves the eighth line (gh-metr-inspect-agents) past the counted window.
+- keep-detectors-out-of-the-objective: one 14-word plain paragraph (not a source bullet) inserted directly under the Implementations heading, marking the never-target and never-gate recommendations as conditional evidence under improving-the-harness/6, not policy overrides; every source bullet keeps its position, so the first-eight window is unchanged, and the annotation lines and source notes stay verbatim.
 - At the closeout each changed source line needs a log line citing its source, so lint's changed-line check (a warning, an error under --agent) is satisfied.
 
 ## Cap simulation (store.Doc on the drafted file, statement and annotation repairs applied)
 | Slug | Counted words now | After | Cap |
 |---|---|---|---|
-| keep-detectors-out-of-the-objective | 243 | 220 | 250 |
+| keep-detectors-out-of-the-objective | 243 | 247 | 250 |
 | graded-verdicts-when-judge-is-reward | 74 | 115 | 250 |
 | credit-calls-not-episodes | 57 | 56 | 250 |
 | cost-penalty-within-reward-tier | 48 | 50 | 250 |
