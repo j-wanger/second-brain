@@ -123,3 +123,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 14a92511; review/codex-review/evaluation-2-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the eight drafts above (38, 40, 36, 37, 34, 37, 39 and 40 words as listed), with their display names, and the five metadata entries in review/evaluation-2-metadata-2026-11-27.json (aliases as YAML-list arrays).
+- All direct edits with History at the closeout (none of these has a direct record): keep-eval-tasks-comparable-in-size, success-decays-with-horizon, check-difficulty-labels-against-outcomes, human-time-is-a-chosen-difficulty-scale, understanding-not-editing-limits-agents, task-hardness-by-spent-budget, time-horizon-logistic-fit, sample-eval-tasks-from-commit-history.
+- No overlap with the evaluation/1 queue; no bundle refresh from evaluation/2 (the evaluation queue still holds one, decision:context-engineering/4, from evaluation/1).
