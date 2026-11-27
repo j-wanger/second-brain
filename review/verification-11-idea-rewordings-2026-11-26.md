@@ -12,7 +12,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement has every entry state when it retires and code check it; verification/11 records reason, scope, follow-up, authority and remaining coverage, lets a lasting exclusion carry a continuing justification instead of an arbitrary expiry, needs no script per entry and verifies exits by code where it helps and review where judgment is needed.
 - Current (34 words): "An exception list (known flakes, skipped tests, rules) states for each entry when it retires, and code checks that condition. Entries with no checked exit go stale unseen and keep hiding what they cover."
 - Draft (37 words): "An exception (known-failure label, skip, suppression or waiver) records its reason, scope, follow-up, required authority and remaining coverage, with an ending or reconsideration condition. Verify its exit, by code where it helps; silence does not prove repair."
-- Display name: "Every exception records its scope and a verified exit" (slug kept; current "Every exception entry carries a retirement check").
+- Display name: "Every exception records its scope and an exit or reconsideration condition" (slug kept; current "Every exception entry carries a retirement check").
 - Path: ./sb propose (signed rewording), owner acceptance, pull; signature intact until then at the theme closeout.
 
 ## more-findings-dilute-each (unsigned; no direct record, not covered by any agreed bundle)
@@ -29,6 +29,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Compatible, unchanged
 - advise-not-gate-quality-checks's relation to enforce-advice-at-action-points (queued in verification/6 as type bounds) and record-why-each-instruction-exists's relation to scaffolding-expires-with-the-model are not touched here. scaffolding-expires-with-the-model's own policy is pending and not adopted; only its relation reason is a compatibility candidate below.
+- For the theme closeout (not changed here): the cost line "These need code, not judgement." in Where being wrong costs most is to be checked against the approved evidence and control rules (code where it helps, review where judgment is needed).
 - Excluded as archival records, not rewritten: confidence-from-outcome-records, self-granted-gate-exceptions-pile-up and obeyed-ban-hides-its-refutation (status dropped).
 - Apart from the reconciled field above, no idea-and-field pair here duplicates the verification/1 to /10 or harness-engineering closeout inventories.
 
@@ -36,14 +37,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 | idea | field | before | after |
 |---|---|---|---|
-| checks-judged-by-action | relation why (to enforce-advice-at-action-points) | a check placed where work happens is what gets acted on; this judges whether it was | a check placed where work happens is what gets acted on; this judges its contribution, action among other signs |
+| checks-judged-by-action | relation why (to enforce-advice-at-action-points) | a check placed where work happens is what gets acted on; this judges whether it was | a check placed where work happens can make action possible; this judges its contribution, action among other signs |
 | enforce-advice-at-action-points | relation why (to checks-judged-by-action) | this judges whether a placed check gets acted on | this judges a placed check's contribution, including whether it is acted on |
 | checks-judged-by-action | relation why (to exceptions-retire-by-check) | shared: entries in a rule or check list retire by a stated, checked condition; differs: here the condition is the measured rate of unacted findings | shared: checks and list entries change or retire on stated evidence; differs: here the evidence is a check's contribution, there an exception's verified exit |
 | exceptions-retire-by-check | relation why (to checks-judged-by-action) | shared: checked retirement of list entries; differs: that idea retires checks by their measured rate of unacted findings | shared: retirement rests on stated evidence; differs: that idea judges checks by their contribution, this one verifies an exception's exit |
-| exceptions-retire-by-check | relation why (to scaffolding-expires-with-the-model) | differs: this covers any exception list, and the exit is checked by code | differs: this covers any exception list, with its exit verified, by code where it helps |
-| scaffolding-expires-with-the-model | relation why (to exceptions-retire-by-check) | differs: that idea covers any exception list with a code-checked exit | differs: that idea covers any exception list with a verified exit |
+| exceptions-retire-by-check | relation why (to scaffolding-expires-with-the-model) | shared: an aid or exception is removed once the failure it answers stops; differs: this covers any exception list, and the exit is checked by code | shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: this covers any exception list, with its exit verified, by code where it helps |
+| scaffolding-expires-with-the-model | relation why (to exceptions-retire-by-check) | shared: an aid or exception is removed once the failure it answers stops; differs: that idea covers any exception list with a code-checked exit | shared: an aid or exception can be removed when evidence shows the need it answers has ended; differs: that idea covers any exception list with a verified exit |
 | record-why-each-instruction-exists | relation why (to exceptions-retire-by-check) | differs: that one is an exit condition code checks, | differs: that one is a verified exit condition, |
 | more-findings-dilute-each | relation why (to checks-judged-by-action) | shared: a finding counts by whether it is acted on; differs: this one says the number of findings per review can lower that share | shared: whether findings are acted on is one sign of a check's contribution; differs: this one says the number of findings per review may lower that share |
+| exceptions-retire-by-check | io.operation | state with each entry the condition that retires it, and have code check that condition | state with each entry its scope and the condition that ends it or triggers reconsideration, and verify that condition, by code where it helps or by review |
+| exceptions-retire-by-check | io.output | a list that shrinks when entries stop holding | a list whose entries end when their exit is verified, while justified lasting exclusions stay visible |
 | advise-not-gate-quality-checks | relation why (to checks-judged-by-action) | shared: a finding is judged by what the agent does with it; differs: that one tunes or retires checks by their acted-on rate, this one sets checks to advise only | shared: a finding is judged partly by what is done with it; differs: that one judges checks by their contribution with proportionate evidence, this one keeps unvalidated signals advisory |
 
 ## Bundle refreshes at the closeout
