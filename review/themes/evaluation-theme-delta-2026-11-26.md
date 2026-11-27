@@ -1,8 +1,8 @@
 # Evaluation theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (owner answer "Yes" on evaluation/1), for the opening's measuring sentence, the cases-and-checks section's heading, Default, Why and Changes when, the failure-reading cost line, trial 3 and two project grades (marked as prior assessments against the earlier text, not rechecked); sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md (owner answer "Yes" on evaluation/2, applied 2026-11-27), for the per-group reporting (now carried into the evaluation/3 what-to-score Default), the difficulty tension and one cases-and-checks phrase shortened to fit the cap without change of meaning; sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md (owner answer "Yes" on evaluation/3, applied 2026-11-27), for the opening's scoring sentence, the what-to-score Default, Why and Changes when, the what-to-score cost line, the lost-requirements tension moved from that Default, the bounded process-score tension and a note on prior project grades. sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md (owner answer "Agreed" on evaluation/4, applied 2026-11-27), for the test-claim section's Default, Why (the hardcoding example now cites benchmarks-without-holdout, not the authored-corpus transfer finding) and Changes when. sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md (owner answer "Yes" on evaluation/5, applied 2026-11-27), for the opening's answers sentence, the where-the-answers-come-from and trust-the-instrument sections' Default and Why, the instrument cost line's checks and the prior-grades notes, including the nana-pi grade. sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md (owner answer "Agreed" on evaluation/6, applied 2026-11-27), for the how-many-runs section's Default and Why, the repeats cost line, the cheap-evaluation tension and the prior-grades note. The reviewer's working-draft findings are applied. Compared with themes/evaluation.md at da0191ad; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:evaluation is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (owner answer "Yes" on evaluation/1), for the opening's measuring sentence, the cases-and-checks section's heading, Default, Why and Changes when, the failure-reading cost line, trial 3 and two project grades (marked as prior assessments against the earlier text, not rechecked); sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md (owner answer "Yes" on evaluation/2, applied 2026-11-27), for the per-group reporting (now carried into the evaluation/3 what-to-score Default), the difficulty tension and one cases-and-checks phrase shortened to fit the cap without change of meaning; sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md (owner answer "Yes" on evaluation/3, applied 2026-11-27), for the opening's scoring sentence, the what-to-score Default, Why and Changes when, the what-to-score cost line, the lost-requirements tension moved from that Default, the bounded process-score tension and a note on prior project grades. sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md (owner answer "Agreed" on evaluation/4, applied 2026-11-27), for the test-claim section's Default, Why (the hardcoding example now cites benchmarks-without-holdout, not the authored-corpus transfer finding) and Changes when. sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md (owner answer "Yes" on evaluation/5, applied 2026-11-27), for the opening's answers sentence, the where-the-answers-come-from and trust-the-instrument sections' Default and Why, the instrument cost line's checks and the prior-grades notes, including the nana-pi grade. sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md (owner answer "Agreed" on evaluation/6, applied 2026-11-27), for the how-many-runs section's Default and Why, the repeats cost line, the cheap-evaluation tension and the prior-grades note. sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md (owner answer "Yes" on evaluation/7, applied 2026-11-27), for the credit-a-gain section's Default, Why and Changes when, the runs section's cost line, the ablation tension, the like-windows and joint-cuts trials and the projects gap line. The reviewer's working-draft findings are applied. Compared with themes/evaluation.md at da0191ad; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:evaluation is unchanged and no live acceptance is created.
 
-## Changes (17 blocks)
+## Changes (19 blocks)
 - Before:
 
       A score is a claim to check against the decision it carries. Read failed runs before building evaluators. Fix the answers before the run, out of the agent's reach, and test as broadly as the claim. Score what the system must do, per class, at the end of the run, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit a gain by adding parts one at a time.
@@ -76,8 +76,20 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
   After:
 
-      **Default:** Keep observed counts apart from estimates; report uncertainty where the claim needs it [[small-gaps-need-intervals]]; at small sizes use a method whose assumptions fit, such as a Wilson or Beta-posterior interval where they hold [[small-n-needs-exact-intervals]]. Where consistency matters, report repeated success and retry costs [[report-repeat-success]]. The best of many variants or looks looks better than it is: confirm it independently, use a method accounting for selection, or keep it exploratory [[many-comparisons-inflate-the-best]]. Report cost beside accuracy and compare with simple baselines on the same budget [[cost-beside-accuracy]], under one run setup, since cache hits varied with concurrency [[first-call-cache-hits-varied-by-concurrency]]; judge a change to one part by the whole run's time, calls and cost [[judge-part-changes-by-whole-run]]. Stop on what the result is used for, recording inconclusive stops [[stop-repeats-on-the-decision]].
+      **Default:** Keep observed counts apart from estimates; report uncertainty where the claim needs it [[small-gaps-need-intervals]]; at small sizes use a method whose assumptions fit, such as a Wilson or Beta-posterior interval where they hold [[small-n-needs-exact-intervals]]. Where consistency matters, report repeated success and retry costs [[report-repeat-success]]. The best of many variants or looks looks better than it is: confirm it independently, use a method accounting for selection, or keep it exploratory [[many-comparisons-inflate-the-best]]. Report the full relevant cost beside quality and compare with simple baselines [[cost-beside-accuracy]], with other conditions comparable, accounted for or claims qualified; in one study cache hits varied with concurrency [[first-call-cache-hits-varied-by-concurrency]]; a faster part need not make a faster run [[judge-part-changes-by-whole-run]]. Stop on what the result is used for, recording inconclusive stops [[stop-repeats-on-the-decision]].
       **Why:** On a few hundred items a gap of a few points is often noise; on one leaderboard a mean hid an agent that solved a task only sometimes [[leaderboard-pass4-far-below-pass1]]; a higher score may come only from more calls.
+
+- Before:
+
+      **Default:** Score a ladder: baseline, then each ingredient added separately [[ablation-ladder]]. Snapshot and verify state after a stage and run each later stage on its own copy [[fork-state-per-stage]]; fork time grows with disk size [[forkable-disk-size-sets-fork-time]]. Assign each mechanism or failure to a layer by the run boundary: inside one run is the harness, across runs is the cross-run layer [[attribute-by-run-boundary]]. Count a live change as effective only across comparable before and after windows [[compare-like-windows]], and rule out noise and outside drift before calling a replay difference a regression [[replay-diff-regression-noise-or-drift]].
+      **Why:** Part of a named gain often comes from a better prompt or more compute; in one defence, removing only a prompt addendum returned evals to about base rates [[ablation-left-only-prompt-acting]].
+      **Changes when:** ingredients interact. Cuts made together broke a relay that one-at-a-time ablation missed [[joint-cuts-missed-by-single-ablation]]; no idea says when to test combinations.
+
+  After:
+
+      **Default:** Credit the whole change unless evidence isolates a part; where a part's value matters, add or remove it fairly [[ablation-ladder]]. Fit state to the question: verified copies to isolate stages [[fork-state-per-stage]], weighing that fork time grew with disk size [[forkable-disk-size-sets-fork-time]], and the real sequence where recovery or learning matters. The run boundary can organize where failures appear and fixes belong, without proving cause [[attribute-by-run-boundary]]. For live changes use comparable windows or other suitable designs [[compare-like-windows]]; a noisy control or drift does not alone clear a replay difference [[replay-diff-regression-noise-or-drift]].
+      **Why:** Part of a named gain can come from a better prompt or more compute; in one defence, removing only a prompt addendum returned evals to about base rates [[ablation-left-only-prompt-acting]].
+      **Changes when:** parts interact. Cuts made together broke a relay that one-at-a-time ablation missed [[joint-cuts-missed-by-single-ablation]]; check combinations where justified.
 
 - Before:
 
@@ -107,19 +119,25 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
 - Before:
 
+      2. **A rule change across like windows.** Compare batches before and after one rule change, matched in source mix, with an interval on each rate and batches grouped by harness version. If the matched difference falls inside its interval where the unmatched one did not, rule changes count as effective only from matched windows. Settles [[compare-like-windows]] and tests [[record-harness-version]] and [[small-gaps-need-intervals]] in use.
       3. **First-step labelling reliability.** Two independent labellers on the same failed traces, split by trace length, against a hypothesis-led rerun [[counterfactual-rerun-attribution]]. Low agreement on long traces would make the step label a short-trace default. Settles [[label-first-unrecoverable-step]] and fills the labelling-protocol gap [[measure-labeller-agreement]].
+      4. **Joint against single cuts.** On one harness, ablate parts one at a time and in pairs. A joint break the ladder misses would add a pairwise step. Settles when [[ablation-ladder]] needs combinations.
 
   After:
 
+      2. **A rule change across like windows.** Compare batches before and after one rule change, grouped by harness version, estimating the effect with suitable uncertainty with and without accounting for source mix. If accounting for mix materially changes the estimate, rule-change claims would account for mix by matched windows or another suitable design; a lost significance is not proof of no benefit. Settles [[compare-like-windows]] and tests [[record-harness-version]] and [[small-gaps-need-intervals]] in use.
       3. **Diagnosis reliability.** On failed traces split by length, compare diagnoses with credible expected explanations, allowing several, disputed or unknown causes, with a controlled rerun where practical [[counterfactual-rerun-attribution]]. Poor long-trace reliability would limit consequential reliance on those labels, call for better evidence or keep them marked uncertain. Tests [[label-first-unrecoverable-step]] and the labelling-protocol gap [[measure-labeller-agreement]].
+      4. **Joint against single cuts.** On one harness, ablate parts one at a time and in pairs. A joint break single cuts miss would show where combinations are worth checking. Settles when [[ablation-ladder]] needs combinations.
 
 - Before:
 
+      - The ladder assumes parts add: memory that helped weaker models hurt the strongest [[experience-memory-hurt-strong-models]], and a skill library's gain depended on the backbone [[skill-gains-depended-on-backbone]].
       - Cheap evaluation against full, budget-matched scoring: whether adaptive selection helps beyond an early prior is contested [[adaptive-eval-gain-is-early]] [[fluid-beat-random-at-100-items]], and stratified subsets still miss by several points [[subset-stratified-by-past-outcome]]; subsets suit trends, not decisions.
 
   After:
 
-      - Cheap evaluation against full, budget-matched scoring: whether adaptive selection helps beyond an early prior is contested [[adaptive-eval-gain-is-early]] [[fluid-beat-random-at-100-items]], and stratified subsets still miss by several points [[subset-stratified-by-past-outcome]]; a justified subset can support a rate decision, never an every-case claim.
+      - Single cuts estimate effects given the rest, which may not extend to combinations: memory that helped weaker models hurt the strongest [[experience-memory-hurt-strong-models]], and a skill library's gain depended on the backbone [[skill-gains-depended-on-backbone]].
+      - Cheap against full scoring: whether adaptive selection helps beyond an early prior is contested [[adaptive-eval-gain-is-early]] [[fluid-beat-random-at-100-items]], and stratified subsets still miss by several points [[subset-stratified-by-past-outcome]]; a justified subset can support a rate decision, never an every-case claim.
 
 - Before:
 
@@ -131,13 +149,13 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
 - Before:
 
-      - Whether harness cues change behaviour enough to matter is unmeasured [[minimize-eval-to-production-gap]].
+      - Handoffs: whether one piece of work is right is verification's; whether to accept a change is improving the harness's, reusing the noise and window rules here. How to measure benefit to users in production is open (see the map).
 
   After:
 
-      - Whether harness cues change behaviour enough to matter is unmeasured [[minimize-eval-to-production-gap]].
       - Difficulty is assessed per task, agent and conditions: author labels and human time are provisional as agent difficulty until checked against outcomes, though human time still measures human effort [[check-difficulty-labels-against-outcomes]] [[human-time-is-a-chosen-difficulty-scale]], size proxies behave differently by setting [[understanding-not-editing-limits-agents]], and no universal decline with dependent steps is established [[success-decays-with-horizon]]; capped, refused and early failures stay visible as outcomes and show inherent difficulty only with supporting evidence [[task-hardness-by-spent-budget]], and tasks stay comparable for the question [[keep-eval-tasks-comparable-in-size]].
       - Whether task success hides lost requirements is mixed: it did after compaction [[compaction-loss-hidden-by-success]], but see [[violations-flat-across-turns]].
+      - Handoffs: whether one piece of work is right is verification's; whether to accept a change is improving the harness's. How to measure benefit to users in production is open (see the map).
 
 - Before:
 
@@ -157,6 +175,14 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
 - Before:
 
+      Gaps with no feature: instrument checks, repeat success, contamination, memory freezing, many-comparison correction and the ablation ladder.
+
+  After:
+
+      Gaps with no feature: instrument checks, repeat success, contamination, memory freezing, many-comparison correction and component attribution.
+
+- Before:
+
       - 2026-11-18 p: signed off in the Atlas
 
   After:
@@ -168,3 +194,4 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
       - 2026-11-27: the test-claim section's Default, Why (the hardcoding example now cites its own finding) and Changes when aligned with evaluation/4 per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md, "Agreed"); the agreed theme record is unchanged until the evaluation theme closeout.
       - 2026-11-27: the where-the-answers-come-from and trust-the-instrument sections' Default and Why, the opening's answers sentence (time-appropriate references, protecting only answers meant to be withheld), the instrument cost line's checks, the prior-grades notes aligned with evaluation/5 per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
       - 2026-11-27: the how-many-runs section's Default and Why, the repeats cost line, the cheap-evaluation tension and the prior-grades note aligned with evaluation/6 (the selection remedies include methods accounting for selection; small-N interval examples hold only where their assumptions do) per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md, "Agreed"); the agreed theme record is unchanged until the evaluation theme closeout.
+      - 2026-11-27: the credit-a-gain section's Default, Why and Changes when, the runs section's cost line, the ablation tension, the like-windows and joint-cuts trials and the projects gap line aligned with evaluation/7 per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
