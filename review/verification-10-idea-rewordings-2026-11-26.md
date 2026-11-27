@@ -66,3 +66,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these seven ideas or the ideas whose relation metadata is queued here; the nine refreshes already queued are unchanged.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 0def9bce; review/codex-review/verification-10-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the seven drafts above (38, 37, 35, 39, 40, 40 and 37 words), with their display names, and the three metadata entries in review/verification-10-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; signatures intact until then): tests-own-their-data and small-shards-localize-failures. Direct edit with History: time-bound-measures-the-platform, its READ record (2026-11-17T00:20:05.277Z) and override preserved exactly, with no proposal or invented agreement; and fix-the-flaky-head, test-under-users-conditions, pass-on-one-platform-not-another and wait-on-the-condition-not-time.
+- Bundle refreshes: none new from verification/10; nine queued, unchanged.
