@@ -50,6 +50,20 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: "A labelling rule can be replayed over history before it acts" (slug kept; current "Replay a labelling rule over history before it acts")
 - Path: direct statement edit with History at the theme closeout.
 
+## decision-point-off-shadow-active (technique; no direct record; evidence/decision-point-off-shadow-active.md)
+- Conflict: its statement gives every model decision point three modes and promotes only on real-session numbers; improving-the-harness/7 treats staged modes as one possible design and allows other adequate evidence. Cited by the theme; attached to stage-harness-change-live as its second home.
+- Current (33 words): "Give each point where a model judge decides three modes: off, shadow (asked and logged while the host's fallback acts) and active. Promote a point to active only on numbers from real sessions."
+- Draft (34 words): "One design gives each point where a model judge decides three modes: off, shadow (asked and logged while the host's fallback acts) and active, promoting a point to active on numbers from real sessions."
+- Display name: "One design runs each model decision point off, shadow or active" (slug kept; current "Each model decision point runs off, shadow or active")
+- Path: direct statement edit with History at the theme closeout.
+
+## guard-metric-with-rollback (technique; no direct record; evidence/guard-metric-with-rollback.md)
+- Conflict: its statement prescribes whole-population rollout with rollback on regression; it reports one team's post-trial rollout, and improving-the-harness/7 sets no universal rollout or rollback rule. Cited by the theme; attached to stage-harness-change-live as its second home.
+- Current (26 words): "Roll a feature out to the whole population while monitoring safety metrics, such as time in review, beside the goal metric, and roll back on regression."
+- Draft (28 words): "One team rolled a feature out to the whole population while monitoring safety metrics, such as time in review, beside the goal metric, and rolled back on regression."
+- Display name: "One team rolled out with a guard metric watched beside the goal metric" (slug kept; current "Roll out with a guard metric watched beside the goal metric")
+- Path: direct statement edit with History at the theme closeout.
+
 ## close-the-production-loop: level B shadow note (queued, not applied; composed after improving-the-harness/1)
 - Conflict: its Notes state the 2026-11-19 level B shadow batch as current; improving-the-harness/7 replaces the mandatory shadow batch. /1 kept this note for /7 (its queued History line says so); the owner source stays untouched.
 - Current: "Level B changes to the system's own process (checker briefs, review wording, lint rules) run one batch in shadow, both ways, before switching; level C changes go live directly. Kept as a note, not its own idea: shadow rollout is stage-harness-change-live and which changes need it is controls-follow-cost-level, so this only sets how those apply here."
@@ -70,12 +84,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | canary-mode-lets-only-low-risk-effects-act | 47 | 47 | 150 |
 | shadow-single-turns-canary-sessions | 58 | 56 | 150 |
 | dry-run-rule-over-history | 147 | 146 | 150 |
+| decision-point-off-shadow-active | 65 | 66 | 150 |
+| guard-metric-with-rollback | 35 | 37 | 150 |
 | close-the-production-loop (/1 statement and capture note, then /7 shadow note) | 249 | 230 | 250 |
 
 ## Checked and left unchanged
 - Findings stated with their settings: ab-liking-promoted-sycophantic-update, postmortem-change-passed-evals-regressed-live, spotify-rollbacks-from-secondary-metrics (secondhand, uncounted), eval-gate-sent-every-change-to-ab (illustrative gate), frozen-offline-evaluator-predicted-ab-direction, offline-love-score-tracked-ab-then-gamed, completion-offline-online-r06-ab-confirmed; unchanged.
 - stage-harness-change-live's Implementations lines are bounded and labelled (unmeasured, stated condition); its relation to compare-like-windows already fits; its relation to select-changes-with-the-deployed-agent is queued by improving-the-harness/5 and stays exactly as queued. check-own-instructions-current's OpenShell line describes one implementation (unmeasured) and is kept.
-- Inventory: 14 bundle items = 2 ideas (2 drafted), 7 findings (0 drafted), 5 techniques (5 drafted); all 14 preread items read in full, plus the incoming close-the-production-loop.
+- Inventory: 14 bundle items = 2 ideas (2 drafted), 7 findings (0 drafted), 5 techniques (7 drafted); all 14 preread items read in full, plus the incoming close-the-production-loop and, on the reviewer's scope addition, the theme-cited decision-point-off-shadow-active and guard-metric-with-rollback, both attached to stage-harness-change-live as a second home and so outside the 14-item home bundle.
 
 ## Summary table
 | Slug | Kind | Record | Current words | Draft words | Display name after |
@@ -87,10 +103,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | canary-mode-lets-only-low-risk-effects-act | technique | no direct record | 37 | 37 | One supervisor's canary mode lets only lower-risk effects act |
 | shadow-single-turns-canary-sessions | technique | no direct record | 40 | 38 | For a multi-turn agent, shadow single-turn parts and test whole sessions by other suitable means |
 | dry-run-rule-over-history | technique | no direct record | 25 | 24 | A labelling rule can be replayed over history before it acts |
+| decision-point-off-shadow-active | technique | no direct record | 33 | 34 | One design runs each model decision point off, shadow or active |
+| guard-metric-with-rollback | technique | no direct record | 26 | 28 | One team rolled out with a guard metric watched beside the goal metric |
 
 ## Decision text and bundle impacts at the closeout
-- Item-based: none of the changed items is in an agreed decision bundle.
-- Citation refreshes: none; no other decision cites the old title.
+- Item-based: decision:evaluation/3 holds guard-metric-with-rollback; decision:harness-engineering/1 holds decision-point-off-shadow-active.
+- Citation refreshes: none; no other decision cites the old title. New item-based refreshes: evaluation/3, harness-engineering/1 (holding the two theme-cited techniques; their records unsigned, no proposal).
 - Overlap with the improving-the-harness/1 to /6 queues: close-the-production-loop, stage-harness-change-live. close-the-production-loop: /1 queues its statement, display name, io, five relation reasons, the capture-note replacement and a History line; this queue supersedes only /1's controls-follow-cost-level after-value, sequentially and explicitly (current value, /1's queued value, next value in the metadata entry), and adds the stage-harness-change-live relation, the shadow-note replacement and a History line applied after /1's. stage-harness-change-live: /5 queues its relation to select-changes-with-the-deployed-agent, unchanged here. Those queues stay byte-exact.
 - Earlier queues naming these items: close-the-production-loop in review/evaluation-8-idea-rewordings-2026-11-27.md; close-the-production-loop in review/evaluation-8-metadata-2026-11-27.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
-- Counts: /7 has 7 drafts and 7 metadata entries, one of them a sequential supersession of an improving-the-harness/1 field. Cumulative improving-the-harness queue after /7: 78 drafts (12 signed; /7: 0 signed, 7 direct), 54 metadata entries across 53 distinct fields (the superseding entry shares its field with /1's), two historical Notes replacements (/1 capture note, in the /1 drafts file; /7 level B shadow note, also a typed entry in the /7 metadata file), refreshes: eleven earlier.
+- Counts: /7 has 9 drafts and 7 metadata entries, one of them a sequential supersession of an improving-the-harness/1 field. Cumulative improving-the-harness queue after /7: 80 drafts (12 signed; /7: 0 signed, 9 direct), 54 metadata entries across 53 distinct fields (the superseding entry shares its field with /1's), two historical Notes replacements (/1 capture note, in the /1 drafts file; /7 level B shadow note, also a typed entry in the /7 metadata file), refreshes: eleven earlier plus evaluation/3, harness-engineering/1.
