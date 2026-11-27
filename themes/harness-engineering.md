@@ -1,6 +1,6 @@
 ---
 name: Harness engineering
-status: proposed
+status: agreed
 ---
 Choose code or a model per step by need; give answers software acts on a validated contract. Give a capable model task-shaped tools, controlled on every route, and the simplest adequate workflow. Choose models, effort and limits by task, within authorized bounds. Delegate for a contribution worth its cost, with clear ownership of each change. Supervise from outside the loop, never from silence. When work fails, recover by what happened and what remains valid, within limits and authority.
 
@@ -92,3 +92,4 @@ Ordered by expected value: the cost ranking above, weighed with where the projec
 - 2026-11-26: the supervision section's owner-notification sentence reframed under the owner's walkthrough answer on harness-engineering/9 (sources/owner/2026-11-26-walkthrough-harness-engineering-9-messages-and-notifications.md); the rest of that section is decision 10's, pending, and unchanged; status stays proposed until the theme closeout.
 - 2026-11-26: the supervision section's identity, configuration, setting and marker sentences and Changes when, the guard-recovery tension and the nana-pi and second-brain supervision grades (marked as prior assessments, not rechecked) reframed under the owner's walkthrough answer on harness-engineering/10 (sources/owner/2026-11-26-walkthrough-harness-engineering-10-supervision-and-effects.md); status stays proposed until the theme closeout.
 - 2026-11-26: the split-and-write section's successor sentence and the second-brain full-trace grade (marked as a prior assessment, not rechecked) reframed under the owner's walkthrough answer on harness-engineering/11 (sources/owner/2026-11-26-walkthrough-harness-engineering-11-handoffs-and-continuation.md); all eleven decisions are now owner-approved in chat; status stays proposed until the theme closeout.
+- 2026-11-26 p: signed off in the Atlas
