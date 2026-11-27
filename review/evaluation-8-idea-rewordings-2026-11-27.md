@@ -100,3 +100,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at dfe54897; review/codex-review/evaluation-8-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the 6 drafts above, with their display names, and the 8 typed metadata entries in review/evaluation-8-metadata-2026-11-27.json (including the canonical io-object repair of measure-oversight-in-deployment).
+- Signed: none. Direct edits with History (6): measure-oversight-in-deployment, measure-tool-benefit-not-perceived, deployed-labelling-pipeline, randomize-per-task-with-forecast-covariate, transcript-time-savings-upper-bound, llm-assist-no-gain-in-inspection.
+- Bundle refresh from evaluation/8: decision:map/1 (choose-the-work-mode relation reason only; statement unchanged). Cumulative evaluation queue: 108 drafts, 68 unique metadata fields and five bundle refreshes (context-engineering/4, agent-memory/1, agent-memory/3, harness-engineering/6, map/1).
