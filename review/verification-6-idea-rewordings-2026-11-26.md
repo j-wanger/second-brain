@@ -32,3 +32,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - decision:agent-boundaries/4: block-only-high-risk-actions
 - decision:context-engineering/3: instruction-fights-the-weights
 Each listed agreed bundle includes an idea whose revision these candidates would change; re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 066bd15c; review/codex-review/verification-6-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the two drafts above (37 and 35 words) and the four metadata entries in review/verification-6-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct record intact until then): enforce-advice-at-action-points. Unsigned (direct edit with History at the closeout): advise-not-gate-quality-checks.
+- Bundle refreshes at the closeout: decision:agent-boundaries/4 and decision:context-engineering/3 from verification/6; eight queued in total with map/1, map/2, agent-boundaries/5, agent-memory/5, harness-engineering/4 and harness-engineering/8.
