@@ -9,10 +9,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## flaky-results-mislead-agents (unsigned; no direct record, not covered by any agreed bundle)
-- Conflict: its statement says show the agent only results the check stands behind; verification/7 keeps labelled uncertain results usable for diagnosis, records mixed outcomes, and forbids silently hiding flaky behaviour.
+- Conflict: its statement says show the agent only results the check stands behind, and its name claims an unmeasured comparison with people; verification/7 keeps labelled uncertain results usable for diagnosis, records mixed outcomes with what changed, treats flaky behaviour as a possible real bug, and says a passing retry does not prove an edit fixed it.
 - Current (40 words): "Applied to a flaky check: the agent treats each result as signal, so it may credit an unrelated edit, revert a correct one, or learn that rerunning until green is a fix. Show it only results the check stands behind."
-- Draft (37 words): "Applied to a flaky check: in the settings studied, the agent treated each result as signal, crediting unrelated edits or learning that rerunning is a fix. Label uncertain results and record mixed outcomes rather than hiding them."
-- Display name: kept.
+- Draft (39 words): "Applied to a flaky check: label inconsistent results with their history and investigate them, since flakiness can reveal a real source bug. A later passing rerun does not prove an edit fixed it or that the failure was harmless."
+- Display name: "Label and investigate flaky check results" (slug kept; current "A flaky check misleads an agent more than a person").
 - Path: direct edit with History at the theme closeout.
 
 ## refine-to-green-overfits (signed 2026-11-16T21:23:09.691Z)
@@ -23,9 +23,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## self-correction-needs-external-signal (signed 2026-11-16T03:46:21.946Z)
-- Conflict: its statement says that without an outside check the agent gets worse, a universal claim; verification/7 bars promoting an untested explanation or apparent success into verified knowledge while keeping labelled findings, consistent with a bounded form of the claim.
+- Conflict: its statement makes an outside check decide what the agent learns from and says that without one it gets worse, a universal mechanism; verification/7 grounds claimed verified improvements in checked evidence, keeps useful failed attempts and partial findings with their status, and keeps the required independent acceptance.
 - Current (39 words): "When an agent revises or learns from its own runs, the outside check (tests, environment result) also picks what it learns from. Without one it gets worse: it cannot tell when to stop, and wrong success labels poison lessons."
-- Draft (35 words): "When an agent revises or learns from its own runs, an outside check also decides what it learns from. Without one it may not tell when to stop, and wrong success labels can poison lessons."
+- Draft (32 words): "When an agent revises or learns from its own runs, ground any claimed verified improvement in checked evidence. Keep useful failures and hypotheses labelled with their status; required independent acceptance still applies."
 - Display name: kept.
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
@@ -54,7 +54,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 |---|---|---|---|
 | revise-self-tests-or-code | relation why (to checker-sees-intent-not-code) | tests revised beside the code drift into agreement with it, so they still miss what the code misses | tests revised beside the code can drift into agreement with it and then miss what the code misses |
 | green-steps-or-the-agent-cheats | relation why (to abstain-when-unsupported) | this one gives it a path of passing steps | this one gives it a workable path of checkable steps |
-| verbal-reflection-on-failure | relation why (to self-correction-needs-external-signal) | reflection only helps when paired with a test signal | reflection is more reliable when paired with a test signal or executed evidence |
+| verbal-reflection-on-failure | relation why (to self-correction-needs-external-signal) | reflection only helps when paired with a test signal | checked feedback can ground a diagnosis, but a written reflection is not proof of its cause |
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these ideas.
