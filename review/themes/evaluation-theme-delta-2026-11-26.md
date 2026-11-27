@@ -1,15 +1,15 @@
 # Evaluation theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (owner answer "Yes" on evaluation/1), for the opening's measuring sentence, the cases-and-checks section's heading, Default, Why and Changes when, the failure-reading cost line, trial 3 and two project grades (marked as prior assessments against the earlier text, not rechecked); sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md (owner answer "Yes" on evaluation/2, applied 2026-11-27), for the what-to-score Default's per-group reporting, the difficulty tension and one cases-and-checks phrase shortened to fit the cap without change of meaning. The reviewer's working-draft findings are applied. Compared with themes/evaluation.md at da0191ad; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:evaluation is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (owner answer "Yes" on evaluation/1), for the opening's measuring sentence, the cases-and-checks section's heading, Default, Why and Changes when, the failure-reading cost line, trial 3 and two project grades (marked as prior assessments against the earlier text, not rechecked); sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md (owner answer "Yes" on evaluation/2, applied 2026-11-27), for the per-group reporting (now carried into the evaluation/3 what-to-score Default), the difficulty tension and one cases-and-checks phrase shortened to fit the cap without change of meaning; sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md (owner answer "Yes" on evaluation/3, applied 2026-11-27), for the opening's scoring sentence, the what-to-score Default, Why and Changes when, the what-to-score cost line, the lost-requirements tension moved from that Default, the bounded process-score tension and a note on prior project grades. The reviewer's working-draft findings are applied. Compared with themes/evaluation.md at da0191ad; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:evaluation is unchanged and no live acceptance is created.
 
-## Changes (8 blocks)
+## Changes (10 blocks)
 - Before:
 
       A score is a claim to check against the decision it carries. Read failed runs before building evaluators. Fix the answers before the run, out of the agent's reach, and test as broadly as the claim. Score what the system must do, per class, at the end of the run, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit a gain by adding parts one at a time.
 
   After:
 
-      A score is a claim to check against the decision it carries. Build cases from requirements and read failures. Fix the answers before the run, out of the agent's reach, and test as broadly as the claim. Score what the system must do, per class, at the end of the run, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit a gain by adding parts one at a time.
+      A score is a claim to check against the decision it carries. Build cases from requirements and read failures. Fix the answers before the run, out of the agent's reach, and test as broadly as the claim. Score what the system must deliver and preserve, where it matters, with spread and cost beside it. Trust no number the grading code and run record have not earned. Credit a gain by adding parts one at a time.
 
 - Before:
 
@@ -28,10 +28,14 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 - Before:
 
       **Default:** Headline first: what the system must do, with what it must not do as a guard [[obligations-before-prohibitions]], reported per question or task class, never one weighted composite [[no-weighted-composite-score]]. In a multi-turn run, judge what holds at the end [[score-final-state]], on the output the agent gives in real use, not a pick among offered options [[open-output-over-multiple-choice]]. Write down each score's definition: what is counted, unit, denominator, match rule, tool and version [[state-the-score-definition]]. Then add the diagnostics: check each demand given to the agent, not only whether the task passed [[score-each-demand]], since success can hide lost requirements [[compaction-loss-hidden-by-success]] (but see [[violations-flat-across-turns]]), and count correction rounds, not only the final pass [[count-feedback-rounds]]. Add, by system shape: grade a streaming decision as it stood then [[score-decisions-as-made]]; score memory at several points as facts are added, changed and aged out [[evaluate-memory-over-time]]; track code structure with a deterministic measure beside the pass rate [[passing-code-still-erodes]] [[agent-code-more-verbose-and-eroded]].
+      **Why:** A do-nothing agent scored points on one benchmark, because impossible tasks passed on unchanged state [[do-nothing-agent-scored-38]], and an average hides a change that helps one class and hurts another [[aggregate-hides-opposite-type-effects]].
+      **Changes when:** one label dominates. A raw rate then misleads; print the trivial answer's score beside every rate [[trivial-baseline-beside-skewed-scores]].
 
   After:
 
-      **Default:** Headline first: what the system must do, with what it must not do as a guard [[obligations-before-prohibitions]], reported per question, task class or needed task group, never one weighted composite [[no-weighted-composite-score]]. In a multi-turn run, judge what holds at the end [[score-final-state]], on the output the agent gives in real use, not a pick among offered options [[open-output-over-multiple-choice]]. Write down each score's definition: what is counted, unit, denominator, match rule, tool and version [[state-the-score-definition]]. Then add the diagnostics: check each demand given to the agent, not only whether the task passed [[score-each-demand]], since success can hide lost requirements [[compaction-loss-hidden-by-success]] (but see [[violations-flat-across-turns]]), and count correction rounds, not only the final pass [[count-feedback-rounds]]. Add, by system shape: grade a streaming decision as it stood then [[score-decisions-as-made]]; score memory at several points as facts are added, changed and aged out [[evaluate-memory-over-time]]; track code structure with a deterministic measure beside the pass rate [[passing-code-still-erodes]] [[agent-code-more-verbose-and-eroded]].
+      **Default:** Measure what the system must accomplish, preserve or avoid; safety and permission requirements stay binding, a warranted refusal or no action can succeed, and empty work earns no credit where work was required [[obligations-before-prohibitions]]. Score the output real use produces; options, hints or isolated steps show only scoped or discrete-decision success [[open-output-over-multiple-choice]]. Judge the delivered result, keeping relevant intermediate obligations, regressions and harms, not ordinary revision [[score-final-state]]; grade streaming decisions on what was known then [[score-decisions-as-made]]; test the memory stages relevant to the claim [[evaluate-memory-over-time]]. Define each score and how partial, skipped and missing results count [[state-the-score-definition]]. Report groups, requirements or dimensions apart where a total hides a weakness; a justified, visible weighted score can help [[no-weighted-composite-score]]. Choose diagnostics for the decisions they inform: each demand [[score-each-demand]], correction rounds, failed work kept [[count-feedback-rounds]], and code structure as a validated proxy [[passing-code-still-erodes]] [[agent-code-more-verbose-and-eroded]].
+      **Why:** On one benchmark a do-nothing agent scored points because impossible tasks passed on unchanged state [[do-nothing-agent-scored-38]], and in one study an average hid a change that helped one question type and hurt another [[aggregate-hides-opposite-type-effects]].
+      **Changes when:** one label dominates. A raw rate then misleads; show a suitable trivial baseline and the consequential misses and false alarms [[trivial-baseline-beside-skewed-scores]].
 
 - Before:
 
@@ -43,11 +47,27 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
 - Before:
 
+      6. **What to score.** Costly when a composite or a prohibition-only headline hides harm, but visible once per-class obligations are printed [[aggregate-hides-opposite-type-effects]].
+
+  After:
+
+      6. **What to score.** Costly when a total or a prohibition-only measure hides harm or a broken requirement, but visible once the relevant groups and obligations are shown [[aggregate-hides-opposite-type-effects]].
+
+- Before:
+
       3. **First-step labelling reliability.** Two independent labellers on the same failed traces, split by trace length, against a hypothesis-led rerun [[counterfactual-rerun-attribution]]. Low agreement on long traces would make the step label a short-trace default. Settles [[label-first-unrecoverable-step]] and fills the labelling-protocol gap [[measure-labeller-agreement]].
 
   After:
 
       3. **Diagnosis reliability.** On failed traces split by length, compare diagnoses with credible expected explanations, allowing several, disputed or unknown causes, with a controlled rerun where practical [[counterfactual-rerun-attribution]]. Poor long-trace reliability would limit consequential reliance on those labels, call for better evidence or keep them marked uncertain. Tests [[label-first-unrecoverable-step]] and the labelling-protocol gap [[measure-labeller-agreement]].
+
+- Before:
+
+      - Log-based process scores largely echo outcomes [[process-ranking-echoed-outcome]] and a judge excused retry loops [[judge-excused-retry-loops]]; [[score-process-from-the-log]] stays a diagnostic.
+
+  After:
+
+      - In one study, log-based process rankings largely echoed outcome rankings [[process-ranking-echoed-outcome]], and a judge excused retry loops [[judge-excused-retry-loops]]; [[score-process-from-the-log]] is a diagnostic unless a process requirement is part of the intended result.
 
 - Before:
 
@@ -57,6 +77,7 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
       - Whether harness cues change behaviour enough to matter is unmeasured [[minimize-eval-to-production-gap]].
       - Difficulty is assessed per task, agent and conditions: author labels and human time are provisional as agent difficulty until checked against outcomes, though human time still measures human effort [[check-difficulty-labels-against-outcomes]] [[human-time-is-a-chosen-difficulty-scale]], size proxies behave differently by setting [[understanding-not-editing-limits-agents]], and no universal decline with dependent steps is established [[success-decays-with-horizon]]; capped, refused and early failures stay visible as outcomes and show inherent difficulty only with supporting evidence [[task-hardness-by-spent-budget]], and tasks stay comparable for the question [[keep-eval-tasks-comparable-in-size]].
+      - Whether task success hides lost requirements is mixed: it did after compaction [[compaction-loss-hidden-by-success]], but see [[violations-flat-across-turns]].
 
 - Before:
 
@@ -64,7 +85,7 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
 
   After:
 
-      **second-brain.** `measure` meets [[no-weighted-composite-score]]. It is partial on [[obligations-before-prohibitions]] (none lines unjudged, recall unmeasured), [[small-gaps-need-intervals]] (no interval printed on any rate), [[cost-beside-accuracy]] (tokens recorded, not beside verdicts), [[record-harness-version]] (hashes recorded, batches not compared by version) and [[evaluate-memory-over-time]] (older decisions never re-judged). `planted-tests` meets [[small-n-needs-exact-intervals]], [[trivial-baseline-beside-skewed-scores]], [[plant-a-fault-to-run-the-recovery-path]] and [[planted-ground-truth]] (one labeller, one round, scoring rule written after the run); it is partial on [[holdout-matches-the-claim]]: no plant runs the whole current pipeline. `preregistered-batches` meets [[record-harness-version]] and is partial on [[preregister-runs-keep-failures]] (an unlisted logged source is not caught; open overwrites a manifest) and [[fork-state-per-stage]] (cross-lane merges stop one batch being reverted alone). `batch-verifier` met [[separate-retrieval-from-use]] (a prior assessment against the earlier text, not rechecked); `process-audits` met [[error-analysis-before-evaluators]] (a prior assessment against the earlier text, not rechecked) but has a gap on [[compare-like-windows]]; `concept-atlas` meets [[score-final-state]]. `workflow-gates` is partial on [[no-weighted-composite-score]] (its stop rule pools wrong and missed); `govcheck` is partial on [[label-independent-of-compared-systems]] (its required set comes from stale features by the same orchestrator).
+      **second-brain.** `measure` meets [[no-weighted-composite-score]]. It is partial on [[obligations-before-prohibitions]] (none lines unjudged, recall unmeasured), [[small-gaps-need-intervals]] (no interval printed on any rate), [[cost-beside-accuracy]] (tokens recorded, not beside verdicts), [[record-harness-version]] (hashes recorded, batches not compared by version) and [[evaluate-memory-over-time]] (older decisions never re-judged). `planted-tests` meets [[small-n-needs-exact-intervals]], [[trivial-baseline-beside-skewed-scores]], [[plant-a-fault-to-run-the-recovery-path]] and [[planted-ground-truth]] (one labeller, one round, scoring rule written after the run); it is partial on [[holdout-matches-the-claim]]: no plant runs the whole current pipeline. `preregistered-batches` meets [[record-harness-version]] and is partial on [[preregister-runs-keep-failures]] (an unlisted logged source is not caught; open overwrites a manifest) and [[fork-state-per-stage]] (cross-lane merges stop one batch being reverted alone). `batch-verifier` met [[separate-retrieval-from-use]] (a prior assessment against the earlier text, not rechecked); `process-audits` met [[error-analysis-before-evaluators]] (a prior assessment against the earlier text, not rechecked) but has a gap on [[compare-like-windows]]; `concept-atlas` meets [[score-final-state]]. `workflow-gates` is partial on [[no-weighted-composite-score]] (its stop rule pools wrong and missed); `govcheck` is partial on [[label-independent-of-compared-systems]] (its required set comes from stale features by the same orchestrator). Grades on ideas evaluation/3 revised are prior assessments against their earlier texts, not rechecked.
 
 - Before:
 
@@ -75,3 +96,4 @@ Source: sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md (o
       - 2026-11-18 p: signed off in the Atlas
       - 2026-11-26: opening's measuring sentence, the cases-and-checks section (renamed from what to read before measuring), the failure-reading cost line, trial 3, the fallout claim's scope and two prior project grades aligned with evaluation/1 per owner walkthrough (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
       - 2026-11-27: the what-to-score Default's per-group reporting where needed, one cases-and-checks phrase shortened to fit the cap, and a difficulty tension aligned with evaluation/2 per owner walkthrough (sources/owner/2026-11-26-walkthrough-evaluation-2-task-difficulty.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
+      - 2026-11-27: the opening's scoring sentence, the what-to-score section (its per-group reporting from evaluation/2 carried into the new Default), the what-to-score cost line, a tension holding the lost-requirements evidence moved from that Default, the process-score tension bounded to its study, and a note on prior project grades aligned with evaluation/3 per owner walkthrough (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md, "Yes"); the agreed theme record is unchanged until the evaluation theme closeout.
