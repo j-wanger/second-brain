@@ -46,7 +46,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## verification-threshold-no-sft-difference (evidence; no direct record; evidence/verification-threshold-no-sft-difference.md)
 - Conflict: its statement reads a non-significant result as no difference; the preread limits treat p = .066 at limited SFT scale as non-rejection, not shown equality or acceptance safety.
 - Current (31 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 gave no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); unverified first-rollout trajectories did about as well."
-- Draft (38 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 showed no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples), nor did unverified first-rollout trajectories; this non-detection at limited scale does not establish equivalence."
+- Draft (33 words): "Training on data filtered at patch-recall thresholds 0, 0.25, 0.75 and 1 showed no significant difference (Kruskal-Wallis p = .066, up to 7,400 samples); this non-detection at limited scale does not establish equivalence."
 - Display name: "No significant difference detected across patch-agreement filter thresholds, at limited scale" (slug kept; current "Fine-tuning data filtered at any patch-agreement threshold trained equally well")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -64,9 +64,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: unchanged ("On one extraction benchmark subset with gpt-4.1, prompt optimization matched fine-tuning cheaper, and both together scored 2.7% over fine-tuning alone")
 - Path: direct statement edit with History at the theme closeout.
 
+## unverified-trajectories-still-teach (evidence; no direct record; evidence/unverified-trajectories-still-teach.md, active; the dropped concepts/ archive is untouched)
+- Conflict: its statement says unchecked trajectories "taught about as well" without a non-equivalence or acceptance limit; the local SERA notes report observed similarity at small scale, and improving-the-harness/2 keeps unverified examples' limitations explicit and independent acceptance evidence unweakened. Same evidence limit as the threshold finding; not new policy.
+- Current (39 words): "For a coding agent's fine-tuning data, trajectories kept with no check taught about as well as ones kept only when a second rollout reproduced the patch (self-agreement, not tested correctness), at small scale. Scorers that grade may differ (inferred)."
+- Draft (36 words): "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. That is neither equivalence nor acceptance evidence."
+- Display name: "Unchecked trajectories trained similarly at small scale (not equivalence)" (slug kept; current "Unverified agent trajectories can still teach a fine-tuned model")
+- Path: direct statement edit with History at the theme closeout.
+
 ## Checked and left unchanged (bounded observations or optional techniques)
 - finetune-on-agent-trajectories and optimize-scaffold-and-weights-together: statements already bounded (gains per scaffold; the joint gain does not show which lever earned it); only their relation reasons to improve-scaffold-before-weights are queued.
-- Findings stated with their settings: bootstrapped-trace-finetune-66-to-87 (informal run), combined-env-datasets-mostly-gained (runs not stated), fast-slow-training-sample-efficient, few-hundred-trajectories-lifted-32b-agent (one fork of one scaffold), filtered-training-tasks-raised-resolve, mixed-agent-data-beat-in-domain, prompts-plus-weights-beat-each-small-models, scaffold-self-improvement-varies-by-task (active evidence), self-improving-agent-below-base-on-reasoning, soft-verified-repo-specialization, synthetic-task-trajectories-lifted-32b (authors' claim), trajectory-format-churned, unverified-trajectories-still-teach (active evidence; already self-agreement, small scale).
+- Findings stated with their settings: bootstrapped-trace-finetune-66-to-87 (informal run), combined-env-datasets-mostly-gained (runs not stated), fast-slow-training-sample-efficient, few-hundred-trajectories-lifted-32b-agent (one fork of one scaffold), filtered-training-tasks-raised-resolve, mixed-agent-data-beat-in-domain, prompts-plus-weights-beat-each-small-models, scaffold-self-improvement-varies-by-task (active evidence), self-improving-agent-below-base-on-reasoning, soft-verified-repo-specialization, synthetic-task-trajectories-lifted-32b (authors' claim), trajectory-format-churned.
 - Techniques describing one implementation, optional under the decision: blank-old-axtrees-to-fit-training-limit (conditional on its stated limit, with a trim notice), condenser-sft-by-replaying-trigger, escape-call-markup-outside-call-role, tag-trajectories-with-resolved-flag (keeps failures with status), vague-bug-prompt-from-call-graph (states no bug is planted).
 - Incoming: self-correction-needs-external-signal's relation to finetune-on-agent-trajectories is bounded (small scale) and unchanged.
 
@@ -79,9 +86,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | training-trajectory-quality-filter | technique | no direct record | 28 | 38 | unchanged |
 | synthesize-missing-step-thoughts | technique | no direct record | 32 | 37 | Generate labelled teaching explanations for tool-call steps that lack reasoning |
 | two-rollout-patch-recall | technique | no direct record | 38 | 38 | Keep a task on patch-line recall in a fresh second rollout (not a correctness check) |
-| verification-threshold-no-sft-difference | evidence | no direct record | 31 | 38 | No significant difference detected across patch-agreement filter thresholds, at limited scale |
+| verification-threshold-no-sft-difference | evidence | no direct record | 31 | 33 | No significant difference detected across patch-agreement filter thresholds, at limited scale |
 | render-missing-apis-as-code-calls | technique | no direct record | 40 | 37 | unchanged |
 | gepa-matched-sft-cheaper-combo-higher | evidence | no direct record | 33 | 35 | unchanged |
+| unverified-trajectories-still-teach | evidence | no direct record | 39 | 36 | Unchecked trajectories trained similarly at small scale (not equivalence) |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: none of the changed items is in an agreed decision bundle (improving-the-harness/2 is not yet recorded); no refresh from item edits..
