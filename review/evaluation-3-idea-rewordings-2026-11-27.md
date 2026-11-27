@@ -25,8 +25,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## score-final-state (principle; signed 2026-11-16T05:57:25.874Z)
 - Conflict: its statement judges only what holds at the end; evaluation/3 checks the final deliverable and also retains relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase, while ordinary internal revision is not automatically a failure.
 - Current (27 words): "In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken."
-- Draft (36 words): "In a multi-turn run, judge what holds in the delivered result: an earlier pass does not show the delivered version works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase."
-- Display name: "Score the delivered state and keep what broke on the way" (slug kept; current "Score the final state, not the best turn").
+- Draft (39 words): "In a multi-turn run, judge what holds in the delivered result; an earlier pass does not show it works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase; ordinary revision is not failure."
+- Display name: "Score the delivered state and keep intermediate harms" (slug kept; current "Score the final state, not the best turn").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
 ## score-decisions-as-made (principle; signed 2026-11-16T05:57:19.383Z)
@@ -46,7 +46,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## passing-code-still-erodes (principle; signed 2026-11-16T20:54:55.600Z)
 - Conflict: its statement requires a deterministic structure measure beside the pass rate; evaluation/3 treats code shape as a proxy to validate with its limits visible, requires no fixed code-quality formula, and evaluates maintainability as a requirement when it is part of the intended result.
 - Current (29 words): "Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate."
-- Draft (36 words): "Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, track structure beside the pass rate with a validated measure whose proxy limits stay visible."
+- Draft (34 words): "Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, assess it suitably; structure measures are optional proxies, validated and with limits visible."
 - Display name: unchanged ("Passing code can still erode").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -55,6 +55,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Current (29 words): "When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate."
 - Draft (31 words): "When one label dominates, a classifier can score high accuracy or F1 by always giving it. Show a suitable trivial baseline and the consequential misses and false alarms beside such rates."
 - Display name: "Show a trivial baseline and the misses beside skewed scores" (slug kept; current "Show the trivial baseline beside a score on skewed data").
+- Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
+
+## evaluate-memory-over-time (principle; signed 2026-11-16T05:58:20.412Z)
+- Conflict: its statement says memory must be scored at several points, not in one snapshot, and that a single scored run cannot show several failures; evaluation/3 tests the lifecycle stages relevant to the claim, including existing records and changed facts, and allows a limited case claimed only for itself.
+- Current (36 words): "Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale."
+- Draft (38 words): "Test the memory lifecycle stages relevant to the claim, such as adding, retrieving, updating and retiring knowledge, including existing records and changed facts. A single case, such as one new fact carried across sessions, shows only that case."
+- Display name: "Test the memory stages a claim relies on" (slug kept; current "Test memory over time, not once").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
 ## pass-rate-hides-code-efficiency (principle; no direct record)
@@ -68,7 +75,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement assigns each defect to exactly one rubric dimension; evaluation/3 avoids duplicated penalties and treating correlated evidence as independent, but lets one defect legitimately affect several dimensions, with those effects explained.
 - Current (23 words): "When a rubric scores several dimensions, assign each kind of defect to exactly one of them, so one flaw is not penalised twice."
 - Draft (33 words): "When a rubric scores several dimensions, avoid duplicating the same penalty or treating correlated evidence as independent. One defect may legitimately affect several dimensions; explain those effects rather than forcing it into one."
-- Display name: "Avoid counting one defect twice across rubric dimensions" (slug kept; current "A rubric penalises each defect in one dimension only").
+- Display name: "Avoid duplicating one defect's penalty across rubric dimensions" (slug kept; current "A rubric penalises each defect in one dimension only").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## score-decisions-with-probabilities (pattern; no direct record)
@@ -98,20 +105,22 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | obligations-before-prohibitions | principle | signed 2026-11-16T05:57:35.143Z | 32 | 38 | Doing nothing must not pass when useful work was required |
 | no-weighted-composite-score | principle | signed 2026-11-16T05:57:30.634Z | 29 | 38 | Show the parts a combined score would hide |
 | open-output-over-multiple-choice | principle | signed 2026-11-16T05:57:39.820Z | 31 | 36 | Score the output form real use has |
-| score-final-state | principle | signed 2026-11-16T05:57:25.874Z | 27 | 36 | Score the delivered state and keep what broke on the way |
+| score-final-state | principle | signed 2026-11-16T05:57:25.874Z | 27 | 39 | Score the delivered state and keep intermediate harms |
 | score-decisions-as-made | principle | signed 2026-11-16T05:57:19.383Z | 39 | 37 | unchanged |
 | count-feedback-rounds | principle | signed 2026-11-16T05:57:47.525Z | 27 | 36 | Count feedback rounds where effort matters |
-| passing-code-still-erodes | principle | signed 2026-11-16T20:54:55.600Z | 29 | 36 | unchanged |
+| passing-code-still-erodes | principle | signed 2026-11-16T20:54:55.600Z | 29 | 34 | unchanged |
 | trivial-baseline-beside-skewed-scores | principle | signed 2026-11-16T21:07:49.858Z | 29 | 31 | Show a trivial baseline and the misses beside skewed scores |
+| evaluate-memory-over-time | principle | signed 2026-11-16T05:58:20.412Z | 36 | 38 | Test the memory stages a claim relies on |
 | pass-rate-hides-code-efficiency | principle | no direct record | 26 | 38 | unchanged |
-| penalise-each-defect-once | principle | no direct record | 23 | 33 | Avoid counting one defect twice across rubric dimensions |
+| penalise-each-defect-once | principle | no direct record | 23 | 33 | Avoid duplicating one defect's penalty across rubric dimensions |
 | score-decisions-with-probabilities | pattern | no direct record | 36 | 34 | unchanged |
 | score-process-from-the-log | principle | no direct record | 39 | 39 | Read how an agent worked from its log, beside the outcome |
 | state-the-score-definition | principle | no direct record | 35 | 35 | unchanged |
 
 ## Scope and reconciliation
 - Scope: evaluation/3's bundle holds 315 items; the reviewer's preread targeted 79 (all 15 ideas, including the loose score-decisions-with-probabilities, 38 findings and 26 techniques). This inventory read all 15 idea statements, their frontmatter and relations and every incoming relation with reason text; the other 236 items were not read for it.
-- Not drafted (compatible): evaluate-memory-over-time (its several-points test is consistent with testing adding, retrieving, updating and retiring) and score-each-demand (signed; scoring each stated demand is consistent).
+- Not drafted (compatible): score-each-demand (signed; scoring each stated demand is consistent).
+- freeze-memory-before-scoring is homed in evaluation/4 (pending); only its relation text toward score-decisions-as-made is queued here, for consistency with evaluation/3; its statement and evaluation/4's policy are untouched.
 - Overlap with earlier queues: no slug and field here appears in the evaluation/1 or evaluation/2 drafts or metadata; those files are unchanged. evaluation/1 queues error-analysis-before-evaluators' relation to deterministic-baseline-first; this queue changes only passing-code-still-erodes' own relation to it, a separate field, and both now say code where it meets the need.
 - Theme overlap: evaluation/2's per-group reporting in the what-to-score Default is carried into the rewritten Default ("Report groups, requirements or dimensions apart where a total hides a weakness"), not dropped.
 - Incoming relations: none conflicts except as covered above; required-set-from-pinned-source (reworded record) and measure-checker-on-a-panel (READ record) toward obligations-before-prohibitions are unchanged.
@@ -139,8 +148,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "score-final-state",
-  "draft": "In a multi-turn run, judge what holds in the delivered result: an earlier pass does not show the delivered version works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase.",
-  "display_name": "Score the delivered state and keep what broke on the way"
+  "draft": "In a multi-turn run, judge what holds in the delivered result; an earlier pass does not show it works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase; ordinary revision is not failure.",
+  "display_name": "Score the delivered state and keep intermediate harms"
  },
  {
   "slug": "score-decisions-as-made",
@@ -154,13 +163,18 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "passing-code-still-erodes",
-  "draft": "Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, track structure beside the pass rate with a validated measure whose proxy limits stay visible.",
+  "draft": "Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, assess it suitably; structure measures are optional proxies, validated and with limits visible.",
   "display_name": null
  },
  {
   "slug": "trivial-baseline-beside-skewed-scores",
   "draft": "When one label dominates, a classifier can score high accuracy or F1 by always giving it. Show a suitable trivial baseline and the consequential misses and false alarms beside such rates.",
   "display_name": "Show a trivial baseline and the misses beside skewed scores"
+ },
+ {
+  "slug": "evaluate-memory-over-time",
+  "draft": "Test the memory lifecycle stages relevant to the claim, such as adding, retrieving, updating and retiring knowledge, including existing records and changed facts. A single case, such as one new fact carried across sessions, shows only that case.",
+  "display_name": "Test the memory stages a claim relies on"
  },
  {
   "slug": "pass-rate-hides-code-efficiency",
@@ -170,7 +184,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  {
   "slug": "penalise-each-defect-once",
   "draft": "When a rubric scores several dimensions, avoid duplicating the same penalty or treating correlated evidence as independent. One defect may legitimately affect several dimensions; explain those effects rather than forcing it into one.",
-  "display_name": "Avoid counting one defect twice across rubric dimensions"
+  "display_name": "Avoid duplicating one defect's penalty across rubric dimensions"
  },
  {
   "slug": "score-decisions-with-probabilities",
