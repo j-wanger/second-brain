@@ -18,7 +18,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## refine-to-green-overfits (signed 2026-11-16T21:23:09.691Z)
 - Conflict: its statement says judge the result on tests the loop never saw; verification/7 keeps acceptance broader than the repair target (review, regression suite, properties, fresh cases or held-out tests), with hidden tests not mandatory for every task.
 - Current (39 words): "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden acceptance or regression tests. Judge the result on tests the loop never saw."
-- Draft (37 words): "Applied to the stop rule: a loop that revises work until a given test passes fits that test, and many of its new passes fail hidden or regression tests. Accept on evidence broader than the repair target."
+- Draft (37 words): "Applied to the stop rule: a loop that revises work until a given test passes can fit that test while missing requirements or regressions. Accept on the intended outcome, beyond the repair target, with the required independence."
 - Display name: kept.
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
@@ -45,7 +45,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 ## Compatible, unchanged
 - own-unchecked-output-compounds (signed; "can carry" errors, cut by an outside check in a controlled test; its statement unchanged, only two relation reasons are candidates below) and the loose verbal-reflection-on-failure (signed; its statement keeps the diagnosis only if it beats the raw log alone, which fits verification/7's optional diagnosis) stay unchanged; only verbal-reflection-on-failure's relation reason is a metadata candidate below.
-- The other relations of these ideas and the incoming relations from count-feedback-rounds, debug-from-runtime-facts, enforce-advice-at-action-points, freeze-accepted-stages, pair-guides-with-sensors, few-visible-examples-for-builders, judge-on-executed-outputs, practice-on-self-made-tasks, search-from-an-archive and success-decays-with-horizon are descriptive and compatible; keep-detectors-out-of-the-objective's relation is descriptive and its own policy stays pending, not adopted here.
+- The other relations of these ideas and the incoming relations from count-feedback-rounds, debug-from-runtime-facts, enforce-advice-at-action-points, freeze-accepted-stages, pair-guides-with-sensors, few-visible-examples-for-builders, judge-on-executed-outputs, practice-on-self-made-tasks, search-from-an-archive and success-decays-with-horizon are descriptive and compatible; keep-detectors-out-of-the-objective's own relation is descriptive and its policy stays pending, not adopted here (refine-to-green-overfits' relation to it is a clarification candidate only).
 - Excluded as archival records, not rewritten: reflect-only-on-fixable-failures and unverified-trajectories-still-teach (status dropped), each with a relation to self-correction-needs-external-signal.
 - No idea-and-field pair here duplicates the verification/1 to /6 inventories.
 
@@ -58,6 +58,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | verbal-reflection-on-failure | relation why (to self-correction-needs-external-signal) | reflection only helps when paired with a test signal | checked feedback can ground a diagnosis, but a written reflection is not proof of its cause |
 | own-unchecked-output-compounds | relation why (to build-on-what-the-workspace-holds) | explains why that idea limits reuse of the agent's own work to work already verified | explains why earlier work keeps its status and is checked as the next use requires, rather than assumed correct |
 | own-unchecked-output-compounds | relation why (to derive-from-raw-not-prior-summaries) | a model conditioning on its own earlier output compounds its errors | a model conditioning on its own earlier output can compound its errors |
+| refine-to-green-overfits | relation why (to keep-detectors-out-of-the-objective) | a check that is optimized against stops measuring what it was built for | a check that is optimized against can stop measuring what it was built for |
 
 ## Bundle refreshes at the closeout
-- None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to five entries).
+- None: no agreed decision bundle includes these ideas (rechecked after the inventory grew to six entries).
