@@ -11,7 +11,7 @@ Content applied from the reviewer's combined manifest review/codex-review/improv
 ## Deferred to phase A acceptance (not applied now)
 - The 13 signed statements: fix-the-class-at-a-shared-point, localize-the-edit-site, build-on-the-surviving-parent, search-from-an-archive, evolve-the-mutation-instructions, mutation-reads-the-population, search-memory-as-tested-factors, search-on-denser-proxy, regularize-search-moves, promote-loosely-select-at-the-end, rescore-earlier-tasks-after-evolving, keep-detectors-out-of-the-objective, scaffolding-expires-with-the-model. Each is filed as a rewording proposal (batch improving-the-harness-walkthrough-2026-11-27); the statement changes only when the owner accepts it in the Atlas and the pull applies it.
 - Their 13 display names, applied with History after the pull, as in the evaluation closeout.
-- keep-detectors-out-of-the-objective's first Implementations line replacement (policy note): with the current signed statement the counted body would be 259 of 250; the composed simulation assumed the accepted draft (247). It is applied after the pull, with the accepted statement.
+- keep-detectors-out-of-the-objective's first Implementations line replacement (policy note): with the current signed statement the counted body would be 259 of 250; the composed simulation assumed the accepted draft (249 per the root composed simulation; 247 was a miscount). It is applied after the pull, with the accepted statement.
 
 ## Unchanged
 - The agreement cache, all signed and READ records, the dropped concepts/ archives, all source lines other than the five typed replacements, the /1 to /8 queue files and all other themes and decisions.
