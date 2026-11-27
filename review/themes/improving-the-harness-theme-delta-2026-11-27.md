@@ -1,15 +1,15 @@
 # Improving the harness theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md (owner answer "Yes" on improving-the-harness/2), for the summary's scaffold-or-model clause, the supporting-system-or-model section's heading, Default, Why and Changes when (the credit-per-call rule left to a later decision), its cost line and the training tension. sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md (owner answer "Agreed" on improving-the-harness/3), for the candidate-generation section's heading, Default, Why and Changes when, and trial 4 (optional, scoped, no run authorized). sources/owner/2026-11-27-walkthrough-improving-the-harness-4-proposer-context.md (owner answer "Yes" on improving-the-harness/4), for the known-requirements sentence in the supporting-system-or-model section (no seed-rule requirement) and its positive rule (useful authorized criteria and feedback, withheld material kept out of every optimizer context path, roles and origin clear, labels neither authority nor enforcement); to fit the Strategy cap, that section's credit-per-call pointer was removed (the rule stays with a later decision) and two of its phrases were shortened without change of meaning. Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md (owner answer "Yes" on improving-the-harness/2), for the summary's scaffold-or-model clause, the supporting-system-or-model section's heading, Default, Why and Changes when (the credit-per-call rule left to a later decision), its cost line and the training tension. sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md (owner answer "Agreed" on improving-the-harness/3), for the candidate-generation section's heading, Default, Why and Changes when, and trial 4 (optional, scoped, no run authorized). sources/owner/2026-11-27-walkthrough-improving-the-harness-4-proposer-context.md (owner answer "Yes" on improving-the-harness/4), for the known-requirements sentence in the supporting-system-or-model section (no seed-rule requirement) and its positive rule (useful authorized criteria and feedback, withheld material kept out of every optimizer context path, roles and origin clear, labels neither authority nor enforcement); to fit the Strategy cap, that section's credit-per-call pointer was removed (the rule stays with a later decision) and two of its phrases were shortened without change of meaning. sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md (owner answer "Agreed" on improving-the-harness/5), for the summary's acceptance sentence, the scoring section's first two sentences, the exploration-and-acceptance section's Default (stepping stones, screen misses, proportionate acceptance, rechecks by reach and consequences, flat curve with valid stopping) and its Changes when, and the acceptance and parent-rule cost lines. Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
 
-## Changes (9 blocks)
+## Changes (13 blocks)
 - Before:
 
       Fix a recurring failure once, at the shared point every case passes through, and prefer reversible scaffold edits to weight edits. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
 
   After:
 
-      Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
+      Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Accept changes on evidence that fits the configuration and claim, honest about exposure and uncertainty, checking what they could break. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
 
 - Before:
 
@@ -41,6 +41,14 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
 - Before:
 
+      **Default:** Score a change with the agent that will run it: its model, prompt, history handling and decoding, not a stronger model, a replay or a judge [[select-changes-with-the-deployed-agent]]. When the strict metric is too sparse to reward small changes, search on a denser one and score the strict one only at the end [[search-on-denser-proxy]]. Keep any detector of misbehaviour out of the reward and out of selection, as an alarm checked against held-out ground truth [[keep-detectors-out-of-the-objective]]. Whether the score itself is valid is evaluation's rule.
+
+  After:
+
+      **Default:** Check a change on the configuration that will run it; other models, replays or judges help only where valid [[select-changes-with-the-deployed-agent]]. A denser valid proxy can guide search when the strict metric is too sparse, but acceptance checks the strict requirements [[search-on-denser-proxy]]. Keep any detector of misbehaviour out of the reward and out of selection, as an alarm checked against held-out ground truth [[keep-detectors-out-of-the-objective]]. Whether the score itself is valid is evaluation's rule.
+
+- Before:
+
       ### How the search proposes candidates
       **Default:** Under a small evaluation budget, have each new candidate rewrite the best one so far, not the original [[build-on-the-surviving-parent]]. Show the proposer outcomes from every evaluated variant, not only the parent; parent selection stays as it was [[mutation-reads-the-population]]. Keep search memory as named factors each candidate has or lacks, testing each factor's effect on score before steering by it [[search-memory-as-tested-factors]]. Size the budget to buy enough proposals for the selection set [[size-search-budget-in-proposals]].
       **Why:** Rewriting the seed throws away what the parent learned [[parent-inheritance-beat-seed-reset]], and a proposer that sees only the parent misses what other variants found [[population-evidence-beat-parent-only]].
@@ -55,11 +63,37 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
 - Before:
 
+      **Default:** Keep survival and acceptance apart. With several goals, such as quality and cost, promote a candidate that improves any goal within tolerance, and apply the deployment preference once, at the end [[promote-loosely-select-at-the-end]]. To accept, regulate the moves: few edits per candidate, no gain inside run-to-run noise, no added cost without gain [[regularize-search-moves]]. After each later stage, re-score every earlier task set [[rescore-earlier-tasks-after-evolving]]. Make safety text read-only to the optimizer [[freeze-safety-text]], though neighbouring text can still reverse a frozen rule [[neighbour-text-reversed-a-rule]] (agent boundaries owns what the optimizer may not edit). A flat curve is not convergence: track repairs, relapses and regressions before widening the search [[flat-curve-is-not-convergence]].
+
+  After:
+
+      **Default:** Keep exploration and acceptance apart: a candidate improving one goal may stay as a stepping stone, final requirements applying at acceptance [[promote-loosely-select-at-the-end]], and a screen's misses are checked by permitted means [[evaluate-some-of-what-the-filter-skips]]. Accept on proportionate evidence; regulating moves can limit overfitting [[regularize-search-moves]], but no single statistical gate is compulsory, non-detection is not equivalence and missing evidence is not a pass. Recheck relevant earlier capabilities and final combinations by reach and consequences; no average erases a mandatory failure [[rescore-earlier-tasks-after-evolving]]. Make safety text read-only to the optimizer [[freeze-safety-text]], though neighbouring text can still reverse a frozen rule [[neighbour-text-reversed-a-rule]] (agent boundaries owns what the optimizer may not edit). A flat curve is not convergence, though stopping for cost is valid [[flat-curve-is-not-convergence]].
+
+- Before:
+
+      **Changes when:** the target model is strong. Accepting every edit beat a fully gated baseline for the strongest target but rarely for a weak one [[accept-every-edit-beat-gate-strong-model]], so a looser performance gate is worth testing there; the finding does not touch frozen safety text.
+
+  After:
+
+      **Changes when:** the target model is strong. Accepting every edit beat a fully gated baseline for the strongest target but rarely for a weak one [[accept-every-edit-beat-gate-strong-model]], so a looser performance gate may suit there; it does not touch frozen safety text.
+
+- Before:
+
+      3. **Acceptance.** Noise adoptions and forgotten earlier tasks are silent regressions that stack round on round [[adoptions-on-flat-test-scores]] [[rescore-earlier-tasks-after-evolving]]. Hold the strict final score and re-scoring.
       4. **Scaffold or weights.** A weight edit is slow to undo and hides its credit [[improve-scaffold-before-weights]]; decide it deliberately.
 
   After:
 
+      3. **Acceptance.** Noise adoptions and forgotten earlier tasks are silent regressions that stack round on round [[adoptions-on-flat-test-scores]] [[rescore-earlier-tasks-after-evolving]]. Hold proportionate acceptance and relevant rechecks; missing evidence is not a pass.
       4. **Supporting system or model.** Training costs data, compute and upkeep up front, and both trained versions and interacting scaffold edits can be hard to attribute [[improve-scaffold-before-weights]]; record versions and decide on total cost.
+
+- Before:
+
+      6. **Parent rule, proposer inputs, budget.** Cheaper: a wrong rule mainly wastes compute, provided the strict acceptance above holds; without it, best-of-archive scores climb on noise [[best-of-archive-climbs-on-noise]].
+
+  After:
+
+      6. **Parent rule, proposer inputs, budget.** Cheaper: a wrong rule mainly wastes compute, provided the acceptance above holds; without it, best-of-archive scores climb on noise [[best-of-archive-climbs-on-noise]].
 
 - Before:
 
@@ -98,3 +132,4 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
       - 2026-11-27 (improving-the-harness/2 walkthrough): summary, the supporting-system-or-model section, its cost line and the training tension aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md); the theme record is re-recorded at the theme closeout.
       - 2026-11-27 (improving-the-harness/3 walkthrough): the candidate-generation section and trial 4 aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md); the theme record is re-recorded at the theme closeout.
       - 2026-11-27 (improving-the-harness/4 walkthrough): the known-requirements sentence in the supporting-system-or-model section aligned with the owner-approved decision and extended with its positive rule (authorized criteria and feedback, withheld material kept out of every optimizer context path, roles and origin clear, labels neither authority nor enforcement); the credit-per-call pointer and two phrases of that section shortened to fit the cap (sources/owner/2026-11-27-walkthrough-improving-the-harness-4-proposer-context.md); the theme record is re-recorded at the theme closeout.
+      - 2026-11-27 (improving-the-harness/5 walkthrough): the summary's acceptance sentence, the scoring and acceptance sections' Defaults, and two cost lines aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md); the theme record is re-recorded at the theme closeout.
