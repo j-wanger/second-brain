@@ -47,7 +47,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its name and statement say a returned code proves the body was read and shows the right body was in context; evaluation/1 treats an activation message or copied identifier as a clue, not proof that the agent received the full text or used it correctly.
 - Current (28 words): "Plant a random activation code in each instruction body and require the task answer to include it, so a correct answer shows the right body was in context."
 - Draft (39 words): "Plant a random activation code in each instruction body and require the task answer to include it. A returned code is a clue that the marker was available, not proof the full body was delivered, read or correctly used."
-- Display name: "A returned activation code shows the marker reached the agent" (slug kept; current "A planted activation code proves the body was read").
+- Display name: "A returned activation code is a clue to availability" (slug kept; current "A planted activation code proves the body was read").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## final-context-only-from-read-files (technique; no direct record)
@@ -73,7 +73,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | bad-runs-become-regression-cases | principle | no direct record | 21 | 39 | Turn confirmed bad runs into regression cases |
 | structured-synthetic-eval-inputs | principle | no direct record | 31 | 29 | Build synthetic eval inputs over chosen dimensions |
 | two-step-synthetic-inputs | technique | no direct record | 34 | 32 | unchanged |
-| activation-code-proves-read | technique | no direct record | 28 | 39 | A returned activation code shows the marker reached the agent |
+| activation-code-proves-read | technique | no direct record | 28 | 39 | A returned activation code is a clue to availability |
 | final-context-only-from-read-files | technique | no direct record | 39 | 37 | One benchmark limits the final answer to files the agent read |
 | approved-observation-to-regression-case | technique | no direct record | 27 | 39 | Real use becomes a regression case once confirmed |
 
@@ -123,7 +123,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  {
   "slug": "activation-code-proves-read",
   "draft": "Plant a random activation code in each instruction body and require the task answer to include it. A returned code is a clue that the marker was available, not proof the full body was delivered, read or correctly used.",
-  "display_name": "A returned activation code shows the marker reached the agent"
+  "display_name": "A returned activation code is a clue to availability"
  },
  {
   "slug": "final-context-only-from-read-files",
