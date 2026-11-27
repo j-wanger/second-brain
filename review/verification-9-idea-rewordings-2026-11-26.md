@@ -11,7 +11,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## remeasure-checker-on-change (unsigned; no direct record, not covered by any agreed bundle)
 - Conflict: its statement re-measures on any change to model, prompt, transport or inputs and keeps auditing a sample; verification/9 re-measures on a checker change, reassesses on validity-affecting changes in use or conditions, reuses still-applicable evidence, needs no full benchmark for an ordinary in-scope input and inspects recurring use as consequences and drift warrant.
 - Current (36 words): "A checker's measured error holds only for the model, prompt, transport and inputs it was measured on. Re-measure it against independent labels whenever one of these changes, and keep auditing a sample of its live verdicts."
-- Draft (39 words): "A checker's measured error holds for the setup and scope it was measured on. Re-measure it when it changes, reassess it when its use or conditions change enough to matter, and inspect recurring outcomes as consequences and drift warrant."
+- Draft (34 words): "Re-measure reliability when a checker changes; reassess changes in use or conditions that affect validity. Inspect recurring outcomes as consequences and drift warrant, keep claims within the evidence's scope, and reuse what still applies."
 - Display name: "Re-measure a checker when it changes; reassess it when its use changes" (slug kept; current "Re-measure a checker whenever what it was measured on changes").
 - Path: direct edit with History at the theme closeout.
 
