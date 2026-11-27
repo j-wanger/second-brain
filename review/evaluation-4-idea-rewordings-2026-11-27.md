@@ -53,7 +53,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## minimize-eval-to-production-gap (principle; no direct record)
 - Conflict: its statement makes removing harness cues the remedy; evaluation/4 checks important production differences, and the preread found neutral names reduce some cues but cannot establish production equivalence.
 - Current (35 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names."
-- Draft (35 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues, with no demonstrated behaviour benefit."
+- Draft (37 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues; its source shows no measured behaviour benefit."
 - Display name: "Check how an eval differs from production, since a tested agent may act differently" (slug kept; current "Make an eval look like production, since an agent that knows it is tested may act differently").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -109,7 +109,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## fail-contaminated-trials-refuse-resume (technique; no direct record)
 - Conflict: its statement marks any marker hit failed; evaluation/4 distinguishes possible exposure, observed use and demonstrated impact, and repairs and reruns, excludes transparently or narrows the claim, keeping the original attempt.
 - Current (36 words): "In the no-aid arm, scan every trajectory for the aid's markers, such as its loaded-content header or install path; mark any hit trial failed, write a report, and refuse to resume a run already holding contamination."
-- Draft (37 words): "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Treat a hit as possible exposure to investigate, then rerun, exclude transparently or narrow the claim, keeping the original."
+- Draft (40 words): "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Investigate a hit as possible exposure; clear a harmless one, and rerun, exclude transparently or narrow only an affected claim, original kept."
 - Display name: "Investigate aid markers in no-aid trials before using their results" (slug kept; current "Fail contaminated control trials and refuse to resume").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -144,7 +144,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | test-defenses-against-adaptive-attackers | principle | read | 35 | 36 | Test a defense against the adversary its claim covers |
 | close-easier-paths-to-the-goal | principle | no direct record | 37 | 36 | An eval measures its named skill only if bypass routes are closed |
 | verify-arm-isolation | principle | no direct record | 34 | 40 | Check that each experiment arm got only its intended context |
-| minimize-eval-to-production-gap | principle | no direct record | 35 | 35 | Check how an eval differs from production, since a tested agent may act differently |
+| minimize-eval-to-production-gap | principle | no direct record | 35 | 37 | Check how an eval differs from production, since a tested agent may act differently |
 | plan-benchmark-retirement | process | no direct record | 40 | 35 | Revisit a reused benchmark when its usefulness weakens |
 | score-under-meaning-preserving-changes | principle | no direct record | 38 | 38 | unchanged |
 | simulated-attackers-pass-when-goal-fails | pattern | no direct record | 34 | 33 | Simulated attackers are one way to test an agent's boundaries |
@@ -152,7 +152,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | pretraining-familiarity-need-not-help | principle | no direct record | 28 | 33 | unchanged |
 | simulated-user-via-real-client | technique | no direct record | 38 | 33 | unchanged |
 | spec-and-tests-cover-each-other | technique | no direct record | 19 | 32 | unchanged |
-| fail-contaminated-trials-refuse-resume | technique | no direct record | 36 | 37 | Investigate aid markers in no-aid trials before using their results |
+| fail-contaminated-trials-refuse-resume | technique | no direct record | 36 | 40 | Investigate aid markers in no-aid trials before using their results |
 | graded-prompt-rewrites-to-typing | technique | no direct record | 30 | 30 | unchanged |
 | canary-isolation-calibration | technique | no direct record | 35 | 36 | A per-arm canary line gives evidence about installed skill copies |
 | egress-log-as-isolation-evidence | technique | no direct record | 38 | 37 | unchanged |
@@ -160,7 +160,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## Scope and reconciliation
 - Scope: evaluation/4's bundle holds 254 items (13 ideas, 138 techniques, 103 evidence); the reviewer's preread targeted 61, plus two complete annotations read by the reviewer during this review (fail-contaminated-trials-refuse-resume and egress-log-as-isolation-evidence), 63 in all. This inventory read all 13 idea statements, frontmatter and incoming relations with reason text, and every technique statement matching a keyword scan for categorical or authority-bearing wording (about 80 of 138); the rest were not read for it.
 - Direct records: judge-run-monitors-within-task and test-defenses-against-adaptive-attackers keep their READ records exactly; their drafts and metadata are direct edits with History, with no proposal or invented agreement.
-- Overlap with the evaluation/3 queue: review/evaluation-3-metadata-2026-11-27.json already queues freeze-memory-before-scoring's relation to score-decisions-as-made; it is not duplicated or rewritten here. This queue changes that idea's statement, display name and aliases only, different fields; the /3 relation text stays consistent with the draft (later information not passed off as available to the agent). No other slug and field overlaps the evaluation/1 to /3 queues, which are unchanged.
+- Overlap with the evaluation/3 queue: review/evaluation-3-metadata-2026-11-27.json already queues freeze-memory-before-scoring's relation to score-decisions-as-made; it is not duplicated or rewritten here. This queue changes that idea's statement, display name, aliases and its relation to benchmark-contamination, all different fields; the /3 relation to score-decisions-as-made is preserved exactly and stays consistent with the draft (later information not passed off as available to the agent). No other slug and field overlaps the evaluation/1 to /3 queues, which are unchanged.
 - Flagged, not drafted: the remaining techniques are optional source designs (denied-read flags, file-open logs, sealed splits, canaries in other forms) consistent with evaluation/4 as options, not mandates.
 - Title rename: evaluation/2 and evaluation/3 each had one citation of the old evaluation/4 title, updated to the new text with a History line; their policies are unchanged.
 
@@ -207,7 +207,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "minimize-eval-to-production-gap",
-  "draft": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues, with no demonstrated behaviour benefit.",
+  "draft": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues; its source shows no measured behaviour benefit.",
   "display_name": "Check how an eval differs from production, since a tested agent may act differently"
  },
  {
@@ -247,7 +247,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "fail-contaminated-trials-refuse-resume",
-  "draft": "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Treat a hit as possible exposure to investigate, then rerun, exclude transparently or narrow the claim, keeping the original.",
+  "draft": "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Investigate a hit as possible exposure; clear a harmless one, and rerun, exclude transparently or narrow only an affected claim, original kept.",
   "display_name": "Investigate aid markers in no-aid trials before using their results"
  },
  {
