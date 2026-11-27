@@ -137,3 +137,89 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Overlap with the improving-the-harness/1 to /4 queues: evaluate-some-of-what-the-filter-skips, flat-curve-is-not-convergence, induce-routines-from-successes, regularize-search-moves. The /3 queue already holds size-search-budget-in-proposals's relation to flat-curve-is-not-convergence (owned by size-search-budget, unchanged here), and the /4 queue leaves regularize-search-moves's relation to optimizer-prompts-omit-measurement unchanged; induce-routines-from-successes also appears in the /3 queue, for its different relation to search-memory-as-tested-factors; this queue adds only its relation to select-changes-with-the-deployed-agent, /3's bytes and before-values stay as accepted, and agent-memory/7's single refresh covers both. No field here duplicates a prior field, and those queues stay exactly as accepted.
 - Earlier queues naming these items: search-on-denser-proxy in review/evaluation-6-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/evaluation-4-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/harness-engineering-closeout-metadata-2026-11-26.json; select-changes-with-the-deployed-agent in review/verification-4-idea-rewordings-2026-11-26.md; select-changes-with-the-deployed-agent in review/verification-4-metadata-2026-11-26.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
 - Cumulative improving-the-harness queue after /5: 61 drafts (11 signed; /5: 4 signed, 11 direct), 38 metadata fields, one historical Notes replacement, ten refreshes: two item-based (evaluation/8, harness-engineering/3) and eight whole-bundle text refreshes for title citations (agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3); agent-memory/7 has both citation changes and queued item changes (induce-routines-from-successes, from /3 and /5), covered by its one refresh.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "select-changes-with-the-deployed-agent",
+  "draft": "A change's value, such as a repair or prompt edit, belongs to the configuration that will run it: model, prompt, tools, history handling and decoding. Check it on that configuration where needed; other models, replays or judges help where valid.",
+  "display_name": "Check a change on the configuration that will run it"
+ },
+ {
+  "slug": "search-on-denser-proxy",
+  "draft": "When the strict metric is too sparse to reward small changes, a denser valid proxy can guide search; check the strict requirements before acceptance, since a proxy gain alone does not meet them.",
+  "display_name": "A denser proxy can guide search; acceptance checks the strict requirements"
+ },
+ {
+  "slug": "regularize-search-moves",
+  "draft": "A harness search can climb its evolve set while out-of-distribution gains shrink. Regulating how it moves can help, such as limiting edits, treating gains within run-to-run noise as unestablished and not adding cost without benefit.",
+  "display_name": "Regulating how a harness search moves can limit overfitting"
+ },
+ {
+  "slug": "promote-loosely-select-at-the-end",
+  "draft": "Applied to a search with several goals, such as quality and cost: a candidate improving one goal within tolerance may be kept for exploration, while final requirements apply at acceptance; a strict final rule throughout can reject stepping stones.",
+  "display_name": "Keep stepping stones in search; apply final requirements at acceptance"
+ },
+ {
+  "slug": "rescore-earlier-tasks-after-evolving",
+  "draft": "Applied to an agent improved over a sequence of task types: check relevant earlier capabilities after later stages, by reach and consequences. In one study, evolving on a new task erased earlier gains, most when task types differed.",
+  "display_name": "Recheck earlier capabilities after later rounds of self-improvement"
+ },
+ {
+  "slug": "flat-curve-is-not-convergence",
+  "draft": "A flat score curve in a self-improvement loop does not show convergence. Tracking repairs, relapses and new regressions can diagnose a stall; stopping for cost or lack of useful progress remains valid.",
+  "display_name": null
+ },
+ {
+  "slug": "evaluate-some-of-what-the-filter-skips",
+  "draft": "A filter that decides which candidates get a full evaluation never sees the outcomes of those it skips, so its mistakes stay hidden. Assess relevant misses by permitted sampling, audits or other adequate evidence, and report unexamined outcomes honestly.",
+  "display_name": "Check what a filter skips with permitted sampling or audits"
+ },
+ {
+  "slug": "explore-skipped-at-fixed-rate",
+  "draft": "One allocator fully evaluates a candidate its filter discards or stops early with a fixed probability (default 0.3), marked as explored to feed the filter's lessons; only candidates safe and permitted to run are eligible.",
+  "display_name": "One allocator fully evaluates some skipped candidates at a fixed probability, where safe"
+ },
+ {
+  "slug": "paired-replay-every-pair-wins",
+  "draft": "One tool replays baseline and candidate under the same pinned commit, task, model and checks, alternating arm order, and adopts only if every pair (2 to 5, default 2) wins; that rule is its choice, not a general requirement.",
+  "display_name": "One tool replays baseline and candidate from one pinned commit and requires every pair to win"
+ },
+ {
+  "slug": "minimum-edit-size-rule",
+  "draft": "One loop makes each candidate declare the failure clusters it targets, covering at least 2 tasks or 0.06 headroom, holding that a single-task edit's aggregate gain sits below run-to-run noise; a narrow fix can still be checked directly.",
+  "display_name": "One loop requires each candidate to target several tasks or enough headroom"
+ },
+ {
+  "slug": "gate-consolidation-on-replayed-tasks",
+  "draft": "An offline pass that rewrites memory or skills does not by itself show the rewrite helps. Replaying relevant tasks under old and new text is one way to check it before staging; a concrete fix can be checked directly.",
+  "display_name": "Check offline consolidation before staging it, for example on replayed tasks"
+ },
+ {
+  "slug": "judge-harness-changes-on-weaker-models",
+  "draft": "Where the claim covers several models, check a tool or harness change on weaker ones too: a frontier model can absorb sloppy tools and show parity where a weaker one shows an effect. Instruction cuts keep their own agreed check.",
+  "display_name": "Where a claim spans models, check a harness change on weaker ones too"
+ },
+ {
+  "slug": "proposer-new-mechanisms-no-delegation",
+  "draft": "One loop tells an agent proposer to build new mechanisms rather than parameter-only variants, which it reports mostly regressed or tied (unmeasured), to work in its main session so constraints are not lost in delegation, and to report past iterations.",
+  "display_name": "One loop's proposer builds new mechanisms and does not delegate"
+ },
+ {
+  "slug": "trial-metric-passively-first",
+  "draft": "A proposed check: measure a cheap metric on existing runs for variation and alignment with the intended outcome; correlation alone does not validate it for optimization.",
+  "display_name": "A proposed check for a cheap optimization metric"
+ },
+ {
+  "slug": "shadow-challenger-on-disagreements",
+  "draft": "Run a challenger policy in shadow beside the incumbent; count only candidates where the two disagree, and run the union of both sides' requested evaluations so neither side's outcomes are censored, only where each evaluation is safe and permitted.",
+  "display_name": "Compare a shadow challenger policy where it disagrees with the incumbent"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 0a227e0e; review/codex-review/improving-the-harness-5-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 15 drafts above, with their display names, and the 9 typed metadata entries in review/improving-the-harness-5-metadata-2026-11-27.json.
+- Signed, via ./sb propose and owner acceptance (4): search-on-denser-proxy, regularize-search-moves, promote-loosely-select-at-the-end, rescore-earlier-tasks-after-evolving. Direct edits with History (11): select-changes-with-the-deployed-agent, flat-curve-is-not-convergence, evaluate-some-of-what-the-filter-skips, explore-skipped-at-fixed-rate, paired-replay-every-pair-wins, minimum-edit-size-rule, gate-consolidation-on-replayed-tasks, judge-harness-changes-on-weaker-models, proposer-new-mechanisms-no-delegation, trial-metric-passively-first, shadow-challenger-on-disagreements; select-changes-with-the-deployed-agent keeps its READ record and gate-consolidation-on-replayed-tasks its historical reworded record and the dropped concepts/ archive, with no proposal.
+- Refreshes: five new title-citation text refreshes (context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3); agent-memory/7 already queued and covering its citation and item changes. The /1 to /4 queues are unchanged. Cumulative improving-the-harness queue: 61 drafts (11 signed), 38 metadata fields, one historical Notes replacement, ten refreshes (evaluation/8, harness-engineering/3, agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
