@@ -23,3 +23,18 @@ Body caps simulated with scripts/store.Doc on the composed files: concepts/show-
 - show-agent-state-while-attended: Notes line (support)
 - coding-agent-users-reviewed-trace-after-run: Sources line (sources/web/arxiv-2611-04466.md)
 - intermediate-feedback-beat-silent-final-only: Sources line (sources/web/arxiv-2602-15569.md)
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "show-agent-state-while-attended",
+  "draft": "While work runs, show a person enough truthful, timely state to understand it, intervene and know the outcome: the distinctions that matter, useful updates and intermediate work where it helps, without requiring fixed labels or live steps.",
+  "display_name": "Keep a person truthfully informed while an agent's work runs"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at b626e5b9; review/codex-review/review-surface-4-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the review-surface theme closeout only: the 1 statement draft above, with its display name, and the 7 typed metadata entries in review/review-surface-4-metadata-2026-11-27.json.
+- Direct edit with History (1; no direct record): show-agent-state-while-attended. No new bundle refresh. The review-surface/1 to /3 queues are unchanged. Cumulative review-surface queue: 13 direct drafts, 43 typed metadata entries across 25 files, two refreshes (agent-boundaries/3, verification/8).
