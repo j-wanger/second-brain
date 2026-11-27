@@ -21,3 +21,7 @@ Content applied from the reviewer's combined manifest review/codex-review/improv
 - Phase A: 13 proposal and state pairs (26 writes), then a pull.
 - Phase B: 8 new decision records, 15 unchanged-policy bundle refreshes and the full theme record (24 writes), then a pull.
 - Refreshes: agent-memory/7, context-engineering/2, context-engineering/3, context-engineering/9, evaluation/1, evaluation/3, evaluation/4, evaluation/8, harness-engineering/1, harness-engineering/3, harness-engineering/5, map/3, verification/11, verification/6, verification/7.
+
+## Phase A outcome
+- 13 proposals filed (0189e239); site a9489f06 at build 0b7d26d3 published as Atlas version 60; one atomic 26-write batch recorded the owner's acceptance (record time 2026-11-27T20:47:19.000Z); after export 245 state, 95 proposals; pull 5043e195; snapshot review/atlas-pulls/2026-11-27-3.
+- After the pull (70e0b52a): 12 signed display names applied with History (localize-the-edit-site had none queued) and the deferred keep-detectors-out-of-the-objective Implementations policy note, body 249 of 250 with the accepted statement.
