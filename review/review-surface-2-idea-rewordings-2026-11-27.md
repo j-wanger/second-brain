@@ -67,3 +67,44 @@ Body caps simulated with scripts/store.Doc on the composed files: concepts/layer
 - person-reviews-before-model-findings: Implementations line (notes/items/arxiv-org-abs-2608-21298.md)
 - effect-naming-cut-mechanism-items-in-plan-summary: Sources line (sources/repos/EveryInc__compound-engineering-plugin.md)
 - people-first-pass-learned-more: Sources line (notes/items/arxiv-org-abs-2608-21298.md)
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "layer-review-content",
+  "draft": "Start a review with what matters for the decision and make supporting detail easy to reach; layers can help, and a simple view may suffice. Full detail up front can overload a reader, and a summary alone can hide errors.",
+  "display_name": "Start a review with what the decision needs; use layers when they help"
+ },
+ {
+  "slug": "show-machine-fix-to-who-acts",
+  "draft": "Show a suggested fix to the people who need to understand, edit, apply or assess it; optional suggestions may stay collapsed for others. Keep proposed fixes distinct from applied changes, and never hide applied changes or necessary evidence.",
+  "display_name": "Route a suggested fix to those who must act on or assess it"
+ },
+ {
+  "slug": "person-reviews-before-model-findings",
+  "draft": "When a person and a model both inspect the same work, an unaided first pass by the person is an option where independent judgment, learning or anchoring matters; useful model findings may come earlier under the agreed checking rules.",
+  "display_name": "A person's unaided first pass before model findings is an option"
+ },
+ {
+  "slug": "plans-open-top-down",
+  "draft": "A plan for review often needs the goal, constraints, approach and meaningful tradeoffs before low-level decisions; a flat list of low-level decisions is hard to review as a plan. No fixed plan template is required.",
+  "display_name": "Fit a plan's opening to what the review needs"
+ },
+ {
+  "slug": "full-trace-first-impaired-summary-raised-trust",
+  "draft": "On LSAT-style problems in a preregistered crowd study (N = 559), a full reasoning trace before the answer did worse than the answer alone, though that arm used a different model; a summary raised trust with no detected performance gain.",
+  "display_name": "In one LSAT-style crowd study, a full trace first (from a different model) did worse; a summary raised trust with no detected performance gain"
+ },
+ {
+  "slug": "patch-shown-to-reviewers-slowed-review",
+  "draft": "In randomized trials at one company, showing AI patches to everyone raised time in review 5.5% (p=.029); an author-only trial detected no regression, which does not show equal outcomes; author accept rates were 10.71% vs 10.53%.",
+  "display_name": "At one company, showing machine fixes to everyone slowed review; an author-only trial detected no regression"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 25e10f43; review/codex-review/review-surface-2-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the review-surface theme closeout only: the 6 statement drafts above, with their display names, and the 14 typed metadata entries in review/review-surface-2-metadata-2026-11-27.json.
+- Direct edits with History (6; no direct record): layer-review-content, show-machine-fix-to-who-acts, person-reviews-before-model-findings, plans-open-top-down, full-trace-first-impaired-summary-raised-trust, patch-shown-to-reviewers-slowed-review. Metadata-only on a signed item: review-only-the-anomalies relation why (signed statement unchanged).
+- Refresh: verification/8 (citation of review-surface/2's renamed title and the review-only-the-anomalies item revision). The review-surface/1 queue is unchanged. Cumulative review-surface queue: 9 drafts, 27 typed metadata entries across 16 files, one refresh.
