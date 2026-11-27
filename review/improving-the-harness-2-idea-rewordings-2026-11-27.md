@@ -67,7 +67,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## unverified-trajectories-still-teach (evidence; no direct record; evidence/unverified-trajectories-still-teach.md, active; the dropped concepts/ archive is untouched)
 - Conflict: its statement says unchecked trajectories "taught about as well" without a non-equivalence or acceptance limit; the local SERA notes report observed similarity at small scale, and improving-the-harness/2 keeps unverified examples' limitations explicit and independent acceptance evidence unweakened. Same evidence limit as the threshold finding; not new policy.
 - Current (39 words): "For a coding agent's fine-tuning data, trajectories kept with no check taught about as well as ones kept only when a second rollout reproduced the patch (self-agreement, not tested correctness), at small scale. Scorers that grade may differ (inferred)."
-- Draft (36 words): "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. That is neither equivalence nor acceptance evidence."
+- Draft (39 words): "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. This does not establish equivalence or replace independent acceptance evidence."
 - Display name: "Unchecked trajectories trained similarly at small scale (not equivalence)" (slug kept; current "Unverified agent trajectories can still teach a fine-tuned model")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -89,7 +89,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | verification-threshold-no-sft-difference | evidence | no direct record | 31 | 33 | No significant difference detected across patch-agreement filter thresholds, at limited scale |
 | render-missing-apis-as-code-calls | technique | no direct record | 40 | 37 | unchanged |
 | gepa-matched-sft-cheaper-combo-higher | evidence | no direct record | 33 | 35 | unchanged |
-| unverified-trajectories-still-teach | evidence | no direct record | 39 | 36 | Unchecked trajectories trained similarly at small scale (not equivalence) |
+| unverified-trajectories-still-teach | evidence | no direct record | 39 | 39 | Unchecked trajectories trained similarly at small scale (not equivalence) |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: none of the changed items is in an agreed decision bundle (improving-the-harness/2 is not yet recorded); no refresh from item edits..
@@ -147,7 +147,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "unverified-trajectories-still-teach",
-  "draft": "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. That is neither equivalence nor acceptance evidence.",
+  "draft": "For a coding agent's fine-tuning data, models trained on unchecked trajectories scored similarly to those trained on ones a second rollout reproduced (self-agreement, not tested correctness), at small scale. This does not establish equivalence or replace independent acceptance evidence.",
   "display_name": "Unchecked trajectories trained similarly at small scale (not equivalence)"
  }
 ]
