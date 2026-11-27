@@ -10,7 +10,7 @@ relations:
   - {to: search-from-an-archive, type: contrasts, why: "there parents come from an archive, not only the best; here rewriting the greedy best beat rewriting the seed each round, and neither arm kept an archive"}
   - {to: seed-the-loop-with-a-draft, type: overlaps, why: "shared: the loop improves an existing artifact instead of starting over; differs: here a round may build on the best candidate so far, there the loop may start from a checked existing artifact or draft"}
 ---
-Under a small evaluation budget, have each new candidate rewrite the best one so far rather than the original. Inheriting the parent can matter more than giving the proposer richer failure feedback.
+Building on the best candidate so far, rather than rewriting the original each round, can preserve useful work under a small budget; inheriting the parent mattered more than richer failure feedback in one study. Other parents remain valid.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-41157.md: a crossed factorial of seed-reset versus parent inheritance times six feedback operators, 8 to 12 evaluations per run; four raw failures with inheritance beat a clustered summary with seed-reset
@@ -25,3 +25,4 @@ Under a small evaluation budget, have each new candidate rewrite the best one so
 - 2026-11-17 b108: Implementations line from the SpecBench repo
 - 2026-11-18 b155: diverse-sample-helped-only-seed-reset (evidence+) attached from the lineage-is-memory repo study; statement unchanged
 - 2026-11-27 improving-the-harness closeout: relation why (to seed-the-loop-with-a-draft) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal build-on-the-surviving-parent@improving-the-harness-walkthrough-2026-11-27; statement replaced

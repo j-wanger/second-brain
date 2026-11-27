@@ -11,7 +11,7 @@ relations:
   - {to: small-shards-localize-failures, type: borrows_from, why: "both narrow diagnosis toward the part behind a failure without establishing its cause; that one splits the change, this one uses run contrasts or other diagnosis"}
   - {to: refine-callees-before-callers, type: overlaps, why: "shared: an edit that fixes one target can break another; differs: there the cure is locating the edit site, here ordering edits across dependent parts"}
 ---
-Applied to choosing the edit: locate the part of the skill or prompt behind a failure by contrasting actions in failing and passing runs, and edit only there. Rewrites from whole-run feedback fix one task and break others.
+Before editing a skill or prompt, locate the part behind a failure where feasible; contrasting failing and passing runs is one aid. Prefer the smallest coherent edit, broader when justified, since whole-run rewrites can fix one task and break others.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-11858.md: SkillMorph scores normalized actions by Ochiai over three runs per task, maps the top 10 to skill line ranges, and merges one proposal per site; same model runs agent and evolution, no public code
@@ -40,3 +40,4 @@ Applied to choosing the edit: locate the part of the skill or prompt behind a fa
 - 2026-11-18 f-b140: AutoSaddler line moved back to reflect-only-on-fixable-failures: as the 8th counted line it puts the body at 277 words (cap 250) even at its shortest, and other sources' lines may not be cut; statement unchanged
 - 2026-11-18 c: fix-where-replicates-diverge demoted to technique fix-where-replicates-diverge, attached here ('where they diverge ... that point is what to fix' is one specific way to carry out 'locate the part of the skill or prompt behind a failure ... and edit only there', using replicate divergence instead of pass/fail contrast; one source.)
 - 2026-11-27 improving-the-harness closeout: io revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-metadata-2026-11-27.json); relation why (to small-shards-localize-failures) revised per improving-the-harness/1 (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md; review/improving-the-harness-1-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal localize-the-edit-site@improving-the-harness-walkthrough-2026-11-27; statement replaced

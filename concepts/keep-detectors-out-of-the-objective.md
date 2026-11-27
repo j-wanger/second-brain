@@ -14,7 +14,7 @@ relations:
   - {to: measure-checker-on-a-panel, type: supports, why: "both keep the check that judges a grader or detector apart from the optimized score"}
   - {to: test-defenses-against-adaptive-attackers, type: overlaps, why: "shared: an optimizer that can query a detector learns around it; differs: there the optimizer is an attacker scoring a defense"}
 ---
-A detector used to watch for misbehavior stays out of the reward and out of selection. Once optimized against, it can stop seeing what it was built to catch; keep it as an alarm checked against held-out ground truth.
+A detector optimized against can stop seeing what it was built to catch. Use one in a reward or selection only when justified and checked, with independent outcome evidence.
 
 ## Implementations
 - notes/items/gh-mskelton-eslint-plugin-playwright.md: record lint on agent tests, not fail on it, until shown to track mutant kills; style-breaking tests can still catch bugs (unmeasured)
@@ -82,3 +82,4 @@ A detector used to watch for misbehavior stays out of the reward and out of sele
 - 2026-11-18 b149: refined with the Desloppify repo study; statement unchanged
 - 2026-11-18 f-b149: verifier b149 (log 19892): the b69 Desloppify note already carries the same score-as-goal choice; the earlier note on the same repository already holds this on the item, so one repository was cited twice; peteromallet__desloppify line removed; statement unchanged
 - 2026-11-27 improving-the-harness closeout: relation why (to passing-code-still-erodes) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to self-correction-needs-external-signal) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); relation why (to grade-by-world-evidence) revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); aliases revised per improving-the-harness/6 (sources/owner/2026-11-27-walkthrough-improving-the-harness-6-objectives-and-signals.md; review/improving-the-harness-6-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal keep-detectors-out-of-the-objective@improving-the-harness-walkthrough-2026-11-27; statement replaced

@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: judge-eval-by-signal-to-noise, type: supports, why: "a valid denser score can raise signal-to-noise, helping the search tell small changes apart"}
 ---
-When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end.
+When the strict metric is too sparse to reward small changes, a denser valid proxy can guide search; check the strict requirements before acceptance, since a proxy gain alone does not meet them.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-12289.md: TestHelix optimised the fail-then-pass rate during search because joint success was too sparse, and scored joint success only at the end (unmeasured)
@@ -32,3 +32,4 @@ When the strict metric is too sparse to reward small changes, optimise a denser 
 - 2026-11-17 b98: tiered-reward-integrity-zero (technique) attached from the ExecCritic repo; statement unchanged
 - 2026-11-17 f-fix-b95: exact-success-hidden-by-mean changed from evidence+ to evidence- (verifier fix-b95, log 14311); the statement's strict-at-the-end clause is what caught the drop, so no rewording proposed
 - 2026-11-27 improving-the-harness closeout: relation why (to judge-eval-by-signal-to-noise) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal search-on-denser-proxy@improving-the-harness-walkthrough-2026-11-27; statement replaced

@@ -12,7 +12,7 @@ relations:
   - {to: many-comparisons-inflate-the-best, type: overlaps, why: "shared: accepting gains inside noise promotes chance wins; differs: this constrains each step of the search (edit count, cost, removal), not only the final pick"}
   - {to: holdout-matches-the-claim, type: supports, why: "the overfitting it guards against shows most clearly on data the search did not select on"}
 ---
-A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain.
+A harness search can climb its evolve set while out-of-distribution gains shrink. Regulating how it moves can help, such as limiting edits, treating gains within run-to-run noise as unestablished and not adding cost without benefit.
 
 ## Implementations
 - notes/items/gh-google-research-rrsi.md: RRSI drafts two candidates per round in git worktrees, screens them, scores both on the full evolve set and fast-forwards to an admissible winner; the incumbent is always a commit
@@ -100,3 +100,4 @@ A harness search can climb its evolve set while out-of-distribution gains shrink
 - 2026-11-18 b156: gated-optimizer-sealed-test-gains and optimizer-without-tool-guidance-edited-only-prompt (evidence+), minimum-edit-size-rule, graded-plateau-signal-with-noise-bar and bayesian-accept-with-canary-tasks (techniques) attached from the cap-evolve repo study; statement unchanged
 - 2026-11-18 f-b137: langchain-ai__deepagents line removed (verifier b137, log 18747): the same better-harness example from the deepagents note is already on this idea as the case to avoid
 - 2026-11-27 improving-the-harness closeout: relation why (to holdout-matches-the-claim) revised per improving-the-harness/5 (sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md; review/improving-the-harness-5-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal regularize-search-moves@improving-the-harness-walkthrough-2026-11-27; statement replaced

@@ -11,7 +11,7 @@ relations:
   - {to: enforce-advice-at-action-points, type: borrows_from, why: "both move a fix from each case to the point every case passes through"}
   - {to: lesson-states-the-class-not-the-case, type: overlaps, why: "shared: handle the class once instead of each case; differs: that idea is about the text of a learned lesson or rule"}
 ---
-When one failure class recurs across many cases, fix it once at the shared point every case passes through, such as a common helper or runner, instead of case by case, where each fix is re-derived.
+When cases truly share a cause, a repair at a shared point they pass through, such as a common helper or runner, can fix them once. Similar symptoms are clues, not proof; local or coordinated fixes remain valid.
 
 ## Implementations
 - notes/items/gh-nodejs-node-blob-main-test-common-tmpdir-js.md: Node's shared test temp-folder helper carries one cleanup class across 22 commits (unique folder per test, leave the folder before removal, retries for handle lag, loud failure) instead of each test fixing it (unmeasured)
@@ -37,3 +37,4 @@ When one failure class recurs across many cases, fix it once at the shared point
 - 2026-11-18 b151: Implementations line from the Ouroboros repo study; statement unchanged
 - 2026-11-18 b156: Implementations line from the Happy repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
+- 2026-11-27 p: owner accepted proposal fix-the-class-at-a-shared-point@improving-the-harness-walkthrough-2026-11-27; statement replaced

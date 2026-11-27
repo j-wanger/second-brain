@@ -10,7 +10,7 @@ relations:
   - {to: evolve-the-mutation-instructions, type: overlaps, why: "shared: both change the proposal step, not parent selection; differs: here the proposer reads more outcomes, there the instruction that makes proposals is itself mutated and selected"}
   - {to: derive-from-raw-not-prior-summaries, type: contrasts, why: "here computed outcome counts plus a short observation drove the change; raw failure trajectories from other agents alone did not"}
 ---
-Applied to the proposal step: the agent proposing the next change reads outcomes from every evaluated variant on the task, including those never eligible as parents, not only the chosen parent. Parent selection stays as it was.
+Applied to the proposal step: the proposer can read outcomes from other evaluated variants, including those never eligible as parents, not only the chosen parent, selected or summarized as the next proposal needs. Parent selection stays as it was.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2610-36660.md: PCE separates the population (every evaluated child) from the archive (possible parents); with three or more members' records on a task, a distill step writes a population block the parent's diagnosis treats as a hypothesis
@@ -50,3 +50,4 @@ Applied to the proposal step: the agent proposing the next change reads outcomes
 - 2026-11-17 b127: proposer-inputs-as-files-with-history (technique) attached from the GEPA repo study; statement unchanged
 - 2026-11-18 b155: bound line from the EvoSkill repo study; statement unchanged
 - 2026-11-18 b156: proposer-sees-best-traces-and-task-impact (technique) attached from the cap-evolve repo study; statement unchanged
+- 2026-11-27 p: owner accepted proposal mutation-reads-the-population@improving-the-harness-walkthrough-2026-11-27; statement replaced

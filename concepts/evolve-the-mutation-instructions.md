@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: mutation-reads-the-population, type: overlaps, why: "shared: both change the proposal step, not parent selection; differs: there the proposer reads more outcomes, here the instruction that makes proposals is itself mutated and selected"}
 ---
-Applied to the proposal step: let the instructions that produce mutations evolve with the candidates, since one fixed mutation prompt loses diversity and its gains flatten. Its value is shown only with thousands of cheap evaluations.
+Applied to the proposal step: the instructions that produce mutations can evolve with the candidates; in one study a fixed mutation prompt's gains flattened, the authors' account; that study used thousands of cheap evaluations, a scale, not a threshold.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2309-16797.md: Promptbreeder binds a mutation prompt to each unit and mutates it by zero- and first-order hypermutation; earlier methods with one fixed mutation prompt flattened after a few rounds (the authors' account)
@@ -25,3 +25,4 @@ Applied to the proposal step: let the instructions that produce mutations evolve
 - 2026-11-16 f-b60: Claude Code system-prompts Implementations line removed (verifier b60, log 9319): seeding a mutator with mined edit types does not make the mutation instructions evolve; it was the note's untested project suggestion; statement unchanged
 - 2026-11-17 b105: refined with the ShinkaEvolve repo study; statement unchanged
 - 2026-11-18 b141: refined with the SkillOpt repo study; statement unchanged
+- 2026-11-27 p: owner accepted proposal evolve-the-mutation-instructions@improving-the-harness-walkthrough-2026-11-27; statement replaced

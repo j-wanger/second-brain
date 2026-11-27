@@ -11,7 +11,7 @@ relations:
   - {to: ablation-ladder, type: borrows_from, why: "ablation, as on the ladder, is one way to investigate a factor's contribution; a score correlation alone does not establish it"}
   - {to: induce-routines-from-successes, type: overlaps, why: "shared: past runs are turned into reusable lessons; differs: here lessons may be summaries, hypotheses or factors, with any claimed effect supported by appropriate evidence"}
 ---
-When a search over programs or prompts keeps memory of past candidates, store named factors each candidate has or lacks, and test each factor's effect on score before steering by it. Free-text summaries of past candidates are the weaker form.
+A search's memory of past candidates can hold summaries, lessons, hypotheses or named factors. Support a claimed effect with appropriate evidence, existing or new, without inferring cause from score correlation; ablation is one way to investigate.
 
 ## Implementations
 - notes/items/gh-cmpnd-ai-skilled-proposer.md: every 5 journal entries a model distils free-text lessons over an accept signal inferred from later parent choice, which random parent sampling mislabels (the case to avoid, unmeasured)
@@ -40,3 +40,4 @@ When a search over programs or prompts keeps memory of past candidates, store na
 - 2026-11-18 b156: Implementations line from the cap-evolve repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 improving-the-harness closeout: relation why (to ablation-ladder) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); relation why (to induce-routines-from-successes) revised per improving-the-harness/3 (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md; review/improving-the-harness-3-metadata-2026-11-27.json); Atlas recording at the improving-the-harness theme closeout.
+- 2026-11-27 p: owner accepted proposal search-memory-as-tested-factors@improving-the-harness-walkthrough-2026-11-27; statement replaced
