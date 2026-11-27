@@ -43,6 +43,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: "Score recovery where the fault fired, reporting the rest" (slug kept; current "Score recovery only on runs where the planted fault fired").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
+## handoff-points-by-observable-events (technique; no direct record)
+- Conflict: its statement fixes three handoff points from one coding setting (after the first source edit, first validation result and first edit after a failure); evaluation/9 covers transfers to agents, people and new sessions, keeping the no-leakage boundary without requiring the same events.
+- Current (32 words): "Pick handoff points from observable events in the run, not from the gold patch: after the first source edit, after the first validation result, and after the first edit following a failure."
+- Draft (34 words): "Choose handoff points from observable events relevant to the continuity being tested, such as a source edit, validation result or attempted repair. Do not choose using a later gold patch or outcome unavailable then."
+- Display name: unchanged ("Place handoff points at observable events").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
 ## Summary table
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
@@ -52,11 +59,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | fixed-failure-scenario-not-random-injection | technique | no direct record | 40 | 32 | Use fixed failure scenarios where luck could pass for recovery |
 | handoff-packet-excludes-later-events | technique | no direct record | 35 | 32 | unchanged |
 | score-recovery-only-where-fault-fired | technique | no direct record | 33 | 31 | Score recovery where the fault fired, reporting the rest |
+| handoff-points-by-observable-events | technique | no direct record | 32 | 34 | unchanged |
 
 ## Scope and reconciliation
 - Scope: evaluation/9's bundle holds 16 items, all read completely for this inventory: both ideas (frontmatter, relations and incoming relations; neither has an active incoming relation), nine findings and five techniques. Source notes remain historical evidence.
 - Direct records: both governing ideas are unsigned, and every draft and metadata field here is a direct edit with History at the closeout; no item here carries a READ record.
-- Not drafted (compatible): handoff-points-by-observable-events (choosing handoff points from observable events avoids leakage) and the nine findings, which report scoped study results, several with attributed conclusions (llm-api-fault-drops-varied-by-system states the authors' implementation reading as theirs).
+- Not drafted (compatible): the nine findings, which report scoped study results, several with attributed conclusions (llm-api-fault-drops-varied-by-system states the authors' implementation reading as theirs).
 - score-resumption-after-handoff's relation to share-full-traces-between-agents is compatible (it says how a trace's value shows up, not that a full trace is required) and is not queued.
 - Overlap with earlier queues: no slug and field here appears in the evaluation/1 to /8 drafts or metadata, which are unchanged; cost-beside-accuracy's own statement is queued under evaluation/7, a different item from the relation field here.
 - Title rename: evaluation/1, /7 and /8 each had one citation of the old evaluation/9 title, updated to the new text with a History line; their policies are unchanged.
@@ -96,6 +104,11 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
   "slug": "score-recovery-only-where-fault-fired",
   "draft": "After a fault-injection run, check the trace for a fault event and mark untriggered cases. An exposed-case recovery score answers a narrower question; report untriggered cases and overall outcomes beside it.",
   "display_name": "Score recovery where the fault fired, reporting the rest"
+ },
+ {
+  "slug": "handoff-points-by-observable-events",
+  "draft": "Choose handoff points from observable events relevant to the continuity being tested, such as a source edit, validation result or attempted repair. Do not choose using a later gold patch or outcome unavailable then.",
+  "display_name": null
  }
 ]
 ```
