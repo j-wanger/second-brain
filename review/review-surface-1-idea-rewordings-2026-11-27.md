@@ -41,3 +41,28 @@ Body caps simulated with scripts/store.Doc on the composed files: concepts/show-
 - random-citations-raised-trust: Sources line (sources/web/arxiv-2501-01303.md)
 - render-approval-from-real-action: Sources line (sources/web/arxiv-2606-02668.md)
 - stage-file-effects-for-commit: Sources line (sources/web/arxiv-2604-13536.md)
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "show-checkable-evidence-not-explanations",
+  "draft": "Show a person reviewing or approving agent work the decision, the work or action and evidence for the particular claim. Explanations can aid understanding, but their conclusions stay claims to check; persuasive explanations or unchecked citations can mislead.",
+  "display_name": "Show a reviewer or approver a checkable basis, not only the agent's account"
+ },
+ {
+  "slug": "render-approval-from-real-action",
+  "draft": "An approval dialog the agent narrates is a summary the agent writes and can be forged. One design proposes that a trusted mediator render the shown action from the real action; its prototype assumes total mediation and the trusted path.",
+  "display_name": "One design proposes rendering the approval from the real action via a trusted mediator"
+ },
+ {
+  "slug": "stage-file-effects-for-commit",
+  "draft": "Approval prompts can show commands rather than their file effects, so a routine-looking command can authorize hidden changes. One system stages an agent's file mutations until the user commits them; external sends cannot be staged this way.",
+  "display_name": "One system stages an agent's file changes for the user to commit"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at b8785038; review/codex-review/review-surface-1-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the review-surface theme closeout only: the 3 statement drafts above, with their display names, and the 13 typed metadata entries in review/review-surface-1-metadata-2026-11-27.json, including the name-only change for explanations-helped-only-when-checking-cheaper (statement unchanged).
+- Direct edits with History (3 statements; no signed or READ record): show-checkable-evidence-not-explanations, render-approval-from-real-action, stage-file-effects-for-commit. No bundle refresh; review-surface/2's citation update is already in the repo.
