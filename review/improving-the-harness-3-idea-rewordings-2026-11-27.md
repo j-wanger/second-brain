@@ -96,7 +96,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement says merge gains were within seed noise and a gated merge did not beat no merge; merge effects were often comparable to seed variation, behaviour predicted merge acceptance, not deployment quality, and the gate did not reliably beat no merge.
 - Current (34 words): "Behaviour on examples, such as where exactly one is right, predicts kept merges far better than prompt text. Merge gains were small, within seed noise, and a behaviour-gated merge did not beat no merge."
 - Draft (34 words): "Behaviour on examples predicted kept merges far better than prompt text did, which is not deployment quality. Merge effects were small, often comparable to seed variation, and gated merges did not reliably beat none."
-- Display name: "Behaviour predicted kept merges better than text; merges seldom beat none" (slug kept; current "Combine search variants by their behaviour, not their text")
+- Display name: "Behaviour predicted kept merges better than text; gated merges did not reliably beat none" (slug kept; current "Combine search variants by their behaviour, not their text")
 - Path: direct statement edit with History at the theme closeout.
 
 ## record-variant-parent (technique; no direct record; evidence/record-variant-parent.md)
@@ -156,7 +156,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | coverage-gap-metric | technique | no direct record | 29 | 38 | unchanged |
 | optimizer-sees-recent-feedback | technique | no direct record | 27 | 36 | Show the optimizer its recent feedback; repeats may mean too-small changes |
 | weight-parents-by-descendants | technique | no direct record | 23 | 30 | Weighting a parent by its descendants' results is one option beside its own score |
-| merge-variants-by-behaviour | technique | no direct record | 34 | 34 | Behaviour predicted kept merges better than text; merges seldom beat none |
+| merge-variants-by-behaviour | technique | no direct record | 34 | 34 | Behaviour predicted kept merges better than text; gated merges did not reliably beat none |
 | record-variant-parent | technique | no direct record | 31 | 39 | unchanged |
 | skip-perfect-parents | technique | no direct record | 28 | 40 | A parent perfect on the sample may be skipped for mutation |
 | one-change-per-variant | technique | no direct record | 34 | 40 | unchanged |
