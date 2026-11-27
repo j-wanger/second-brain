@@ -1,5 +1,5 @@
 # evaluation/4: governing-idea rewordings and metadata inventory (2026-11-27)
-Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md (owner answer "Yes"). Signed ideas go through ./sb propose and owner acceptance at the evaluation theme closeout; unsigned ones are direct statement edits with History then. Signed records, all 50 live decision bundles and the agreement cache are unchanged now. Metadata fields are in review/evaluation-4-metadata-2026-11-27.json only (not repeated here).
+Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md (owner answer "Agreed"). Signed ideas go through ./sb propose and owner acceptance at the evaluation theme closeout; unsigned ones are direct statement edits with History then. Signed records, all 50 live decision bundles and the agreement cache are unchanged now. Metadata fields are in review/evaluation-4-metadata-2026-11-27.json only (not repeated here).
 
 ## holdout-matches-the-claim (principle; signed 2026-11-16T21:00:37.568Z)
 - Conflict: its statement fixes a samples-tasks-domains ladder as the holdout rule; evaluation/4 asks for evidence that can support the stated claim, lets regression and practice results support narrower claims, needs independent cases for broader ones and requires no new holdout for every small check.
@@ -25,7 +25,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## judge-run-monitors-within-task (principle; read)
 - Conflict: its statement makes within-task judging the rule for every run-success monitor; evaluation/4 assesses a monitor against its intended use and relevant simple alternatives, since predicting task difficulty can legitimately route work but does not show which attempt to stop.
 - Current (36 words): "A monitor that predicts whether a run will succeed is judged on runs of the same task, against a per-task base rate and a matched random choice. Pooled across tasks, its score mostly measures task difficulty."
-- Draft (36 words): "Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; pooled across tasks, its score mostly measures difficulty."
+- Draft (40 words): "Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; a pooled score can mostly reflect task difficulty, as in one study."
 - Display name: "Judge a run-success monitor for the decision it serves" (slug kept; current "Judge a run-success monitor within one task").
 - Path: direct statement edit with History at the evaluation theme closeout; its READ record (2026-11-16T21:07:42.484Z) and override preserved exactly, with no proposal or invented agreement.
 
@@ -39,22 +39,22 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## close-easier-paths-to-the-goal (principle; no direct record)
 - Conflict: its statement closes any easier route to the goal; evaluation/4 closes routes that bypass the capability claimed or violate requirements while allowing legitimate simpler solutions such as retrieval, caching or a different implementation.
 - Current (37 words): "If an eval environment also offers an easier route to the goal than the skill it names, agents take it and the pass rate measures that route. Close such routes, and record any that cannot be closed."
-- Draft (36 words): "If an eval environment offers a route that bypasses the skill claimed or violates requirements, the pass rate measures that route. Close such routes and record those left open, allowing legitimate simpler solutions such as caching."
+- Draft (36 words): "If an eval environment offers a route that bypasses the skill claimed or violates requirements, agents can pass without that skill. Close such routes and record those left open, allowing legitimate simpler solutions such as caching."
 - Display name: "An eval measures its named skill only if bypass routes are closed" (slug kept; current "An eval measures its named skill only if easier routes to the goal are closed").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## verify-arm-isolation (principle; no direct record)
 - Conflict: its statement verifies isolation from trajectories and fails or reruns contaminated trials; evaluation/4 inspects setup and access boundaries with logs and probes, treats a clean scan as no proof, and repairs and reruns, excludes transparently or narrows the claim, keeping the original attempt.
 - Current (34 words): "Before comparing experiment arms, verify from the trajectories that each arm received only the context it was meant to have, such as no aid reachable from the baseline, and fail or rerun contaminated trials."
-- Draft (37 words): "Before comparing experiment arms, check the setup, access boundaries and trajectories for whether each arm got only its intended context; a clean scan is not proof. Rerun, exclude transparently or narrow the claim, keeping the original attempt."
+- Draft (40 words): "Before comparing arms, check setup, access and trajectories for whether each arm got only intended context; a clean scan is not proof. Repair and rerun, exclude transparently or narrow an affected result that cannot support its claim, keeping the original."
 - Display name: "Check that each experiment arm got only its intended context" (slug kept; current "Check from the trajectories that each experiment arm got only its intended context").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## minimize-eval-to-production-gap (principle; no direct record)
 - Conflict: its statement makes removing harness cues the remedy; evaluation/4 checks important production differences, and the preread found neutral names reduce some cues but cannot establish production equivalence.
 - Current (35 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Remove cues that mark the harness, such as branded paths, variables, instructions and tool names."
-- Draft (37 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues such as branded names helps but does not establish equivalence."
-- Display name: unchanged ("Make an eval look like production, since an agent that knows it is tested may act differently").
+- Draft (35 words): "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues, with no demonstrated behaviour benefit."
+- Display name: "Check how an eval differs from production, since a tested agent may act differently" (slug kept; current "Make an eval look like production, since an agent that knows it is tested may act differently").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## plan-benchmark-retirement (process; no direct record)
@@ -100,9 +100,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## spec-and-tests-cover-each-other (technique; no direct record)
-- Conflict: its statement requires every tested behaviour to be in the instruction; evaluation/4 has expected behaviour follow from the accessible task, project contract and relevant conventions.
+- Conflict: its statement requires every tested behaviour to be in the instruction and every instructed behaviour tested; evaluation/4 has expected behaviour follow from the accessible task, project contract and relevant conventions.
 - Current (19 words): "Before admitting a task, check that every tested behaviour is in the instruction and every instructed behaviour is tested."
-- Draft (26 words): "Before admitting a task, check that what its tests check follows from the instruction, project contract or relevant conventions, and that every instructed behaviour is tested."
+- Draft (32 words): "Before admitting a task, check that what its tests check follows from the instruction, project contract or relevant conventions, and expose material instructed requirements left untested; a clearly limited check can stand."
 - Display name: unchanged ("Check instruction and tests against each other both ways").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -110,7 +110,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement marks any marker hit failed; evaluation/4 distinguishes possible exposure, observed use and demonstrated impact, and repairs and reruns, excludes transparently or narrows the claim, keeping the original attempt.
 - Current (36 words): "In the no-aid arm, scan every trajectory for the aid's markers, such as its loaded-content header or install path; mark any hit trial failed, write a report, and refuse to resume a run already holding contamination."
 - Draft (37 words): "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Treat a hit as possible exposure to investigate, then rerun, exclude transparently or narrow the claim, keeping the original."
-- Display name: unchanged ("Fail contaminated control trials and refuse to resume").
+- Display name: "Investigate aid markers in no-aid trials before using their results" (slug kept; current "Fail contaminated control trials and refuse to resume").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## graded-prompt-rewrites-to-typing (technique; no direct record)
@@ -123,14 +123,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## canary-isolation-calibration (technique; no direct record)
 - Conflict: its statement says the canary keeps any installed copy from leaking into an arm; evaluation/4 says a canary does not by itself prove isolation.
 - Current (35 words): "Before every eval, the agent in each arm must quote a random line only its own skill copy holds, and with no skill it must answer NO-SKILL, so no installed copy leaks into an arm."
-- Draft (34 words): "Before an eval, have each arm's agent quote a random line only its own skill copy holds, or answer NO-SKILL without one. A correct answer is evidence against cross-arm copies, not proof of isolation."
-- Display name: unchanged ("Prove eval-arm isolation with a canary line before each eval").
+- Draft (36 words): "Before an eval, have each arm's agent quote a random line only its own skill copy holds, or answer NO-SKILL without one. A correct answer is evidence about that copy, not proof other copies are inaccessible."
+- Display name: "A per-arm canary line gives evidence about installed skill copies" (slug kept; current "Prove eval-arm isolation with a canary line before each eval").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## egress-log-as-isolation-evidence (technique; no direct record)
-- Conflict: its statement says a clean log shows the run fetched nothing else; evaluation/4 treats such a scan as evidence, not proof by itself, of isolation.
+- Conflict: its statement says a clean log shows the run fetched nothing else and logs whether secrets were injected; evaluation/4 treats such a log as evidence, not proof by itself, of isolation, and logging stays scoped to where it matters, with secret names only, never values.
 - Current (38 words): "Log every allowed or blocked request as one JSON line (host, method, path without query, status, secrets injected). With an allowlist of only the model host, a log showing no other host shows the run fetched nothing else."
-- Draft (37 words): "Log every allowed or blocked request as one JSON line (host, method, path without query, status, secrets injected). With an allowlist of only the model host, a clean log is evidence, not proof, of no other fetch."
+- Draft (37 words): "Where isolation matters, log allowed and blocked requests (host, method, path without query, status, names of injected secrets, never values). With only the model host allowed, a clean log is evidence, not proof, of no other fetch."
 - Display name: unchanged ("Keep the egress proxy's request log as isolation evidence").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
@@ -140,25 +140,25 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | holdout-matches-the-claim | principle | signed 2026-11-16T21:00:37.568Z | 38 | 40 | Evidence is as general as the claim it supports |
 | benchmark-contamination | principle | signed 2026-11-16T21:06:52.241Z | 28 | 37 | unchanged |
 | freeze-memory-before-scoring | principle | signed 2026-11-16T05:57:10.545Z | 50 | 38 | Keep unintended answers and future information out of what is scored |
-| judge-run-monitors-within-task | principle | read | 36 | 36 | Judge a run-success monitor for the decision it serves |
+| judge-run-monitors-within-task | principle | read | 36 | 40 | Judge a run-success monitor for the decision it serves |
 | test-defenses-against-adaptive-attackers | principle | read | 35 | 36 | Test a defense against the adversary its claim covers |
 | close-easier-paths-to-the-goal | principle | no direct record | 37 | 36 | An eval measures its named skill only if bypass routes are closed |
-| verify-arm-isolation | principle | no direct record | 34 | 37 | Check that each experiment arm got only its intended context |
-| minimize-eval-to-production-gap | principle | no direct record | 35 | 37 | unchanged |
+| verify-arm-isolation | principle | no direct record | 34 | 40 | Check that each experiment arm got only its intended context |
+| minimize-eval-to-production-gap | principle | no direct record | 35 | 35 | Check how an eval differs from production, since a tested agent may act differently |
 | plan-benchmark-retirement | process | no direct record | 40 | 35 | Revisit a reused benchmark when its usefulness weakens |
 | score-under-meaning-preserving-changes | principle | no direct record | 38 | 38 | unchanged |
 | simulated-attackers-pass-when-goal-fails | pattern | no direct record | 34 | 33 | Simulated attackers are one way to test an agent's boundaries |
 | task-instruction-matches-hidden-tests | principle | no direct record | 39 | 36 | Check that a task's hidden tests follow from what the agent can see |
 | pretraining-familiarity-need-not-help | principle | no direct record | 28 | 33 | unchanged |
 | simulated-user-via-real-client | technique | no direct record | 38 | 33 | unchanged |
-| spec-and-tests-cover-each-other | technique | no direct record | 19 | 26 | unchanged |
-| fail-contaminated-trials-refuse-resume | technique | no direct record | 36 | 37 | unchanged |
+| spec-and-tests-cover-each-other | technique | no direct record | 19 | 32 | unchanged |
+| fail-contaminated-trials-refuse-resume | technique | no direct record | 36 | 37 | Investigate aid markers in no-aid trials before using their results |
 | graded-prompt-rewrites-to-typing | technique | no direct record | 30 | 30 | unchanged |
-| canary-isolation-calibration | technique | no direct record | 35 | 34 | unchanged |
+| canary-isolation-calibration | technique | no direct record | 35 | 36 | A per-arm canary line gives evidence about installed skill copies |
 | egress-log-as-isolation-evidence | technique | no direct record | 38 | 37 | unchanged |
 
 ## Scope and reconciliation
-- Scope: evaluation/4's bundle holds 254 items (13 ideas, 138 techniques, 103 evidence); the reviewer's preread targeted 61. This inventory read all 13 idea statements, frontmatter and incoming relations with reason text, and every technique statement matching a keyword scan for categorical or authority-bearing wording (about 80 of 138); the rest were not read for it.
+- Scope: evaluation/4's bundle holds 254 items (13 ideas, 138 techniques, 103 evidence); the reviewer's preread targeted 61, plus two complete annotations read by the reviewer during this review (fail-contaminated-trials-refuse-resume and egress-log-as-isolation-evidence), 63 in all. This inventory read all 13 idea statements, frontmatter and incoming relations with reason text, and every technique statement matching a keyword scan for categorical or authority-bearing wording (about 80 of 138); the rest were not read for it.
 - Direct records: judge-run-monitors-within-task and test-defenses-against-adaptive-attackers keep their READ records exactly; their drafts and metadata are direct edits with History, with no proposal or invented agreement.
 - Overlap with the evaluation/3 queue: review/evaluation-3-metadata-2026-11-27.json already queues freeze-memory-before-scoring's relation to score-decisions-as-made; it is not duplicated or rewritten here. This queue changes that idea's statement, display name and aliases only, different fields; the /3 relation text stays consistent with the draft (later information not passed off as available to the agent). No other slug and field overlaps the evaluation/1 to /3 queues, which are unchanged.
 - Flagged, not drafted: the remaining techniques are optional source designs (denied-read flags, file-open logs, sealed splits, canaries in other forms) consistent with evaluation/4 as options, not mandates.
@@ -187,7 +187,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "judge-run-monitors-within-task",
-  "draft": "Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; pooled across tasks, its score mostly measures difficulty.",
+  "draft": "Judge a run-success monitor against its intended use and simple alternatives. To choose among attempts at one task, judge it within that task against a per-task base rate; a pooled score can mostly reflect task difficulty, as in one study.",
   "display_name": "Judge a run-success monitor for the decision it serves"
  },
  {
@@ -197,18 +197,18 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "close-easier-paths-to-the-goal",
-  "draft": "If an eval environment offers a route that bypasses the skill claimed or violates requirements, the pass rate measures that route. Close such routes and record those left open, allowing legitimate simpler solutions such as caching.",
+  "draft": "If an eval environment offers a route that bypasses the skill claimed or violates requirements, agents can pass without that skill. Close such routes and record those left open, allowing legitimate simpler solutions such as caching.",
   "display_name": "An eval measures its named skill only if bypass routes are closed"
  },
  {
   "slug": "verify-arm-isolation",
-  "draft": "Before comparing experiment arms, check the setup, access boundaries and trajectories for whether each arm got only its intended context; a clean scan is not proof. Rerun, exclude transparently or narrow the claim, keeping the original attempt.",
+  "draft": "Before comparing arms, check setup, access and trajectories for whether each arm got only intended context; a clean scan is not proof. Repair and rerun, exclude transparently or narrow an affected result that cannot support its claim, keeping the original.",
   "display_name": "Check that each experiment arm got only its intended context"
  },
  {
   "slug": "minimize-eval-to-production-gap",
-  "draft": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues such as branded names helps but does not establish equivalence.",
-  "display_name": null
+  "draft": "An agent that can tell it is in an evaluation may behave differently, so a score can misstate production behaviour. Check important production differences; removing harness cues may reduce cues, with no demonstrated behaviour benefit.",
+  "display_name": "Check how an eval differs from production, since a tested agent may act differently"
  },
  {
   "slug": "plan-benchmark-retirement",
@@ -242,13 +242,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "spec-and-tests-cover-each-other",
-  "draft": "Before admitting a task, check that what its tests check follows from the instruction, project contract or relevant conventions, and that every instructed behaviour is tested.",
+  "draft": "Before admitting a task, check that what its tests check follows from the instruction, project contract or relevant conventions, and expose material instructed requirements left untested; a clearly limited check can stand.",
   "display_name": null
  },
  {
   "slug": "fail-contaminated-trials-refuse-resume",
   "draft": "In the no-aid arm, scan trajectories for the aid's markers, such as its loaded-content header or install path. Treat a hit as possible exposure to investigate, then rerun, exclude transparently or narrow the claim, keeping the original.",
-  "display_name": null
+  "display_name": "Investigate aid markers in no-aid trials before using their results"
  },
  {
   "slug": "graded-prompt-rewrites-to-typing",
@@ -257,12 +257,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "canary-isolation-calibration",
-  "draft": "Before an eval, have each arm's agent quote a random line only its own skill copy holds, or answer NO-SKILL without one. A correct answer is evidence against cross-arm copies, not proof of isolation.",
-  "display_name": null
+  "draft": "Before an eval, have each arm's agent quote a random line only its own skill copy holds, or answer NO-SKILL without one. A correct answer is evidence about that copy, not proof other copies are inaccessible.",
+  "display_name": "A per-arm canary line gives evidence about installed skill copies"
  },
  {
   "slug": "egress-log-as-isolation-evidence",
-  "draft": "Log every allowed or blocked request as one JSON line (host, method, path without query, status, secrets injected). With an allowlist of only the model host, a clean log is evidence, not proof, of no other fetch.",
+  "draft": "Where isolation matters, log allowed and blocked requests (host, method, path without query, status, names of injected secrets, never values). With only the model host allowed, a clean log is evidence, not proof, of no other fetch.",
   "display_name": null
  }
 ]
