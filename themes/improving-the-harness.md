@@ -1,6 +1,6 @@
 ---
 name: Improving the harness
-status: proposed
+status: agreed
 ---
 Act on a real need, risk or opportunity; fix the actual mechanism at a fitting scope; choose scaffold or model changes by need. Accept changes on evidence fitting the configuration and claim, honest about exposure and uncertainty, checking what they could break. Optimize intended outcomes with fit-for-purpose signals and independent outcome evidence; keep safety text out of the optimizer's reach. Put changes into use proportionately, with usable stop and recovery, and keep or retire aids by purpose and evidence.
 
@@ -95,3 +95,4 @@ Act on a real need, risk or opportunity; fix the actual mechanism at a fitting s
 - 2026-11-27 (improving-the-harness/8 walkthrough): the summary's retirement clause, the retirement section's Default, Why and Changes when, cost line 2 (recovery needs a usable permitted path) and trial 3 (optional, not run, informing value in tested conditions) aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-8-retiring-an-aid.md); the theme record is re-recorded at the theme closeout.
 - 2026-11-27 improving-the-harness closeout (reviewer's closeout read, no new owner choice): the trigger section's Changes when aligned with agent-memory/7 (a single case may inform work as tentative, attributed data; transfer claims need independent support; active instructions need admission); the retirement Changes when also covers kept aids proving harmful or unnecessary; trials 1, 2, 4 and 5 now say they inform or test their question in that setting, designs unchanged and no run authorized; the last project line marked as part of the prior assessment; offsetting trims in this theme's own closeout wording (rollout Default and Why, scoring Changes when, retirement Why, judge-mode sentence, detector sentence).
 - 2026-11-27 p: text changed since sign-off; back to proposed
+- 2026-11-27 p: signed off in the Atlas
