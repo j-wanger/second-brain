@@ -203,3 +203,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 3ff6ff21; review/codex-review/evaluation-3-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the fourteen drafts above (38, 38, 36, 39, 37, 36, 34, 31, 38, 38, 33, 34, 39 and 35 words as listed), with their display names, and the eight typed metadata entries in review/evaluation-3-metadata-2026-11-27.json.
+- Signed (9; ./sb propose, owner acceptance under the standing recording authorization, export, pull at the closeout; signatures intact until then): obligations-before-prohibitions, no-weighted-composite-score, open-output-over-multiple-choice, score-final-state, score-decisions-as-made, count-feedback-rounds, passing-code-still-erodes, trivial-baseline-beside-skewed-scores, evaluate-memory-over-time. Direct edits with History (5): pass-rate-hides-code-efficiency, penalise-each-defect-once, score-decisions-with-probabilities, score-process-from-the-log, state-the-score-definition.
+- freeze-memory-before-scoring (evaluation/4, pending) carries one queued relation-text change only. No bundle refresh from evaluation/3; the cumulative evaluation queue is 31 drafts, 25 metadata fields and one bundle refresh (decision:context-engineering/4).
