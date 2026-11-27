@@ -165,7 +165,7 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 - decisions/verification/07-what-does-a-revision-loop-get-back-from-a-check-and-what-dec.md: principle, Default, Why, Changes when and check replaced (audit passes at f40d3b43).
 - decisions/verification/08-how-is-work-sized-and-routed-so-review-can-see-its-defects.md: principle, Default, Why, Changes when and check replaced (audit passes at 19d686ff).
 - decisions/verification/09-how-do-you-know-a-check-can-be-trusted.md: principle, Default, Why, Changes when and check replaced; Open section added (audit passes at b6aa00fa).
-- decisions/verification/10-how-is-a-test-suite-kept-so-its-failures-are-real-and-point-to.md: principle, Default, Why, Changes when and check replaced; Open section added; audit open.
+- decisions/verification/10-how-is-a-test-suite-kept-so-its-failures-are-real-and-point.md: principle, Default, Why, Changes when and check replaced; Open section added; audit open.
 - decisions/verification/11 and review-surface/05: Open and History only (verification/9; /11 gains an Open section); main texts unchanged.
 - decisions/agent-boundaries/04 and review-surface/03: Open and History only (verification/8); main texts unchanged.
 - decisions/verification/01 and /02: Open and History only (verification/7); main texts unchanged.
