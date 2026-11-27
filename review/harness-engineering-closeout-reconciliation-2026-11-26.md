@@ -107,10 +107,10 @@ Minimal current-policy alignment: six exact edits, body 899 -> 893 words (cap 90
 
 ## 6. Candidate edits applied for review (reversible; one commit)
 - The 35 unsigned statement edits (with display names where drafted), choose-the-work-mode, the 54 metadata edits, the four map/1 substitutions, the map theme edits and the harness-engineering/4 Open cleanup are applied as candidates, each with a History line. The 12 signed statements and their display names are not touched until phase A's pull.
-- Three accepted drafts failed lint as statements and were adjusted for the reviewer's check, same meaning:
+- Three accepted drafts failed lint as statements and were adjusted for the reviewer's check (the first two are punctuation only):
   - remind-holder-of-stalled-work: three sentences joined to two (a semicolon before "in one trial").
   - seed-the-loop-with-a-draft: three sentences joined to two ("preserving source and status; check it, and revise or discard it only within existing authority").
-  - busy-agent-input-steered-or-queued: the body exceeded its 250-word cap, so the statement drops "sent", "for after it" (now "queued") and "honestly" (40 -> 35 words).
+  - busy-agent-input-steered-or-queued (for the reviewer's decision): the exact accepted 40-word statement makes the body 254 words against lint's 250 cap, and the statement is the only new text in that body. The candidate is 36 words (body 250): "Input to a working agent is steered into the turn at a safe point, queued for after it, or redirects it keeping completed work, never silently dropped or replaced; unsupported or unknown delivery is reported honestly." It drops "sent" and "running" and joins the sentences; "queued for after it" and "honestly" stay.
 - Map theme conflict 2 (reviewer request): the operative clause "Context reduces only where content enters, never by rewriting seen history" and the raw-versus-reduced Open framing are replaced by task-fit forms and proportionate compaction under agent-memory/4 and context-engineering/7, keeping sources and recovery paths, with the older stricter rules (model-history-changed-only-where-content-enters, reduce-bulky-input-before-the-model-reads-it, raw-value-summary-key) marked conditional under those decisions. raw-value-summary-key keeps its signed record (2026-11-16T05:39:06.208Z) and is not re-signed. Map body 895 words (cap 900). Exact edits: review/harness-engineering-closeout-map-theme-2026-11-26.json.
 
 ## 7. Closeout sequence (two phases)
