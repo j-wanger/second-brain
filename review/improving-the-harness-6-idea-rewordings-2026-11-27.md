@@ -116,3 +116,64 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Overlap with the improving-the-harness/1 to /5 queues: none of these items. No field here duplicates a prior field, and those queues stay exactly as accepted.
 - Earlier queues naming these items: graded-verdicts-when-judge-is-reward in review/verification-9-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/evaluation-3-metadata-2026-11-27.json; keep-detectors-out-of-the-objective in review/verification-7-idea-rewordings-2026-11-26.md; keep-detectors-out-of-the-objective in review/verification-7-metadata-2026-11-26.json; keep-detectors-out-of-the-objective in review/verification-9-idea-rewordings-2026-11-26.md; test-defenses-against-adaptive-attackers in review/evaluation-4-idea-rewordings-2026-11-27.md; test-defenses-against-adaptive-attackers in review/evaluation-4-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
 - Cumulative improving-the-harness queue after /6: 71 drafts (12 signed; /6: 1 signed, 9 direct), 47 metadata fields (three of them /6 Implementations annotation repairs), one historical Notes replacement, eleven refreshes (the earlier ten plus item-based evaluation/4).
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "keep-detectors-out-of-the-objective",
+  "draft": "A detector optimized against can stop seeing what it was built to catch. Use one in a reward or selection only when justified and checked, with independent outcome evidence.",
+  "display_name": "A detector you optimize against needs independent checks"
+ },
+ {
+  "slug": "graded-verdicts-when-judge-is-reward",
+  "draft": "When a model judge's per-criterion verdicts are an optimization reward, pass/fail verdicts can hide a policy stretching scores away from the cutoff, and graded verdicts can expose it where grades are meaningful and reliably judged; no scale guarantees gaming resistance.",
+  "display_name": "Graded judge verdicts can expose stretches pass/fail hides"
+ },
+ {
+  "slug": "credit-calls-not-episodes",
+  "draft": "An episode's success reward cannot tell a call that helped from one the run survived. Where that attribution matters, step-level evidence such as call against skip from one state can help, if its state, alternatives and horizon fit.",
+  "display_name": "Credit individual calls where attribution matters"
+ },
+ {
+  "slug": "cost-penalty-within-reward-tier",
+  "draft": "When a training reward also penalizes cost, such as turns taken, comparing cost only among samples that reached the same reward is one design; choose by the permitted tradeoff and full cost, without discouraging needed checking or recovery.",
+  "display_name": "Comparing cost among equally successful samples is one design"
+ },
+ {
+  "slug": "three-grades-with-margin-monitor",
+  "draft": "One design keeps at least three grades {0, 0.5, 1}, monitors grade margins and pairwise tables, and treats any departure as a trigger for gold labels, an independent judge or a person reading outputs.",
+  "display_name": "One design keeps three grades and monitors grade margins"
+ },
+ {
+  "slug": "same-tier-turn-penalty",
+  "draft": "One trainer finds the fewest turns among same-tier samples in a rollout group and halves the reward of any at that tier using more than 8 turns beyond it, so longer runs receive less reward (unmeasured).",
+  "display_name": "One trainer halves the reward of a winner that took many more turns than its peers"
+ },
+ {
+  "slug": "vanished-finding-never-auto-closes",
+  "draft": "One design records audit findings as append-only obligations; a finding missing from a later report is marked an unresolved disappearance rather than closed, since a vanished finding alone does not show a fix.",
+  "display_name": "One design keeps a vanished audit finding open"
+ },
+ {
+  "slug": "cot-monitor-recall",
+  "draft": "Before any optimization against it, a model monitor reading an agent's reasoning, tool calls and patches caught 95% of coding reward hacks of two regex-found kinds; one reading only actions caught 60%.",
+  "display_name": null
+ },
+ {
+  "slug": "hack-penalty-prevented-hacking",
+  "draft": "In production coding RL environments with known hacks, a dedicated reward-hack classifier penalty prevented hacking, and added mid-run it reversed most of the misalignment that hacking had caused.",
+  "display_name": "A reward-hack classifier penalty prevented known hacks in one training setup"
+ },
+ {
+  "slug": "call-bonus-drove-overuse",
+  "draft": "In ALFWorld, adding a bonus for successful skill calls to an episode reward raised calls per episode from 2.55 to 4.16 and cut success to 49.2%, invocation precision 17.3%; step-level preference training reached 86.7% with 97.0% precision.",
+  "display_name": "In one setup, rewarding successful skill calls drove overuse and cut success"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 6481b184; review/codex-review/improving-the-harness-6-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 10 drafts above, with their display names, and the 9 typed metadata entries in review/improving-the-harness-6-metadata-2026-11-27.json, including the three exact Implementations line replacements (graded-verdicts theorem and CATJudge lines; keep-detectors first line with its policy note).
+- Signed, via ./sb propose and owner acceptance (1): keep-detectors-out-of-the-objective. Direct edits with History (9): graded-verdicts-when-judge-is-reward, credit-calls-not-episodes, cost-penalty-within-reward-tier, three-grades-with-margin-monitor, same-tier-turn-penalty, vanished-finding-never-auto-closes, cot-monitor-recall, hack-penalty-prevented-hacking, call-bonus-drove-overuse. test-defenses-against-adaptive-attackers keeps its READ record exactly; its relation reason is a direct metadata edit, no proposal.
+- Refreshes: new item-based evaluation/4; verification/6's title-citation refresh already queued by improving-the-harness/1 and covering this change. The /1 to /5 queues are unchanged. Cumulative improving-the-harness queue: 71 drafts (12 signed), 47 metadata fields, one historical Notes replacement, eleven refreshes (evaluation/8, harness-engineering/3, evaluation/4, agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
