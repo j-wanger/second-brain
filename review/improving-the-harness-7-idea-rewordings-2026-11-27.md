@@ -112,3 +112,60 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Overlap with the improving-the-harness/1 to /6 queues: close-the-production-loop, stage-harness-change-live. close-the-production-loop: /1 queues its statement, display name, io, five relation reasons, the capture-note replacement and a History line; this queue supersedes only /1's controls-follow-cost-level after-value, sequentially and explicitly (current value, /1's queued value, next value in the metadata entry), and adds the stage-harness-change-live relation, the shadow-note replacement and a History line applied after /1's. stage-harness-change-live: /5 queues its relation to select-changes-with-the-deployed-agent, unchanged here. Those queues stay byte-exact.
 - Earlier queues naming these items: close-the-production-loop in review/evaluation-8-idea-rewordings-2026-11-27.md; close-the-production-loop in review/evaluation-8-metadata-2026-11-27.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
 - Counts: /7 has 9 drafts and 7 metadata entries, one of them a sequential supersession of an improving-the-harness/1 field. Cumulative improving-the-harness queue after /7: 80 drafts (12 signed; /7: 0 signed, 9 direct), 54 metadata entries across 53 distinct fields (the superseding entry shares its field with /1's), two historical Notes replacements (/1 capture note, in the /1 drafts file; /7 level B shadow note, also a typed entry in the /7 metadata file), refreshes: eleven earlier plus evaluation/3, harness-engineering/1.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "stage-harness-change-live",
+  "draft": "Put an accepted harness change into use through the authorized path by the simplest rollout that manages its consequences, such as direct use with outcome checks, shadow, limited exposure or gradual expansion, with a usable stop and recovery.",
+  "display_name": "Put a harness change into use proportionately, with usable stop and recovery"
+ },
+ {
+  "slug": "check-own-instructions-current",
+  "draft": "A long-lived agent checks where it matters whether the instructions it runs are still permitted for its work; if not, it stops or constrains that work until brought current, while a merely newer publication need not stop it.",
+  "display_name": "A long-lived agent checks its instructions are still permitted for its work"
+ },
+ {
+  "slug": "roll-back-to-shadow-before-kill-switch",
+  "draft": "When a guard metric crosses its trigger (send p95 more than 5% over baseline), one supervisor first drops the change to shadow mode, keeping trace data, then uses the kill switch if still elevated after 2 minutes.",
+  "display_name": "One supervisor rolls back to shadow first, then the kill switch"
+ },
+ {
+  "slug": "serve-new-while-old-runs-for-comparison",
+  "draft": "One rollout adds a compare stage between shadow and cutover: once shadow metrics pass its gates (equivalent results at least 75%, new-path errors under 1%, overlap at least 70%), users get new results while the old path runs, divergence logged.",
+  "display_name": "One rollout serves the new path while the old one still runs for comparison"
+ },
+ {
+  "slug": "canary-mode-lets-only-low-risk-effects-act",
+  "draft": "One supervisor stages go-live by the risk of its effects: shadow observes but emits nothing, canary sends only advisories and probes, and only live may force-release file reservations. Unknown or empty mode values fall back to shadow.",
+  "display_name": "One supervisor's canary mode lets only lower-risk effects act"
+ },
+ {
+  "slug": "shadow-single-turns-canary-sessions",
+  "draft": "A shadow run of a multi-turn agent diverges from the live conversation after the first differing response. One approach shadows single-turn parts with tools stubbed or read-only, and uses simulations, isolated tests or authorized canaries for whole sessions.",
+  "display_name": "One approach shadows single-turn parts and tests whole sessions by other suitable means"
+ },
+ {
+  "slug": "dry-run-rule-over-history",
+  "draft": "Replaying a labelling rule over past records without acting, explaining changed labels, can check its decisions before live use; live consequences need suitable evidence.",
+  "display_name": "A labelling rule can be replayed over history before it acts"
+ },
+ {
+  "slug": "decision-point-off-shadow-active",
+  "draft": "One design gives each point where a model judge decides three modes: off, shadow (asked and logged while the host's fallback acts) and active, promoting a point to active on numbers from real sessions.",
+  "display_name": "One design runs each model decision point off, shadow or active"
+ },
+ {
+  "slug": "guard-metric-with-rollback",
+  "draft": "One team rolled a feature out to the whole population after trials, monitoring safety metrics beside its goal metric, with rollback on regression.",
+  "display_name": "One team rolled out with a guard metric watched beside the goal metric"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at c6738a39; review/codex-review/improving-the-harness-7-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 9 drafts above, with their display names, and the 7 typed metadata entries in review/improving-the-harness-7-metadata-2026-11-27.json, including the close-the-production-loop level B shadow-note replacement and the check-own-instructions-current spool line replacement.
+- All 9 are direct edits with History, none signed or READ: stage-harness-change-live, check-own-instructions-current, roll-back-to-shadow-before-kill-switch, serve-new-while-old-runs-for-comparison, canary-mode-lets-only-low-risk-effects-act, shadow-single-turns-canary-sessions, dry-run-rule-over-history, decision-point-off-shadow-active, guard-metric-with-rollback.
+- Sequencing: apply improving-the-harness/1's close-the-production-loop entries first (statement, display name, io, relation reasons, capture-note replacement, History line), then this queue's; the controls-follow-cost-level entry here replaces /1's queued after-value, whose bytes stay in its queue.
+- Refreshes: new item-based harness-engineering/1 (decision-point-off-shadow-active) and evaluation/3 (guard-metric-with-rollback). The /1 to /6 queues are unchanged. Cumulative improving-the-harness queue: 80 drafts (12 signed, 68 direct), 54 metadata entries across 53 distinct fields, two historical Notes replacements (/1 capture note, /7 level B shadow note), thirteen refreshes (evaluation/8, harness-engineering/3, evaluation/4, agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3, harness-engineering/1, evaluation/3).
