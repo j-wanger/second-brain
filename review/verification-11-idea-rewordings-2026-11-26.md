@@ -52,3 +52,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## Bundle refreshes at the closeout
 - decision:context-engineering/2: record-why-each-instruction-exists (new)
 None of the three governing ideas is in an agreed bundle; each listed bundle includes an idea whose relation metadata these candidates would change. Re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 851c45fa; review/codex-review/verification-11-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the three drafts above (38, 37 and 36 words), with their display names, and the eleven metadata entries in review/verification-11-metadata-2026-11-26.json.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; signature intact until then): exceptions-retire-by-check. Direct edit with History: checks-judged-by-action, its READ record (2026-11-16T21:21:39.209Z) and override preserved exactly, with no proposal or invented agreement; and more-findings-dilute-each.
+- The advise-not-gate-quality-checks relation to checks-judged-by-action is applied once at the closeout from this full substitution, superseding the verification/6 suffix candidate for that field.
+- Bundle refreshes: decision:context-engineering/2 new; ten queued in total.
