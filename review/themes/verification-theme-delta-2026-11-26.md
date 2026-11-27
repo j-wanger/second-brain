@@ -1,19 +1,19 @@
 # Verification theme: framing changes of 2026-11-26
 
-Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment against the earlier agree-in-writing rule, not rechecked). The reviewer's preliminary findings (before implementation; the premise claim bounded to its one case; lightening never dropping the required basis, preserved behaviour or controls) are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until this candidate).
+Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md (owner answer "Yes" on verification/1), for the opening's first sentence, the what-done-means section's Default, Why and Changes when, the premise line under Where being wrong costs most, trial 5, the matching tension and one nana-pi grade (marked as a prior assessment, not rechecked; shortened to the same meaning in the verification/2 candidate to fit the cap); sources/owner/2026-11-26-walkthrough-verification-2-checkers-and-context.md (owner answer "Agreed" on verification/2), for the opening's checking sentence, the who-checks and what-the-checker-is-given sections, the false-pass cost line, trials 2 and 3, the independence tension and two project grades (marked as prior assessments, not rechecked). The reviewer's findings on both candidates are applied. Compared with themes/verification.md at 70910d48 (the theme file is unchanged from 70910d48 until these candidates).
 
 ## The previous signed record (preserved, unchanged)
-- consumption/agreed.json key theme:verification, state agreed, at 2026-11-22T00:46:06.521Z; statement SHA-256 1b6fa386412fcaa18828fb41e16620c4d1d22bba20931b7539b73c88af4d460a.
+- consumption/agreed.json key theme:verification, state agreed, at 2026-11-22T00:46:06.521Z; statement SHA-256 1b6fa386412fcaa18828fb41e16620c4d1d22bba20931b7539b73c88af4d460a, equal byte for byte to the theme body at 70910d48.
 - Live copy: review/atlas-pulls/2026-11-26-6/state/theme:verification.json. Neither is edited, and no live acceptance is created.
 
-## Changes (6 blocks)
+## Changes (11 blocks)
 - Before:
 
-      Agree what done means before work starts, including whether the work should exist.
+      Agree what done means before work starts, including whether the work should exist. Then let someone other than the maker judge it, measured by how often it passes wrong work, the costliest error.
 
   After:
 
-      Before implementation, establish what success means from the intended outcome, including whether the work should exist.
+      Before implementation, establish what success means from the intended outcome, including whether the work should exist. Then keep required independent checks, judged by what they catch and miss, weighed by each error's consequences.
 
 - Before:
 
@@ -29,11 +29,49 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
 - Before:
 
-      Close behind: a wrong premise, which passes every review. Check the premise at plan time [[review-checks-correctness-not-need]].
+      **Default:** Not the maker. Whoever judges whether work is right, including whether it is done, did not make it, and is measured by how often it passes wrong work [[independent-verifier]]. Run several checkers built by different methods and combine their findings, rather than only tuning one [[union-of-checkers-catches-more]]; reruns of one model checker can also find what one run misses [[rerun-one-checker-and-merge]].
+      **Why:** A pass stops the loop, so a false pass is silent and final. Differently built checkers miss different cases: a union of reviewer configurations found clearly more than the best single one [[complementary-reviewers-union]].
+      **Changes when:** Findings are merged with no selector: a second reviewer can add false findings faster than catches [[reviewer-union-lowered-f1]]. Exception: a checker weaker than the maker at the task added nothing; a plan critic helped only when it was the better planner [[plan-critic-helped-only-when-stronger]]. Whether a second model family counts as "built differently" is open (see Tensions).
 
   After:
 
-      Close behind: a wrong premise, which review of the work can miss. Check the work against the request and the project's purpose before implementation [[review-checks-correctness-not-need]].
+      **Default:** Keep required independent acceptance; the maker's own checks do not replace it. A person, code, a model or a mix may check; a fresh conversation, provider or label alone is not independence [[independent-verifier]]. Judge arrangements by wrong work passed and correct work rejected; add or replace checkers when the gain justifies cost and false alarms [[union-of-checkers-catches-more]]; reruns can catch what one run misses [[rerun-one-checker-and-merge]].
+      **Why:** A false pass can stop the loop silently, so weigh each error by its consequences. Differently built checkers miss different cases: a union of reviewer configurations found clearly more than the best single one [[complementary-reviewers-union]].
+      **Changes when:** Findings are merged with no selector: a second reviewer can add false findings faster than catches [[reviewer-union-lowered-f1]]. Contribution is measured, not assumed: a plan critic helped only when it was the better planner [[plan-critic-helped-only-when-stronger]]. Whether a second model family counts as "built differently" is open (see Tensions).
+
+- Before:
+
+      **Default:** Split by role. A test writer or oracle gets intent and interface, not the implementation: one shaped by the code encodes its bugs, and warning it the code may be buggy does not help [[checker-sees-intent-not-code]]. A reviewer gets the intent, the interface and the knowledge outside the diff that its checks need [[diff-only-review-misses-outside-knowledge]], plus narrow, named checks instead of an open request [[scope-model-reviewer-to-narrow-checks]].
+
+  After:
+
+      **Default:** Give the checker the requirements, the work and the context it needs, fitted to its role; maker conclusions stay claims [[diff-only-review-misses-outside-knowledge]]. Take expectations from requirements and independent evidence; code can help, but a checker shaped by it can encode its bugs [[checker-sees-intent-not-code]]. Check tests too; never copy output just to pass. Narrow checks focus a reviewer; someone still covers the whole outcome [[scope-model-reviewer-to-narrow-checks]].
+
+- Before:
+
+      **Changes when:** Documentation is thin: showing the reference code helped only where docstrings were thin [[reference-code-helped-only-thin-docstrings]].
+
+  After:
+
+      **Changes when:** Reference code helped only where docstrings were thin [[reference-code-helped-only-thin-docstrings]].
+
+- Before:
+
+      Most expensive, and silent: a checker that passes wrong work. It stops the loop and nothing downstream looks again [[independent-verifier]]; one consumer project does not measure it, the other only on planted panels with one model. Close behind: a wrong premise, which passes every review. Check the premise at plan time [[review-checks-correctness-not-need]].
+
+  After:
+
+      Often most expensive, and silent: a checker that passes wrong work where nothing downstream looks again [[independent-verifier]]; one consumer project does not measure it, the other only on planted panels with one model. Close behind: a wrong premise, which review of the work can miss. Check the work against the request and the project's purpose before implementation [[review-checks-correctness-not-need]].
+
+- Before:
+
+      2. **Another family as a filtered extra finder.** A same-family named-check pair plus an other-family run, against the same pair plus a third same-family run, each arm's third run filtered by the same blind recheck, on plants hard enough to avoid the ceiling. Run count is held equal, so the control separates family from one more run. If the other-family mix catches more at no more false alarms, the second family becomes a default. Settles the cross-family question in [[union-of-checkers-catches-more]] [[other-family-lens-verifier-caught-same-family-misses]].
+      3. **A selector for merged runs.** Keep a flag only if a second run or recheck confirms it, against merging with no selector. If the selector keeps the merged catches at fewer false alarms, it becomes the default. Settles [[rerun-one-checker-and-merge]].
+
+  After:
+
+      2. **Another family as a filtered extra finder.** A same-family named-check pair plus an other-family run, against the same pair plus a third same-family run, each arm's third run filtered by the same blind recheck, on plants hard enough to avoid the ceiling. Run count is held equal, so the control separates family from one more run. If its catches justify the full cost, delay and false alarms, it is used where misses cost most. Settles the cross-family question in [[union-of-checkers-catches-more]] [[other-family-lens-verifier-caught-same-family-misses]].
+      3. **Combining findings.** Compare evidence-based filtering with unfiltered merging; retain demonstrated defects even when reruns miss them. Adopt filtering only when its catches, false alarms, full cost and delay justify it. Settles [[rerun-one-checker-and-merge]].
 
 - Before:
 
@@ -45,20 +83,34 @@ Source: sources/owner/2026-11-26-walkthrough-verification-1-outcome-and-done.md 
 
 - Before:
 
+      - **Which independence counts.** Whether a second model family is an independent checker: own runs and an outside study disagree [[cross-family-verifier-pair-added-0-012]] [[cross-model-pair-union-beat-same-model-pair]] [[other-family-lens-verifier-caught-same-family-misses]]; trial 2 decides.
       - **Agree done first.** Its support shows grading by state, not the value of agreeing first [[agree-done-before-work]]; trial 5 decides.
 
   After:
 
+      - **Which independence counts.** Whether a second model family adds independent catches (family alone is not independence): own runs and an outside study disagree [[cross-family-verifier-pair-added-0-012]] [[cross-model-pair-union-beat-same-model-pair]] [[other-family-lens-verifier-caught-same-family-misses]]; trial 2 decides.
       - **How to establish the basis.** Its support shows grading by state, not which way of establishing the basis pays [[agree-done-before-work]]; trial 5 decides.
 
 - Before:
 
+      - Nothing measures how often reviews pass wrong work [[independent-verifier]]; the reviewer has no unclear verdict, and the request is still an open review [[scope-model-reviewer-to-narrow-checks]].
       - Plans get no review round [[review-checks-correctness-not-need]]; the Validation line is not agreed with the reviewer before the build [[agree-done-before-work]].
 
   After:
 
-      - Plans get no review round [[review-checks-correctness-not-need]]; the Validation line is not agreed with the reviewer before the build [[agree-done-before-work]] (a prior assessment against the earlier agree-in-writing rule, not rechecked; verification/1 no longer requires that agreement).
+      - Nothing measures how often reviews pass wrong work [[independent-verifier]]; the reviewer has no unclear verdict, and the request is still an open review [[scope-model-reviewer-to-narrow-checks]] (prior, not rechecked; an open review is not itself a gap).
+      - Plans get no review round [[review-checks-correctness-not-need]]; the Validation line is not agreed with the reviewer before the build [[agree-done-before-work]] (prior, not rechecked; no longer required).
+
+- Before:
+
+      - The two verifier runs share one brief and model, reruns rather than differently built checkers, merged with no selector [[union-of-checkers-catches-more]] [[rerun-one-checker-and-merge]]; the brief now names a scope check and an attachment-and-duplicate check [[scope-model-reviewer-to-narrow-checks]], measured on planted panels with one model family [[measure-checker-on-a-panel]]; nothing re-measures the verifier when its model or brief changes, and the revised scope wording was not re-run [[remeasure-checker-on-change]].
+
+  After:
+
+      - The two verifier runs share one brief and model, reruns rather than differently built checkers, merged with no selector [[union-of-checkers-catches-more]] [[rerun-one-checker-and-merge]] (prior, not rechecked; model diversity and a dedicated selector are not mandatory); the brief now names a scope check and an attachment-and-duplicate check [[scope-model-reviewer-to-narrow-checks]], measured on planted panels with one model family [[measure-checker-on-a-panel]]; nothing re-measures the verifier when its model or brief changes, and the revised scope wording was not re-run [[remeasure-checker-on-change]].
 
 ## Related decision changes
-- decisions/verification/01-what-does-done-mean-and-when-is-it-agreed.md: principle, Default, Why, Changes when and check replaced; audit open.
-- decisions/context-engineering/08-what-does-the-agent-do-when-task-information-is-missing-or-a.md: Open and History only (verification/1 now owner-approved and compatible); main text unchanged.
+- decisions/verification/01-what-does-done-mean-and-when-is-it-agreed.md: principle, Default, Why, Changes when and check replaced (audit passes at 9b87a12b); Open note on the owner-approved verification/2 (Open and History only).
+- decisions/verification/02-who-checks-the-work-and-what-are-they-given.md: principle, Default, Why, Changes when and check replaced; audit open.
+- decisions/context-engineering/08-what-does-the-agent-do-when-task-information-is-missing-or-a.md: Open and History only (verification/1).
+- decisions/harness-engineering/03, /07, /10 and /11, and decisions/review-surface/01 and /02: Open and History only (verification/2); main texts unchanged, review-surface policy not adopted.
