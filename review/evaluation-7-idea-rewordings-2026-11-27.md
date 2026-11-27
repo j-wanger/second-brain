@@ -39,7 +39,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## judge-part-changes-by-whole-run (principle; signed 2026-11-17T12:16:20.169Z)
 - Conflict: its statement requires measuring the part's share and judging any part change by the whole run's time, calls and cost; evaluation/7 keeps component benchmarks useful within scope and requires relevant whole-workflow evidence for workflow claims, with no compulsory measure trio or prior profiling.
 - Current (40 words): "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little."
-- Draft (36 words): "A faster or cheaper part does not make a faster or cheaper whole run. For workflow claims, check relevant whole-workflow outcomes and costs; a big gain in a small share, or one offset elsewhere, moves little."
+- Draft (32 words): "A faster or cheaper part alone does not establish an overall benefit. For workflow claims, check relevant outcomes and total costs, including downstream effects; component measurements remain useful within their stated scope."
 - Display name: "Judge a part's workflow benefit by the whole run" (slug kept; current "Judge a change to one part by the whole run").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -205,7 +205,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | compare-like-windows | principle | no direct record | 38 | 33 | A live before-and-after comparison needs comparable conditions or a qualified claim |
 | cost-beside-accuracy | principle | signed 2026-11-16T20:54:23.861Z | 35 | 36 | Report full relevant cost beside quality, against simpler baselines where useful |
 | fork-state-per-stage | process | signed 2026-11-16T05:56:48.113Z | 30 | 33 | Isolate stages on copies of a verified state where the question needs it |
-| judge-part-changes-by-whole-run | principle | signed 2026-11-17T12:16:20.169Z | 40 | 36 | Judge a part's workflow benefit by the whole run |
+| judge-part-changes-by-whole-run | principle | signed 2026-11-17T12:16:20.169Z | 40 | 32 | Judge a part's workflow benefit by the whole run |
 | replay-diff-regression-noise-or-drift | principle | no direct record | 35 | 35 | unchanged |
 | absent-everything-control | technique | no direct record | 31 | 32 | Run a control arm with optional context off |
 | before-after-windows-must-match | technique | no direct record | 32 | 34 | Record a harness change with its comparison window and comparability |
@@ -272,7 +272,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "judge-part-changes-by-whole-run",
-  "draft": "A faster or cheaper part does not make a faster or cheaper whole run. For workflow claims, check relevant whole-workflow outcomes and costs; a big gain in a small share, or one offset elsewhere, moves little.",
+  "draft": "A faster or cheaper part alone does not establish an overall benefit. For workflow claims, check relevant outcomes and total costs, including downstream effects; component measurements remain useful within their stated scope.",
   "display_name": "Judge a part's workflow benefit by the whole run"
  },
  {
