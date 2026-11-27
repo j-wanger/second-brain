@@ -4,14 +4,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## enforce-advice-at-action-points (signed 2026-11-16T04:11:04.492Z)
 - Conflict: its statement makes every correction a check that can send work back; verification/6 makes a correction effective where it matters by the simplest approach that meets the required reliability (guidance, a reminder, a tool default, a routine or a check), adding enforcement where consequences or need justify it and keeping protected controls outside the agent.
 - Current (38 words): "An agent that has a correction in memory or prompt often repeats the mistake. Attach the advice to the moments it applies (before an action, on an artifact, at delivery) as a check that can send work back."
-- Draft (39 words): "An agent that has a correction in memory or prompt often repeats the mistake. Make it effective where it applies, before an action, on an artifact or at delivery, by the simplest reliable means: guidance, reminder, default or check."
+- Draft (37 words): "Make an agreed correction effective where it applies, preserving its meaning and using the simplest means that meets the required reliability. Guidance, reminders, defaults, routines or checks may suffice; protected controls still require enforcement outside the agent."
 - Display name: "Make a correction effective where it applies, not just held in context" (slug kept; current ""Advice must be checked where it applies, not just held in context"").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
 ## advise-not-gate-quality-checks (unsigned; no direct record, not covered by any agreed bundle)
 - Conflict: its statement leaves every quality decision to the agent; verification/6 keeps unvalidated proxies advisory but lets a reliable check of an agreed correctness, quality or style requirement return or block work where policy calls for it, with required independent acceptance kept.
 - Current (35 words): "Quality checks on an agent's changes can advise rather than block: measure, show the evidence and flag danger plainly, leaving the decision and its stated reason to the agent. Whether this beats blocking is untested."
-- Draft (35 words): "Unvalidated quality signals on an agent's changes can advise rather than block: show the evidence and flag danger plainly. A reliable check of an agreed requirement may still block; whether advising beats blocking is untested."
+- Draft (35 words): "Unvalidated quality signals on an agent's changes are for investigation and do not become blocking requirements; show the evidence and flag danger plainly. A reliable check of an agreed requirement may block where policy calls."
 - Display name: "Quality signals can advise; checks of agreed requirements may block" (slug kept; current "Quality checks on an agent's change can advise instead of block").
 - Path: direct edit with History at the theme closeout.
 
@@ -23,7 +23,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 
 | idea | field | before | after |
 |---|---|---|---|
-| advise-not-gate-quality-checks | relation why (to enforce-advice-at-action-points) | that one attaches advice as a check that can send work back; this one only measures and reports, and the agent decides | that one makes a correction effective where it applies, by a check where needed; this one keeps unvalidated quality signals advisory |
+| advise-not-gate-quality-checks | relation type and why (to enforce-advice-at-action-points) | type: contrasts, why: "that one attaches advice as a check that can send work back; this one only measures and reports, and the agent decides" | type: bounds, why: "that one makes a correction effective where it applies, by a check where needed; this one keeps unvalidated quality signals for investigation, never as blocking requirements" |
 | advise-not-gate-quality-checks | relation why (to checks-judged-by-action) | this one sets checks to advise only | this one keeps unvalidated signals advisory |
 | block-only-high-risk-actions | relation why (to advise-not-gate-quality-checks) | that one never blocks quality checks | that one keeps unvalidated quality signals advisory |
 | instruction-fights-the-weights | relation why (to enforce-advice-at-action-points) | so it needs a check where it applies | so it may need a check where it applies |
