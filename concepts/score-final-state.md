@@ -10,7 +10,7 @@ relations:
   - {to: grade-by-world-evidence, type: supports, why: "the world's end state is what the user gets"}
   - {to: independent-verifier, type: overlaps, why: "shared: credit only what still holds later; differs: that one also requires an evaluator the agents cannot edit"}
 ---
-In a multi-turn run, judge what holds at the end. Crediting a check that passed in any turn rewards work that was right once and later broken.
+In a multi-turn run, judge what holds in the delivered result; an earlier pass does not show it works. Keep relevant intermediate obligations, regressions and harmful actions, which a later repair does not erase; ordinary revision is not failure.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2605-14678.md: pi-Bench merges checklist scores with an OR across turns (the case to avoid)
@@ -39,3 +39,4 @@ In a multi-turn run, judge what holds at the end. Crediting a check that passed 
 - 2026-11-17 f-b98: the second METR task-standard line removed (verifier b98, log 14248): a duplicate of the gh-metr-task-standard line, and it read the standard's intermediate scoring as an instance; statement unchanged
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
 - 2026-11-18 c: strict-pass-beside-final-pass demoted to technique strict-pass-beside-final-pass, attached here ('Report a strict per-step score beside it' is an extra diagnostic on top of 'in a multi-turn run, judge what holds at the end'; score-final-state still decides what is credited.)
+- 2026-11-27 p: owner accepted proposal score-final-state@evaluation-walkthrough-2026-11-27; statement replaced

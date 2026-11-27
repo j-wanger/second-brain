@@ -12,7 +12,7 @@ relations:
   - {to: ablation-ladder, type: supports, why: "an unrecorded harness change is an ingredient that moved between rungs"}
   - {to: scaffolding-expires-with-the-model, type: overlaps, why: "shared: harness and model interact; differs: this treats harness drift as a confound in any comparison, not as aids to retire"}
 ---
-A change in an agent's quality or cost can come from its harness (prompt, tools, context handling, loop) with the model unchanged. Record harness and model version with every result, and compare results only within one version.
+A change in an agent's quality or cost can come from its harness with the model unchanged. Record the effective model, harness and settings with each result; compare versions with other conditions comparable or the conclusion qualified.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2607-03691.md: 35 releases of one coding-agent harness, model fixed and self-hosted
@@ -212,3 +212,4 @@ A change in an agent's quality or cost can come from its harness (prompt, tools,
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-18 f-b163: FastRender line moved to check-the-scoring-instrument (verifier b163, log 21663): the versioned thing is the scoring metric, not the agent harness; statement unchanged
 - 2026-11-18 f-old: Implementations line from the instruction-adherence factorial study (verifier b5, missed): pin the CLI, record config hashes; the verifier named check-the-scoring-instrument or preregister-runs-keep-failures, but this idea already holds the rule
+- 2026-11-27 p: owner accepted proposal record-harness-version@evaluation-walkthrough-2026-11-27; statement replaced

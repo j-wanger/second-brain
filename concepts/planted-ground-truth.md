@@ -10,7 +10,7 @@ relations:
   - {to: separate-retrieval-from-use, type: supports, why: known locations make recall exact}
   - {to: evaluate-memory-over-time, type: overlaps, why: "shared: known answers make scoring exact; differs: that one changes the answers between phases to measure staleness (via shift-ground-truth-and-retest)"}
 ---
-Hide known items with labelled locations inside realistic filler, so both whether they were found and whether the final answer is right can be scored exactly.
+Optionally hide known items with labelled locations in realistic filler to score finding and the final answer. Verify each plant creates the intended condition and is detectable; a location match alone does not show understanding.
 
 ## Implementations
 
@@ -114,3 +114,4 @@ Hide known items with labelled locations inside realistic filler, so both whethe
 - 2026-11-18 b154: Implementations line from the LHAW repo study; statement unchanged
 - 2026-11-18 b155: ground-truth-by-backend-agreement (technique) attached from the codeprobe repo study; statement unchanged
 - 2026-11-24 f-b189: verifier b189 (log 23586): Implementations line from Anthropic's auto-mode study moved here from judge-review-surface-by-reviewer-accuracy, since planting one known dangerous prompt and scoring the catch is this idea's method; statement unchanged
+- 2026-11-27 p: owner accepted proposal planted-ground-truth@evaluation-walkthrough-2026-11-27; statement replaced

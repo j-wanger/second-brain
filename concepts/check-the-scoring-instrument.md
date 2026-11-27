@@ -11,7 +11,7 @@ relations:
   - {to: grader-surfaces-uncertainty, type: overlaps, why: "shared: a broken setup must fail loudly, not fall back; differs: this covers counting, cost and record-keeping code, not one verdict"}
   - {to: preregister-runs-keep-failures, type: supports, why: "an ungraded run silently stored as a failure is a dropped outcome by another route"}
 ---
-The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Check it with invariants before trusting scores: the graded fraction, a replay that reproduces recorded results, and who wrote each record.
+The code that grades, logs, replays and costs a run can fail silently yet print a plausible number. Exercise the relevant paths with correct, incorrect and missing-result cases, reusing reliable checks and reassessing them after changes that could invalidate them.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2611-04399.md: Silent Instrument Errors: in HAL and tau2-bench archives, ungraded runs scored as failures, doubled cost, grader actions in agent records
@@ -312,3 +312,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 c: own-benchmark-errors-flatter demoted to technique own-benchmark-errors-flatter, attached here (Statement opens 'Applied to benchmarking your own tool' and prescribes re-deriving published figures after code changes, a specific way to carry out 'check it with invariants before trusting scores' on the instrument that 'can fail silently yet print a plausible number'.)
 - 2026-11-18 c: returned-reasoning-may-not-be-the-chain demoted to technique returned-reasoning-may-not-be-the-chain, attached here ('Applied to reasoning text a model provider returns... check its length against billed reasoning tokens' is one invariant check of the kind the parent prescribes ('check it with invariants before trusting scores'), driven by provider behaviour.)
 - 2026-11-23 b177: forced-tool-choice-made-canary-fail (evidence+) attached from turnstone-memory; statement unchanged
+- 2026-11-27 p: owner accepted proposal check-the-scoring-instrument@evaluation-walkthrough-2026-11-27; statement replaced

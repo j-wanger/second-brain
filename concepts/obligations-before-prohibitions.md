@@ -11,7 +11,7 @@ relations:
   - {to: evaluate-memory-over-time, type: bounds, why: a must-not-appear score alone rewards a system that recalls nothing (via stale-use-probe)}
   - {to: no-weighted-composite-score, type: supports, why: duties and guards are reported apart}
 ---
-Score what a system must do as the headline, and what it must not do as a guard. A system that does nothing, or a test that asserts nothing, passes every prohibition.
+Measure what a system must accomplish and what it must preserve or avoid; safety and permission requirements stay binding. Empty work earns no credit where useful work was required, though a warranted refusal or no action can succeed.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2606-30306.md: AOEP-v0 splits obligations (headline) from negative invariants such as no leakage, noting a store-nothing system passes the latter trivially
@@ -83,3 +83,4 @@ Score what a system must do as the headline, and what it must not do as a guard.
 - 2026-11-18 b162: refined with the Vitest repo study; statement unchanged
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 p: owner accepted proposal obligations-before-prohibitions@evaluation-walkthrough-2026-11-27; statement replaced

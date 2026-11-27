@@ -10,7 +10,7 @@ relations:
   - {to: "pretraining-familiarity-need-not-help", type: "contrasts", why: "shared: what the model saw in pretraining; differs: here memorised answers to fixed public test items can inflate a score, there one two-organization comparison found no significant advantage from likely codebase familiarity, not proof of equivalence or absence"}
   - {to: "freeze-memory-before-scoring", type: "overlaps", why: "shared: test answers reaching the model can inflate the score or give unintended assistance, though exposure alone is not proven impact; differs: here through training data, there through learned memory or context helpers"}
 ---
-A public benchmark's score can reflect answers the model memorised in training rather than skill. Probe the model for familiarity with the test answers before trusting the score.
+A public benchmark's score can reflect answers the model memorised in training rather than skill. Public availability and training dates are clues, not proof; probe where useful, and keep possible exposure, observed use and demonstrated impact apart.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2508-00408.md: on ULT's decontaminated, high-complexity functions, models scored Pass@1 12.69% against 57.74% on TestEval, but complexity and decontamination changed together, so contamination's share is not separated (confounded)
@@ -72,3 +72,4 @@ A public benchmark's score can reflect answers the model memorised in training r
 - 2026-11-18 f-assess: contrasts relation to pretraining-familiarity-need-not-help added (assessment item 6); its RevMate finding is not counter-evidence, since live new patches have no memorisable answers; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 evaluation closeout: relation why (to freeze-memory-before-scoring) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); relation why (to pretraining-familiarity-need-not-help) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal benchmark-contamination@evaluation-walkthrough-2026-11-27; statement replaced

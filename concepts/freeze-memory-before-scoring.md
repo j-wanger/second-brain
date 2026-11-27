@@ -12,7 +12,7 @@ relations:
   - {to: induce-routines-from-successes, type: supports, why: bounds where lessons may be learned}
   - {to: precompute-before-the-question, type: supports, why: bounds what the offline pass may see}
 ---
-Memory an agent learns must not use test labels or gold answers, and any helper that prepares its context or simulates the user must see no more than the agent may. Otherwise test information leaks in. Learning online over unlabeled test inputs is a separate setting; report it as such.
+Keep unintended answers and future information out of scored decisions through memory, helpers, simulated users, tools or feedback. A simulated user may know more than the agent if its help fits the role; report learning sequences as sequences.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-07952.md: Dynamic Cheatsheet learns online over the test set in order (the case to avoid)
@@ -101,3 +101,4 @@ Memory an agent learns must not use test labels or gold answers, and any helper 
 - 2026-11-18 f-b159: refined with the agents-never-forget repo study (verifier b159, log 21210): moved from the technique memory-scoped-per-repo-and-cut, whose fresh-instance, time-cut and gold-patch rules the source does not state; statement unchanged
 - 2026-11-18 c: bound-eval-sandbox-by-information demoted to technique bound-eval-sandbox-by-information, attached here ('Applied to the eval environment: ... enforce that at one boundary' is how to carry out 'any helper... must see no more than the agent may... Otherwise test information leaks in'; the parent decides what the agent may see.)
 - 2026-11-27 evaluation closeout: relation why (to score-decisions-as-made) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); aliases revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); relation why (to benchmark-contamination) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal freeze-memory-before-scoring@evaluation-walkthrough-2026-11-27; statement replaced

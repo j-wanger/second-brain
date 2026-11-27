@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: "cost-beside-accuracy", type: "supports", why: "both judge a change by what the whole run costs, not only the part it targets"}
 ---
-Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little.
+A faster or cheaper part alone does not establish an overall benefit. For workflow claims, check relevant outcomes and total costs, including downstream effects; component measurements remain useful within their stated scope.
 
 ## Implementations
 - notes/items/linear-app-blog-ci-bottleneck-reworked.md: Linear measured fixed setup per shard before adding shards; at the old setup cost, eight shards would spend 15-19 runner-minutes on setup alone
@@ -59,3 +59,4 @@ Judge a change to one part of an agent run, such as a tool, by the whole run's t
 - 2026-11-18 f-assess: skipped-waste-saved-its-reasoning-too also attached as evidence- (assessment item 6): savings exceeded the removed part's attributed share 1.3-2.8x; statement unchanged, rewording proposed
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 evaluation closeout: relations revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal judge-part-changes-by-whole-run@evaluation-walkthrough-2026-11-27; statement replaced

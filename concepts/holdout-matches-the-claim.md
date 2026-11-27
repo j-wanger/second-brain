@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: "freeze-memory-before-scoring", type: "supports", why: "both keep unintended answers away from what is scored; this one sets how independent the scored cases must be for the claim, while declared learning sequences and regression cases are scored as such"}
 ---
-Score an agent on held-out data as general as the claim made for it: unseen samples for one distribution, unseen tasks for a domain, unseen domains for a general claim. Without that, hardcoding the benchmark can score well.
+Back a claim with evidence as general as it: broader claims need independent cases covering relevant differences such as projects, task types or domains. Regression or practice results support narrower claims; repeated tuning on a hidden score can fit it.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter Table 1 matches in-distribution, out-of-distribution, held-out task and held-out domain sets to four levels of claim
@@ -119,3 +119,4 @@ Score an agent on held-out data as general as the claim made for it: unseen samp
 - 2026-11-18 c: fit-on-training-items-only demoted to technique fit-on-training-items-only, attached here ("Fit them on training items only" because "a fit on all items leaks the test outcomes" is a way to keep the held-out set actually held out, as holdout-matches-the-claim requires ("score ... on held-out data").)
 - 2026-11-23 b177: retriever-gain-on-dev-flat-on-heldout (evidence+) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-27 evaluation closeout: relation why (to freeze-memory-before-scoring) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal holdout-matches-the-claim@evaluation-walkthrough-2026-11-27; statement replaced

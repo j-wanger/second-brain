@@ -8,7 +8,7 @@ hubs:
   - {hub: ground-truth-unknown, role: primary}
 relations: []
 ---
-Score memory at several points as facts are added, changed and aged out, not in one snapshot. A single scored run cannot show a fact never stored, evicted early, buried, or used after it went stale.
+Test the memory lifecycle stages relevant to the claim, such as adding, retrieving, updating and retiring knowledge, including existing records and changed facts. A single case, such as one new fact carried across sessions, shows only that case.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2507-05257.md: MemoryAgentBench FactConsolidation plants an old fact and its correction and checks which one is used
@@ -26,3 +26,4 @@ Score memory at several points as facts are added, changed and aged out, not in 
 - 2026-11-17 f-b81: MemoryAgentBench harness line removed (verifier b81, log 12402): it asks every question after all chunks are fed, a single end-of-stream snapshot; statement unchanged
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b127: memory-reasoning-near-floor (evidence+) attached from the Memora repo study; statement unchanged
+- 2026-11-27 p: owner accepted proposal evaluate-memory-over-time@evaluation-walkthrough-2026-11-27; statement replaced

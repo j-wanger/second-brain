@@ -12,7 +12,7 @@ relations:
   - {to: score-final-state, type: overlaps, why: "shared: a final pass hides a costly path to it; differs: this one counts correction rounds, that one per-step delivery and breakage"}
   - {to: score-process-from-the-log, type: overlaps, why: "shared: a final pass hides how costly the path to it was; differs: this counts correction rounds with a user, that scores waste and loops read from the agent's own log"}
 ---
-Score how many correction rounds an agent needs before it succeeds (first try, within two), not only whether it ends correct. A final pass hides costly back-and-forth.
+Where effort matters, count the correction rounds an agent needs, keeping failed and unfinished attempts, not only whether it ends correct. A final pass hides costly back-and-forth, but fewer rounds alone do not prove better work.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA runs the agent against a simulated user that corrects it or stops, capped at 10 turns, and reports success at turn 1 and by turn 2
@@ -32,3 +32,4 @@ Score how many correction rounds an agent needs before it succeeds (first try, w
 - 2026-11-17 b83: re-review-on-every-fix-redundant (evidence+) and feedback-only-on-new-failures (technique) attached from the Beko case study; statement unchanged
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
 - 2026-11-17 b119: refined with the Agentic-PRs-Analysis replication package; statement unchanged
+- 2026-11-27 p: owner accepted proposal count-feedback-rounds@evaluation-walkthrough-2026-11-27; statement replaced

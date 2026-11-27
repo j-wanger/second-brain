@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: score-each-demand, type: overlaps, why: "shared: one top-line number hides a part that got worse; differs: there the parts are demands inside one task"}
 ---
-Report a result per question or task class, not as one combined score. Weights are knobs, and an average hides a change that helps one class and hurts another.
+Report results by relevant group or requirement where a total would hide a weakness or trade-off. A weighted score can help if its purpose, components and weights are justified and visible and no mandatory requirement is traded away.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2507-00014.md: SWE-Bench-CL folds accuracy, forgetting, transfer and efficiency into a weighted composite (the case to avoid)
@@ -107,3 +107,4 @@ Report a result per question or task class, not as one combined score. Weights a
 - 2026-11-23 b177: best-retriever-flips-by-task-family (evidence+) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-23 b177: reflection-memory-led-only-on-clean-starts (evidence+) attached from DreamBench-SWE; statement unchanged
 - 2026-11-27 evaluation closeout: aliases revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal no-weighted-composite-score@evaluation-walkthrough-2026-11-27; statement replaced

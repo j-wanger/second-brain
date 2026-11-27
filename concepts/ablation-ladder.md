@@ -12,7 +12,7 @@ relations:
   - {to: "separate-retrieval-from-use", type: "supports", why: "both split one result: this one credits added ingredients, that one measures information stages, which by itself does not establish cause"}
   - {to: cost-beside-accuracy, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: that idea keeps cost as a reported axis of every comparison"}
 ---
-Score a system as a ladder: baseline, then each ingredient added separately. Part of a reported gain often comes from a better prompt or extra compute, not the feature named.
+Where a part's contribution matters, add or remove ingredients against a fair baseline, checking interactions where justified. Part of a reported gain can come from a better prompt or extra compute, not the feature named.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2504-07952.md: Dynamic Cheatsheet compares BL, DC-empty, full history and curated memory
@@ -215,3 +215,4 @@ Score a system as a ladder: baseline, then each ingredient added separately. Par
 - 2026-11-18 c: baseline-before-blaming-a-component demoted to technique baseline-before-blaming-a-component, attached here (Opens 'Applied to failures after adding a component': 'rerun the same tasks without it first' is the 'baseline' rung of ablation-ladder applied to failure rates.)
 - 2026-11-18 c: memory-can-raise-task-outcomes demoted to technique memory-can-raise-task-outcomes, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
 - 2026-11-27 evaluation closeout: relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal ablation-ladder@evaluation-walkthrough-2026-11-27; statement replaced

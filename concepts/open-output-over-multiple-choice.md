@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: supports, why: planted known items let open output be scored exactly}
 ---
-Score the agent on the kind of output it gives in real use, not on picking among offered options. Choices hint at the answer and hide failures that open output exposes.
+Score the agent on the kind of output it gives in real use. Offered options can hint at the answer, so they suit real discrete decisions or scoped diagnostics, not claims about open-ended or broader work.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2603-23231.md: PERMA builds MCQ options from three binary aspects and also runs open interactive generation; the open mode reveals failures MCQ hides
@@ -24,3 +24,4 @@ Score the agent on the kind of output it gives in real use, not on picking among
 - 2026-11-16 b18: step-accuracy-not-loop-success (evidence+) attached from System1-Arena; statement unchanged
 - 2026-11-16 b45: Implementations line from the agent-eval-harness study; statement unchanged
 - 2026-11-17 b102: refined with the PERMA repo; statement unchanged
+- 2026-11-27 p: owner accepted proposal open-output-over-multiple-choice@evaluation-walkthrough-2026-11-27; statement replaced

@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: deterministic-baseline-first, type: supports, why: "the trivial rule is the first baseline a model step must beat"}
 ---
-When one label dominates the data, a classifier can score high accuracy or F1 by always giving that label. Print the score of that trivial answer beside every rate.
+When one label dominates, a classifier can score high accuracy or F1 by always giving it. Show a suitable trivial baseline and the consequential misses and false alarms beside such rates.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2602-05465.md: a flaky-test study prints all-flaky and random baselines beside each model's score, and reports MCC
@@ -24,3 +24,4 @@ When one label dominates the data, a classifier can score high accuracy or F1 by
 - 2026-11-17 f-b65: flake-history-rule-matched-classifier detached, moved to deterministic-baseline-first (verifier b65, log 10000); statement unchanged
 - 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged
 - 2026-11-17 f-b75: relation to failure-prediction-needs-outcome-labels removed; that idea was dropped (verifier b75, log 11546); statement unchanged
+- 2026-11-27 p: owner accepted proposal trivial-baseline-beside-skewed-scores@evaluation-walkthrough-2026-11-27; statement replaced

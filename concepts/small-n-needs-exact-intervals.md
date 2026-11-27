@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: small-gaps-need-intervals, type: overlaps, why: "shared: the usual interval fails at the edge, collapsing to zero width at 0 of N; differs: that idea gives the bound for a zero count, this one an interval for any count on few items"}
 ---
-Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 standard errors is too narrow and collapses at 0 or N successes. Use a Wilson or Beta-posterior interval instead.
+Applied to small evals of binary outcomes: mean plus or minus 1.96 standard errors can be too narrow, especially at zero or full success. Choose a method fitting the metric, dependence and stopping, such as Wilson or Beta-posterior, stating assumptions.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2503-01747.md: Bowyer et al. show by simulation that CLT and bootstrap intervals under-cover at small N, and give Bayesian versions for paired, clustered and F1 cases
@@ -26,3 +26,4 @@ Applied to evals of fewer than a few hundred items: mean plus or minus 1.96 stan
 - 2026-11-16 b69: refined with the bayes_evals repo; statement unchanged
 - 2026-11-18 b153: Implementations line from the bayes_evals repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20431): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds bayes_evals as the companion library to Bowyer et al; sambowyer__bayes_evals line removed; statement unchanged
+- 2026-11-27 p: owner accepted proposal small-n-needs-exact-intervals@evaluation-walkthrough-2026-11-27; statement replaced

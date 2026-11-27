@@ -11,7 +11,7 @@ relations:
   - {to: small-gaps-need-intervals, type: supports, why: a dropped failed run shifts a score more than run noise}
   - {to: "append-only-memory", type: "borrows_from", why: "attempt records are added and corrected visibly, not silently rewritten"}
 ---
-Write down every run before it starts and keep each outcome, including skips, timeouts and infrastructure failures, then audit the wins for shortcuts. A score from runs chosen afterwards cannot be trusted.
+For a planned comparison or acceptance claim, fix cases, measures, failure treatment, exclusions and stopping rules before inspecting results. Keep every attempt visible, failed, skipped and retried included, and label exploratory analysis as such.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2608-08311.md: Ouroboros writes a run manifest before admission, keeps append-only ledgers of failed attempts, and audits trajectories
@@ -153,3 +153,4 @@ Write down every run before it starts and keep each outcome, including skips, ti
 - 2026-11-18 f-b154: verifier b154 (log 20489): an ungraded run silently stored as a failure is a dropped outcome by another route, so the scaleapi__SWE-bench_Pro-os line is the case to avoid, not an instance; statement unchanged
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-27 evaluation closeout: io.operation revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); io.output revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); aliases revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to append-only-memory) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal preregister-runs-keep-failures@evaluation-walkthrough-2026-11-27; statement replaced

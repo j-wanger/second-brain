@@ -12,7 +12,7 @@ relations:
   - {to: "check-the-scoring-instrument", type: "supports", why: "a label set validated only by one system's output is an instrument that can favour it"}
   - {to: "check-the-scoring-instrument", type: "overlaps", why: "shared: a measurement can favour what built or validated it; differs: this idea is labels validated by one system, that one grading, logging and cost code"}
 ---
-Labels drawn from one compared system's output can favour that system: what only the others find goes unlabelled and scores as wrong. Label the items a task actually needed, independent of any system being compared.
+Labels drawn from one compared system's output can favour it: what only the others find scores as wrong. Compared systems may suggest candidates, but check labels against task evidence and credit valid answers the reference lacks.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2104-08663.md: BEIR measures the unlabelled share of each retriever's top 10 (Hole@10) and relabels one dataset to show the bias
@@ -77,3 +77,4 @@ Labels drawn from one compared system's output can favour that system: what only
 - 2026-11-18 b163: refined with a second code-review-benchmark (withmartian) repo study; statement unchanged
 - 2026-11-18 f-b166b: owner ruling on verifier b166 (log 22226): planted-test labelling added as an unmeasured Implementations line, not evidence; statement unchanged
 - 2026-11-27 evaluation closeout: relation why (to check-the-scoring-instrument, type supports) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to check-the-scoring-instrument, type overlaps) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal label-independent-of-compared-systems@evaluation-walkthrough-2026-11-27; statement replaced

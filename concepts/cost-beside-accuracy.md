@@ -10,7 +10,7 @@ relations:
   - {to: ablation-ladder, type: overlaps, why: "shared: extra compute can pass for a feature's gain; differs: this keeps cost as a reported axis of every comparison, not one rung of an ablation"}
   - {to: validate-test-selection-against-full-suite, type: overlaps, why: "shared: a saving counts only beside what it misses; differs: that one governs which checks run per change, not how agents are compared"}
 ---
-Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy.
+Report the full relevant cost beside quality, and compare with simpler baselines where useful and feasible. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ widely.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2407-01502.md: AI Agents That Matter plots mean dollar cost against accuracy over five runs and keeps the agents no other beats on both
@@ -216,3 +216,4 @@ Report what each agent costs beside its accuracy, and compare it with simple bas
 - 2026-11-19 b170: overlaps relation to the new idea validate-test-selection-against-full-suite (consolidation, partial); statement unchanged
 - 2026-11-19 b174: overlaps relation to the new idea choose-the-work-mode; statement unchanged
 - 2026-11-19 f-b174: overlaps relation to choose-the-work-mode removed (the owner did not decide that running cost is part of choosing a mode)
+- 2026-11-27 p: owner accepted proposal cost-beside-accuracy@evaluation-walkthrough-2026-11-27; statement replaced

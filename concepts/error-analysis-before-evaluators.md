@@ -12,7 +12,7 @@ relations:
   - {to: "separate-retrieval-from-use", type: "supports", why: "finding, receiving, using and benefiting are one split that reading failures can turn up"}
   - {to: "deterministic-baseline-first", type: "supports", why: "where a read failure becomes a check, use code where it meets the requirements and model judgment where needed"}
 ---
-Before building evaluators, read real traces, note the first thing that went wrong in each, and group notes into a few named failure categories. Count them; fix plain bugs directly, and build checks only for categories that remain.
+Before turning failures into rules or checks, read enough of each record to establish what went wrong, what was expected and what remains uncertain. Group recurring patterns where that helps prioritize, weighing severity and exposure; fix clear bugs when authorized.
 
 ## Implementations
 - notes/items/gh-hamelsmu-evals-skills.md: evals-skills error-analysis skill: random sample of about 100 full traces, observations not explanations, model grouping only after a human has read 30-50, stop when the last 20 traces add no category; one binary judge per remaining failure mode
@@ -89,3 +89,4 @@ Before building evaluators, read real traces, note the first thing that went wro
 - 2026-11-18 b155: commit-anchored-session-timeline and turns-split-at-real-prompts (technique) attached from the claude-code-transcripts repo study; statement unchanged
 - 2026-11-18 f-b138: bound line from the langfuse repo study (verifier b138, log 18848), in place of the dropped technique judge-reports-most-damaging-cause
 - 2026-11-27 evaluation closeout: io.input revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.output revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to deterministic-baseline-first) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal error-analysis-before-evaluators@evaluation-walkthrough-2026-11-27; statement replaced

@@ -9,7 +9,7 @@ hubs:
 relations:
   - {to: small-gaps-need-intervals, type: overlaps, why: "shared: both need repeated runs of each task; differs: there repeats measure noise in a comparison, here repeat success on one task is the quantity reported"}
 ---
-A mean success rate hides whether an agent solves the same task every time. Run each task several times and report the chance that all k tries succeed beside the mean.
+A mean success rate hides whether an agent solves the same task every time. Where consistent performance matters, report per-task variation or repeated success with retry costs, stating trial counts, shared state and dependence.
 
 ## Implementations
 
@@ -47,3 +47,4 @@ A mean success rate hides whether an agent solves the same task every time. Run 
 - 2026-11-18 f-b136: kyy-logs__code-review-gate-skill line removed (verifier b136, log 18734): review-best-run-not-reproduced, evidence+ on this idea, already cites the same PROTOCOL.md
 - 2026-11-18 f-m-b135: mutagate line restored to its b135 wording (verifier m-b135, log 19056): the merge repair had cut the stated rationale to fit the cap; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
+- 2026-11-27 p: owner accepted proposal report-repeat-success@evaluation-walkthrough-2026-11-27; statement replaced

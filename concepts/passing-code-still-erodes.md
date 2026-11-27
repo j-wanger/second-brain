@@ -11,7 +11,7 @@ relations:
   - {to: "deterministic-baseline-first", type: "borrows_from", why: "a structure measure can be plain code where it meets the need, validated as a proxy"}
   - {to: pass-rate-hides-code-efficiency, type: overlaps, why: "shared: a pass rate hides a quality of code that passes; differs: this one is structure growing verbose across iterations, that one is how fast the passing code runs"}
 ---
-Agent code can pass its tests while growing verbose and tangled across iterations, so a pass rate hides it. Track structure with a deterministic measure beside the pass rate.
+Agent code can pass its tests while growing verbose and tangled, so a pass rate can hide it. Where maintainability matters, assess it suitably; structure measures are optional proxies, validated and with limits visible.
 
 ## Implementations
 - notes/items/earendil-com-posts-measuring-code-sloppiness.md: SlopCodeBench scores passing agent checkpoints by verbosity and erosion, not by a model judge
@@ -106,3 +106,4 @@ Agent code can pass its tests while growing verbose and tangled across iteration
 - 2026-11-18 c: agents-skip-test-cleanup demoted to finding agents-skip-test-cleanup, attached here ('add tests more often... but modify or delete existing ones less' is a measured pattern; the decision it informs (track what a pass rate hides beside it) is decided by 'a pass rate hides it. Track structure... beside the pass rate'.)
 - 2026-11-18 c: healthy-code-breaks-less demoted to finding healthy-code-breaks-less, attached here ("Refactoring edits by medium-size models broke healthier single-file code less often" is a measured result, not a rule; it supports passing-code-still-erodes's point that code structure matters beside the pass rate ("Track structure with a deterministic measure").)
 - 2026-11-27 evaluation closeout: relation why (to keep-detectors-out-of-the-objective) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); relation why (to deterministic-baseline-first) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal passing-code-still-erodes@evaluation-walkthrough-2026-11-27; statement replaced

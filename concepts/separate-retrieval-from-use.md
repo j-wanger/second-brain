@@ -10,7 +10,7 @@ hubs:
 relations:
   - {to: planted-ground-truth, type: borrows_from, why: needs known evidence locations to score recall exactly}
 ---
-When an agent fails, check first whether it found the needed information and then whether it used it. "Never read" and "read and ignored" need different fixes.
+When information matters to a task, check as relevant whether the agent found it, received it, used it correctly and benefited. A citation or file-open event is a clue, not proof of use, and following remembered advice can harm.
 
 ## Implementations
 - notes/items/arxiv-org-abs-2410-10813.md: LongMemEval scores retrieval recall against labelled evidence sessions, then answer accuracy separately
@@ -117,3 +117,4 @@ When an agent fails, check first whether it found the needed information and the
 - 2026-11-18 b158: StrictDoc check-in line added; statement unchanged
 - 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, log 18827), moved from plant-convention-classify-by-code
 - 2026-11-23 b177: reader-wrong-with-complete-evidence (evidence+) attached from gbrain; statement unchanged
+- 2026-11-27 p: owner accepted proposal separate-retrieval-from-use@evaluation-walkthrough-2026-11-27; statement replaced

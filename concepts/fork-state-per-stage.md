@@ -13,7 +13,7 @@ relations:
   - {to: freeze-accepted-stages, type: overlaps, why: "shared: check the state after each stage; differs: this isolates stages to measure them, that one keeps passed work fixed so a retry starts from it"}
   - {to: agent-writable-state-is-attack-surface, type: overlaps, why: "shared: snapshot persistent state around a run; differs: that one diffs to see what changed, this one branches to isolate later stages (via diff-persistent-state)"}
 ---
-Snapshot the state after a stage and verify it, then run each later stage on a separate copy. A failure in one stage cannot then spoil the measurement of another.
+Where independent comparisons or a downstream stage need isolating, run each on its own copy of a verified state, checking shared caches and services. Tests of recovery or learning keep the real sequence.
 
 ## Implementations
 - bound: notes/items/gh-msr-orchard-execcritic.md: resetting one persistent verifier with git reset and clean between checks leaves ignored files behind, so later checks are not on a clean copy (the authors' known boundary)
@@ -57,3 +57,4 @@ Snapshot the state after a stage and verify it, then run each later stage on a s
 - 2026-11-18 b158: microsandbox warm-worker line added; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 evaluation closeout: io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
+- 2026-11-27 p: owner accepted proposal fork-state-per-stage@evaluation-walkthrough-2026-11-27; statement replaced
