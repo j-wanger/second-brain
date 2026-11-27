@@ -1,6 +1,6 @@
 # Review surface theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md (owner answer "Yes" on review-surface/1), for the summary's scope phrase (what a person sees to make an informed review or approval, then what a reviewer sees first), the Strategy section's settled-so-far paragraph and the Tensions note that the other four review-surface decisions remain pending and the stub's one-line descriptions of them are not settled policy. The reading otherwise stays not yet written. Compared with themes/review-surface.md at 742684e9; the delta is cumulative for this theme's walkthrough (reconstruction from the blocks checked exact).
+Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md (owner answer "Yes" on review-surface/1), for the summary's scope phrase (what a person sees to make an informed review or approval, then what a reviewer sees first), the Strategy section's settled-so-far paragraph and the Tensions note that the other four review-surface decisions remain pending and the stub's one-line descriptions of them are not settled policy. The reading otherwise stays not yet written. Compared with themes/review-surface.md at 742684e9; the delta is cumulative for this theme's walkthrough (every Before is nonempty and occurs exactly once in the baseline; applying the blocks in order reconstructs the current file exactly).
 
 ## Changes (4 blocks)
 - Before:
@@ -13,10 +13,12 @@ Source: sources/owner/2026-11-27-walkthrough-review-surface-1-review-evidence.md
 
 - Before:
 
+      Reading not yet written. Scope (FRAMEWORK §8d, owner decision 2026-11-24): the eighth theme, drawn from the agentic-UI and UX research waves (`review/lenses/expand/`). It holds how agent output reaches a human reviewer, not whether the work is right, which stays with verification. Until the reading is written, the theme's content is its decisions (`decisions/review-surface/`), listed above.
 
 
   After:
 
+      Reading not yet written. Scope (FRAMEWORK §8d, owner decision 2026-11-24): the eighth theme, drawn from the agentic-UI and UX research waves (`review/lenses/expand/`). It holds how agent output reaches a human reviewer, not whether the work is right, which stays with verification. Until the reading is written, the theme's content is its decisions (`decisions/review-surface/`), listed above.
 
       Settled so far ([decision: "What should a person see to make an informed review or approval?"], owner-approved 2026-11-27): show the person the decision to be made, the relevant work or proposed action and a usable basis for checking it, in proportion to the task, the reviewer and the consequences. Explanations may help understanding, while the maker's conclusions stay claims to check; evidence supports the particular claim and says what was checked, on which version and with what limits; important failures and gaps are visible with a practical route to the supporting detail, without copying every source onto one screen. An authorization binds what is shown and authorized to the operation executed through the trusted path. Existing valid authorization counts, and no new gate, staging system, fixed sample or per-item runtime test follows.
 
