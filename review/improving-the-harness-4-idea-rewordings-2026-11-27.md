@@ -66,3 +66,44 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Overlap with the improving-the-harness/1 to /3 queues: none of these items or fields; those queues stay exactly as accepted.
 - Earlier queues naming these items: optimizer-prompts-omit-measurement in review/verification-2-idea-rewordings-2026-11-26.md; optimizer-prompts-omit-measurement in review/verification-2-metadata-2026-11-26.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
 - Cumulative improving-the-harness queue after /4: 46 drafts (7 signed), 29 metadata fields, one historical Notes replacement, five refreshes.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "optimizer-prompts-omit-measurement",
+  "draft": "When a model edits a harness or prompt under search, tell it what good work means, including authorized quality criteria, while withholding held-out cases, answers and confidential evaluation detail through every context path. Measurement words are not banned as such.",
+  "display_name": "An optimizer learns what good work means; withheld evaluation material stays withheld"
+ },
+ {
+  "slug": "state-task-rules-in-the-seed",
+  "draft": "Make known task requirements available to a prompt optimizer, in the seed or existing specifications and records, rather than relying on search to find them; an optimizer may infer a rule, but that is not approved intent.",
+  "display_name": "Give a prompt optimizer the known requirements rather than leaving them to search"
+ },
+ {
+  "slug": "label-each-text-with-its-role",
+  "draft": "When a model optimizes or reads several pieces of text, make each one's role, origin and scope clear where it matters, such as by a role description; a label may help interpretation but neither grants authority nor enforces a boundary.",
+  "display_name": "Make each optimized text's role and origin clear where it matters"
+ },
+ {
+  "slug": "generic-grader-feedback-to-optimizer",
+  "draft": "Where grader details must stay protected, one design feeds the optimizer a plain description of what a rule check wanted and a fixed generic message for other judges, keeping raw rationales in audit logs; it may lose useful diagnosis.",
+  "display_name": "Where grader details are protected, give the optimizer a description of the check"
+ },
+ {
+  "slug": "nudge-provenance-paragraph-cut-forbidden",
+  "draft": "In one internal summary without absolute rates or run counts, ablating the paragraph that states where a coordinator nudge comes from quadrupled the forbidden-action rate.",
+  "display_name": "Removing a nudge's provenance paragraph raised forbidden actions in one internal summary"
+ },
+ {
+  "slug": "optimizer-maps-agent-before-edit",
+  "draft": "Each round, generate a list of the parent's enabled plugins and their hooks, have the optimizer add what each solves, its real capability, known failures and overlaps, and require a written proposal; neither proves understanding or authorization.",
+  "display_name": null
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at a90440ce; review/codex-review/improving-the-harness-4-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 6 drafts above, with their display names, and the 3 typed metadata entries in review/improving-the-harness-4-metadata-2026-11-27.json.
+- Signed: none. Direct edits with History (6): optimizer-prompts-omit-measurement, state-task-rules-in-the-seed, label-each-text-with-its-role, generic-grader-feedback-to-optimizer, nudge-provenance-paragraph-cut-forbidden, optimizer-maps-agent-before-edit.
+- No bundle refresh from improving-the-harness/4. The /1 to /3 queues are unchanged. Cumulative improving-the-harness queue: 46 drafts (7 signed), 29 metadata fields, one historical Notes replacement, five refreshes (evaluation/8, agent-memory/7, verification/6, evaluation/1, harness-engineering/3).
