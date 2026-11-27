@@ -44,7 +44,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct edit with History at the theme closeout.
 
 ## Compatible, unchanged
-- grade-by-world-evidence's io.output (pass, fail or unclear); records-out-of-the-agents-reach's and the other ideas' remaining relations; vary-what-should-not-matter-to-a-judge's relation to measure-checker-on-a-panel; and the incoming relations listed in the reading (including guard-fails-closed and check-the-scoring-instrument, whose own subjects are a guard and scoring code) are descriptive and compatible.
+- grade-by-world-evidence's io.output (pass, fail or unclear); grader-surfaces-uncertainty's relation to abstain-when-unsupported; vary-what-should-not-matter-to-a-judge's relation to measure-checker-on-a-panel; and the incoming relations listed in the reading are descriptive and compatible. The incoming relations from guard-fails-closed and check-the-scoring-instrument stay unchanged because their own subjects are a guard and scoring code; the grader's own matching relations are candidates below.
 - select-changes-with-the-deployed-agent has a direct READ record; only its relation reason is a metadata candidate, and its statement and record are untouched.
 
 ## Metadata inventory (exact before and after, each before string verified once in its file; repaired on review 2026-11-26)
@@ -59,6 +59,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | records-out-of-the-agents-reach | relation why (to guard-the-boundary-out-of-reach) | holds only where the actor cannot reach or switch it off | holds only where the actor cannot alter, tamper with or switch it off |
 | run-the-change-to-verify | relation why (to grade-by-world-evidence) | shared: judge by what happens, not by what is said; differs: that one ranks evidence against an agent's report, this one says a reader of code cannot see runtime behaviour at all | shared: judge by evidence suited to the claim, not by what is said; differs: that one covers verdicts generally, this one says reading code alone cannot show all runtime behaviour |
 | run-the-change-to-verify | relation why (to union-of-checkers-catches-more) | another static reader of the same kind adds little | another static reader of the same kind adds only what its measured contribution shows |
+| grader-surfaces-uncertainty | relation why (to guard-fails-closed) | a broken setup must fail loudly, not fall back to a pass | a broken setup must be surfaced loudly, not fall back to a pass |
+| grader-surfaces-uncertainty | relation why (to check-the-scoring-instrument) | a broken setup must fail loudly, not fall back; differs: that one covers | a broken setup must be surfaced loudly, not fall back; differs: that one covers |
+| quote-bound-judgment | relation why (to deterministic-baseline-first) | code verifies the quotes and computes ordering verdicts; the model only finds evidence | code confirms citations resolve and computes ordering verdicts; whether evidence supports the conclusion is still checked |
 | vary-what-should-not-matter-to-a-judge | relation why (to independent-verifier) | this one controls every cue unrelated to correctness, including order and length | this one probes cues unrelated to correctness, such as order and length, in proportion to risk |
 
 ## Bundle refreshes at the closeout
