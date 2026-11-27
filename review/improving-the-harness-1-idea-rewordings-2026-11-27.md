@@ -58,9 +58,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the theme closeout.
 
 ## framework-flakiness-floors (finding; no direct record)
-- Conflict: its statement says a test at its framework's floor is fixed only by fixing the framework; the source gives no thresholds, and improving-the-harness/1 treats such signals as clues to the mechanism.
+- Conflict: its statement says a test at its framework's floor is fixed only by fixing the framework; the source gives no thresholds, and a matching rate alone establishes neither the cause nor the only fix, so improving-the-harness/1 treats it as a hypothesis to investigate.
 - Current (38 words): "Flakiness floors, read from the simplest test in each framework, were under 1% for unit-test frameworks and reached 10% for some end-to-end ones; a test whose score meets its framework's floor is fixed only by fixing the framework."
-- Draft (39 words): "Flakiness floors, read from the simplest test in each framework, were under 1% for unit-test frameworks and reached 10% for some end-to-end ones; a test at its framework's floor points to a likely framework cause, not the only fix."
+- Draft (39 words): "Flakiness floors, read from the simplest test in each framework, were under 1% for unit-test frameworks and reached 10% for some end-to-end ones; a test at its framework's floor suggests a framework-cause hypothesis worth investigating, not an established cause."
 - Display name: unchanged ("Test frameworks set their own flakiness floor")
 - Path: direct statement edit with History at the theme closeout.
 
@@ -72,10 +72,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the theme closeout.
 
 ## ignore-stdin-at-the-launcher (technique; no direct record)
-- Conflict: its statement applies stdin 'ignore' to every child; the example has specific preconditions, and improving-the-harness/1 does not make a shared-site change universal.
+- Conflict: its statement applies stdin 'ignore' or a written and closed pipe to every child and asserts that grandchildren inherit a non-pipe and that the CLI otherwise hangs; the example has specific preconditions (no-input children; the source records no harness hang), and improving-the-harness/1 does not make a shared-site change universal.
 - Current (40 words): "Spawn each child from the shared runner or launcher with stdin 'ignore', or write and close the pipe, so every grandchild inherits a non-pipe; an agent CLI that reads piped stdin to end of input otherwise hangs on any OS."
-- Draft (40 words): "Where children need no input, spawn each from the shared runner or launcher with stdin 'ignore', or write and close the pipe, so grandchildren inherit a non-pipe; an agent CLI that reads piped stdin to end of input otherwise hangs."
-- Display name: "Give child processes that need no input stdin 'ignore' at the shared launcher" (slug kept; current "Give child processes stdin 'ignore' at the shared launcher")
+- Draft (38 words): "Spawn no-input children from the shared runner or launcher with stdin 'ignore'; for a child that needs input, supply it, then close its pipe. Check what descendants read: one agent CLI reads piped stdin until end of input."
+- Display name: "Give no-input child processes stdin 'ignore' at the shared launcher" (slug kept; current "Give child processes stdin 'ignore' at the shared launcher")
 - Path: direct statement edit with History at the theme closeout.
 
 ## close-the-production-loop: Notes annotation (queued, not applied)
@@ -104,7 +104,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | flaky-suite-runs-fail-together | finding | no direct record | 32 | 39 | unchanged |
 | framework-flakiness-floors | finding | no direct record | 38 | 39 | unchanged |
 | flake-record-keeps-error-code | technique | no direct record | 40 | 38 | unchanged |
-| ignore-stdin-at-the-launcher | technique | no direct record | 40 | 40 | Give child processes that need no input stdin 'ignore' at the shared launcher |
+| ignore-stdin-at-the-launcher | technique | no direct record | 40 | 38 | Give no-input child processes stdin 'ignore' at the shared launcher |
 
 ## Decision text and bundle impacts at the closeout
 - Item-based: decision:evaluation/8's bundle holds measure-oversight-in-deployment, whose relation reason is queued; refresh it at the closeout. The other changed items are in no agreed decision bundle (improving-the-harness/1 is not yet recorded).
