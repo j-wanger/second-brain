@@ -176,3 +176,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  }
 ]
 ```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at e5b59540; review/codex-review/evaluation-6-audit-2026-11-27.md)
+- Accepted as unapplied candidates: the twelve drafts above (33, 40, 34, 35, 29, 40, 38, 33, 40, 37, 28 and 38 words as listed), with their display names, and the two typed metadata entries in review/evaluation-6-metadata-2026-11-27.json.
+- Signed (3; ./sb propose, owner acceptance under the standing recording authorization, export, pull at the closeout; signatures intact until then): small-gaps-need-intervals, small-n-needs-exact-intervals, report-repeat-success.
+- READ-recorded (2; direct edits with History; READ records and overrides preserved exactly, with no proposal or invented agreement): judge-eval-by-signal-to-noise, zero-count-bounds-the-rate. zero-count-bounds-the-rate targets the live evidence/ technique; its dropped concepts/ file stays untouched.
+- Direct edits with History (7): report-the-tail-beside-the-median, subset-stratified-by-past-outcome, surrogate-scores-cut-eval-labels, significant-and-meaningful-win, verdict-from-p-mde-as-design, underpowered-is-no-verdict, drop-flaky-items-from-selection-split.
+- No bundle refresh from evaluation/6; the cumulative evaluation queue is 74 drafts, 49 unique metadata fields and one bundle refresh (decision:context-engineering/4).
