@@ -1,5 +1,5 @@
 # improving-the-harness/5: governing-idea rewordings and metadata inventory (2026-11-27)
-Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md (owner answer "Agreed"). Targets are the active items in Coverage().items. Signed ideas go through ./sb propose and owner acceptance at the improving-the-harness theme closeout; the READ-recorded select-changes-with-the-deployed-agent is a direct edit with History, its READ record preserved exactly, with no proposal; unsigned ones are direct statement edits with History. Signed and READ records, all live decision bundles, the agreement cache and the improving-the-harness/1 to /4 queues are unchanged. Metadata fields are in review/improving-the-harness-5-metadata-2026-11-27.json only.
+Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-5-acceptance.md (owner answer "Agreed"). Targets are the active items in Coverage().items. Currently signed items go through ./sb propose and owner acceptance at the improving-the-harness theme closeout; gate-consolidation-on-replayed-tasks is not currently signed (its 2026-11-18 agreement matches the dropped concepts/ archive, not the active evidence/ technique) and is a direct edit with History, both preserved; the READ-recorded select-changes-with-the-deployed-agent is a direct edit with History, its READ record preserved exactly, with no proposal; unsigned ones are direct statement edits with History. Signed and READ records, all live decision bundles, the agreement cache and the improving-the-harness/1 to /4 queues are unchanged. Metadata fields are in review/improving-the-harness-5-metadata-2026-11-27.json only.
 
 ## select-changes-with-the-deployed-agent (idea; READ record (2026-11-16), preserved; concepts/select-changes-with-the-deployed-agent.md)
 - Conflict: its statement confirms changes only by the deployed agent's own runs, never a stronger model, replay or judge; improving-the-harness/5 checks the intended configuration and lets other models, simulations, saved outputs and judges help where valid, without assuming they predict the changed agent.
@@ -8,33 +8,33 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: "Check a change on the configuration that will run it" (slug kept; current "Pick a change by how the deployed agent does with it")
 - Path: direct statement edit with History at the theme closeout; READ record unchanged, no proposal.
 
-## search-on-denser-proxy (idea; signed (agreed 2026-11-16); concepts/search-on-denser-proxy.md)
+## search-on-denser-proxy (idea; not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved; concepts/search-on-denser-proxy.md)
 - Conflict: its statement scores the strict metric only at the end; improving-the-harness/5 lets a dense proxy justify further investigation, while acceptance checks the final requirements.
 - Current (26 words): "When the strict metric is too sparse to reward small changes, optimise a denser one during search and score the strict one only at the end."
 - Draft (33 words): "When the strict metric is too sparse to reward small changes, a denser valid proxy can guide search; check the strict requirements before acceptance, since a proxy gain alone does not meet them."
 - Display name: "A denser proxy can guide search; acceptance checks the strict requirements" (slug kept; current "Search on a denser proxy, promote on the strict metric")
-- Path: ./sb propose and owner acceptance at the theme closeout.
+- Path: direct statement edit with History at the theme closeout; the old agreement and the dropped archive are preserved, no proposal and no new agreement.
 
-## regularize-search-moves (idea; signed (agreed 2026-11-16); concepts/regularize-search-moves.md)
+## regularize-search-moves (idea; not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved; concepts/regularize-search-moves.md)
 - Conflict: its statement prescribes few edits and no gain accepted inside noise; improving-the-harness/5 makes no statistical gate compulsory, sets tolerances from requirements and consequences, and keeps narrow fixes acceptable.
 - Current (38 words): "A harness search can climb its evolve set while out-of-distribution gains shrink. Keep the edit space open but regulate how the search moves: few edits per candidate, no gain accepted inside run-to-run noise, no added cost without gain."
 - Draft (35 words): "A harness search can climb its evolve set while out-of-distribution gains shrink. Regulating how it moves can help, such as limiting edits, treating gains within run-to-run noise as unestablished and not adding cost without benefit."
 - Display name: "Regulating how a harness search moves can limit overfitting" (slug kept; current "Regularize how a harness search moves, not what it may edit")
-- Path: ./sb propose and owner acceptance at the theme closeout.
+- Path: direct statement edit with History at the theme closeout; the old agreement and the dropped archive are preserved, no proposal and no new agreement.
 
-## promote-loosely-select-at-the-end (idea; signed (agreed 2026-11-18); concepts/promote-loosely-select-at-the-end.md)
+## promote-loosely-select-at-the-end (idea; not currently signed: direct record agreed, text not matching, not applying (the 2026-11-18 agreement matches the dropped concepts/ archive), preserved; concepts/promote-loosely-select-at-the-end.md)
 - Conflict: its statement applies the deployment preference once at the end; improving-the-harness/5 keeps exploration apart from final acceptance without fixing when a preference applies, and requirements and budgets still bind.
 - Current (40 words): "Applied to a search with several goals, such as quality and cost: promote a candidate that improves any goal within tolerance, and apply the deployment preference at the end or past a quality floor. Applied throughout, it rejects stepping stones."
 - Draft (39 words): "Applied to a search with several goals, such as quality and cost: a candidate improving one goal within tolerance may be kept for exploration, while final requirements apply at acceptance; a strict final rule throughout can reject stepping stones."
 - Display name: "Keep stepping stones in search; apply final requirements at acceptance" (slug kept; current "Apply the deployment rule once, at the end of the search")
-- Path: ./sb propose and owner acceptance at the theme closeout.
+- Path: direct statement edit with History at the theme closeout; the old agreement and the dropped archive are preserved, no proposal and no new agreement.
 
-## rescore-earlier-tasks-after-evolving (idea; signed (agreed 2026-11-16); concepts/rescore-earlier-tasks-after-evolving.md)
+## rescore-earlier-tasks-after-evolving (idea; not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved; concepts/rescore-earlier-tasks-after-evolving.md)
 - Conflict: its statement re-scores every earlier task set after each stage; improving-the-harness/5 chooses coverage and frequency by reach and consequences rather than rerunning every historical set after every step.
 - Current (35 words): "Applied to an agent improved over a sequence of task types: re-score every earlier task set after each later stage. Evolving on a new task can erase earlier gains, most when the task types differ."
 - Draft (38 words): "Applied to an agent improved over a sequence of task types: check relevant earlier capabilities after later stages, by reach and consequences. In one study, evolving on a new task erased earlier gains, most when task types differed."
 - Display name: "Recheck earlier capabilities after later rounds of self-improvement" (slug kept; current "Re-score earlier task sets after each later round of self-improvement")
-- Path: ./sb propose and owner acceptance at the theme closeout.
+- Path: direct statement edit with History at the theme closeout; the old agreement and the dropped archive are preserved, no proposal and no new agreement.
 
 ## flat-curve-is-not-convergence (idea; no direct record; concepts/flat-curve-is-not-convergence.md)
 - Conflict: its statement prescribes a fixed denominator and diagnosis before widening; improving-the-harness/5 tracks repairs, relapses and regressions where useful and keeps stopping for cost or lack of useful progress valid.
@@ -71,12 +71,12 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: "One loop requires each candidate to target several tasks or enough headroom" (slug kept; current "Each candidate must target enough tasks to be readable")
 - Path: direct statement edit with History at the theme closeout.
 
-## gate-consolidation-on-replayed-tasks (technique; signed (agreed 2026-11-18); evidence/gate-consolidation-on-replayed-tasks.md)
+## gate-consolidation-on-replayed-tasks (technique; not currently signed: direct record reworded, text not matching, not applying (the 2026-11-18 agreement matches the dropped concepts/ archive), preserved; evidence/gate-consolidation-on-replayed-tasks.md)
 - Conflict: its statement makes replaying held-out tasks and staging only changes that score better the rule; improving-the-harness/5 lets a demonstrated defect and its corrected behaviour justify a narrow fix and makes no one check universal.
 - Current (29 words): "An offline pass that rewrites memory or skills does not show the rewrite helps. Replay held-out tasks under old and new text and stage only changes that score better."
 - Draft (39 words): "An offline pass that rewrites memory or skills does not by itself show the rewrite helps. Replaying relevant tasks under old and new text is one way to check it before staging; a concrete fix can be checked directly."
 - Display name: "Check offline consolidation before staging it, for example on replayed tasks" (slug kept; current "Gate offline consolidation on replayed tasks")
-- Path: ./sb propose and owner acceptance at the theme closeout.
+- Path: direct statement edit with History at the theme closeout; the old agreement and the dropped archive are preserved, no proposal and no new agreement.
 
 ## judge-harness-changes-on-weaker-models (technique; no direct record; evidence/judge-harness-changes-on-weaker-models.md)
 - Conflict: its statement makes judging on weaker models a general rule from a model-strength claim; improving-the-harness/5 checks the intended configuration and the claim, and the weaker-model check is settled specifically for instruction cuts.
@@ -116,16 +116,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | Slug | Kind | Record | Current words | Draft words | Display name after |
 |---|---|---|---|---|---|
 | select-changes-with-the-deployed-agent | idea | READ record (2026-11-16), preserved | 38 | 40 | Check a change on the configuration that will run it |
-| search-on-denser-proxy | idea | signed (agreed 2026-11-16) | 26 | 33 | A denser proxy can guide search; acceptance checks the strict requirements |
-| regularize-search-moves | idea | signed (agreed 2026-11-16) | 38 | 35 | Regulating how a harness search moves can limit overfitting |
-| promote-loosely-select-at-the-end | idea | signed (agreed 2026-11-18) | 40 | 39 | Keep stepping stones in search; apply final requirements at acceptance |
-| rescore-earlier-tasks-after-evolving | idea | signed (agreed 2026-11-16) | 35 | 38 | Recheck earlier capabilities after later rounds of self-improvement |
+| search-on-denser-proxy | idea | not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved | 26 | 33 | A denser proxy can guide search; acceptance checks the strict requirements |
+| regularize-search-moves | idea | not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved | 38 | 35 | Regulating how a harness search moves can limit overfitting |
+| promote-loosely-select-at-the-end | idea | not currently signed: direct record agreed, text not matching, not applying (the 2026-11-18 agreement matches the dropped concepts/ archive), preserved | 40 | 39 | Keep stepping stones in search; apply final requirements at acceptance |
+| rescore-earlier-tasks-after-evolving | idea | not currently signed: direct record agreed, text not matching, not applying (the 2026-11-16 agreement matches the dropped concepts/ archive), preserved | 35 | 38 | Recheck earlier capabilities after later rounds of self-improvement |
 | flat-curve-is-not-convergence | idea | no direct record | 35 | 32 | unchanged |
 | evaluate-some-of-what-the-filter-skips | idea | no direct record | 38 | 39 | Check what a filter skips with permitted sampling or audits |
 | explore-skipped-at-fixed-rate | technique | no direct record | 32 | 35 | One allocator fully evaluates some skipped candidates at a fixed probability, where safe |
 | paired-replay-every-pair-wins | technique | no direct record | 37 | 39 | One tool replays baseline and candidate from one pinned commit and requires every pair to win |
 | minimum-edit-size-rule | technique | no direct record | 30 | 38 | One loop requires each candidate to target several tasks or enough headroom |
-| gate-consolidation-on-replayed-tasks | technique | signed (agreed 2026-11-18) | 29 | 39 | Check offline consolidation before staging it, for example on replayed tasks |
+| gate-consolidation-on-replayed-tasks | technique | not currently signed: direct record reworded, text not matching, not applying (the 2026-11-18 agreement matches the dropped concepts/ archive), preserved | 29 | 39 | Check offline consolidation before staging it, for example on replayed tasks |
 | judge-harness-changes-on-weaker-models | technique | no direct record | 28 | 40 | Where a claim spans models, check a harness change on weaker ones too |
 | proposer-new-mechanisms-no-delegation | technique | no direct record | 37 | 40 | One loop's proposer builds new mechanisms and does not delegate |
 | trial-metric-passively-first | technique | no direct record | 28 | 35 | unchanged |
@@ -136,4 +136,4 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Citation-only text refreshes (policies unchanged): the title change updated citations in context-engineering/2, /3 and /9, verification/7 and map/3 (new refreshes) and agent-memory/7 (already queued by improving-the-harness/1; that one refresh covers this change too).
 - Overlap with the improving-the-harness/1 to /4 queues: evaluate-some-of-what-the-filter-skips, flat-curve-is-not-convergence, induce-routines-from-successes, regularize-search-moves. The /3 queue already holds size-search-budget-in-proposals's relation to flat-curve-is-not-convergence (owned by size-search-budget, unchanged here), and the /4 queue leaves regularize-search-moves's relation to optimizer-prompts-omit-measurement unchanged; induce-routines-from-successes also appears in the /3 queue, for its different relation to search-memory-as-tested-factors; this queue adds only its relation to select-changes-with-the-deployed-agent, /3's bytes and before-values stay as accepted, and agent-memory/7's single refresh covers both. No field here duplicates a prior field, and those queues stay exactly as accepted.
 - Earlier queues naming these items: search-on-denser-proxy in review/evaluation-6-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/evaluation-4-metadata-2026-11-27.json; select-changes-with-the-deployed-agent in review/harness-engineering-closeout-metadata-2026-11-26.json; select-changes-with-the-deployed-agent in review/verification-4-idea-rewordings-2026-11-26.md; select-changes-with-the-deployed-agent in review/verification-4-metadata-2026-11-26.json; stage-harness-change-live in review/evaluation-7-idea-rewordings-2026-11-27.md; stage-harness-change-live in review/evaluation-7-metadata-2026-11-27.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
-- Cumulative improving-the-harness queue after /5: 61 drafts (12 signed), 38 metadata fields, one historical Notes replacement, ten refreshes: two item-based (evaluation/8, harness-engineering/3) and eight whole-bundle citation-only text refreshes (agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
+- Cumulative improving-the-harness queue after /5: 61 drafts (7 signed; /5: 0 signed, 15 direct), 38 metadata fields, one historical Notes replacement, ten refreshes: two item-based (evaluation/8, harness-engineering/3) and eight whole-bundle citation-only text refreshes (agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3).
