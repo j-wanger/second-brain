@@ -1,5 +1,5 @@
 ---
-name: Plant known items to score exactly
+name: "Plant known items as verified probes"
 aliases: [planted bugs, needle in filler, mutation testing]
 kind: pattern
 parent: null
@@ -115,3 +115,4 @@ Optionally hide known items with labelled locations in realistic filler to score
 - 2026-11-18 b155: ground-truth-by-backend-agreement (technique) attached from the codeprobe repo study; statement unchanged
 - 2026-11-24 f-b189: verifier b189 (log 23586): Implementations line from Anthropic's auto-mode study moved here from judge-review-surface-by-reviewer-accuracy, since planting one known dangerous prompt and scoring the catch is this idea's method; statement unchanged
 - 2026-11-27 p: owner accepted proposal planted-ground-truth@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

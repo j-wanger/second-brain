@@ -1,5 +1,5 @@
 ---
-name: Draw ground-truth labels independent of the systems compared
+name: "Validate reference labels against task evidence"
 aliases: [pooling bias, judgment holes, Hole@k]
 kind: principle
 parent: null
@@ -78,3 +78,4 @@ Labels drawn from one compared system's output can favour it: what only the othe
 - 2026-11-18 f-b166b: owner ruling on verifier b166 (log 22226): planted-test labelling added as an unmeasured Implementations line, not evidence; statement unchanged
 - 2026-11-27 evaluation closeout: relation why (to check-the-scoring-instrument, type supports) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to check-the-scoring-instrument, type overlaps) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal label-independent-of-compared-systems@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

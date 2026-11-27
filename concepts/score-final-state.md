@@ -1,5 +1,5 @@
 ---
-name: "Score the final state, not the best turn"
+name: "Score the delivered state and keep intermediate harms"
 aliases: [no OR across turns]
 kind: principle
 parent: null
@@ -40,3 +40,4 @@ In a multi-turn run, judge what holds in the delivered result; an earlier pass d
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
 - 2026-11-18 c: strict-pass-beside-final-pass demoted to technique strict-pass-beside-final-pass, attached here ('Report a strict per-step score beside it' is an extra diagnostic on top of 'in a multi-turn run, judge what holds at the end'; score-final-state still decides what is credited.)
 - 2026-11-27 p: owner accepted proposal score-final-state@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

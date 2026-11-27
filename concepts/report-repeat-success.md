@@ -1,5 +1,5 @@
 ---
-name: Report whether an agent solves the same task every time
+name: "Report repeat success where consistency matters"
 aliases: [pass^k, consistency over trials, repeat success]
 kind: principle
 parent: null
@@ -48,3 +48,4 @@ A mean success rate hides whether an agent solves the same task every time. Wher
 - 2026-11-18 f-m-b135: mutagate line restored to its b135 wording (verifier m-b135, log 19056): the merge repair had cut the stated rationale to fit the cap; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 p: owner accepted proposal report-repeat-success@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

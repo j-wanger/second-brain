@@ -1,5 +1,5 @@
 ---
-name: "Test memory over time, not once"
+name: "Test the memory stages a claim relies on"
 aliases: []
 kind: principle
 parent: null
@@ -27,3 +27,4 @@ Test the memory lifecycle stages relevant to the claim, such as adding, retrievi
 - 2026-11-17 b92: refined with the Memory-Collapse-Eval repo study; statement unchanged
 - 2026-11-17 b127: memory-reasoning-near-floor (evidence+) attached from the Memora repo study; statement unchanged
 - 2026-11-27 p: owner accepted proposal evaluate-memory-over-time@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

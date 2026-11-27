@@ -1,5 +1,5 @@
 ---
-name: Report cost beside accuracy, against cheap baselines
+name: "Report full relevant cost beside quality, against simpler baselines where useful"
 aliases: [cost-controlled comparison, Pareto frontier of cost and accuracy]
 kind: principle
 parent: null
@@ -217,3 +217,4 @@ Report the full relevant cost beside quality, and compare with simpler baselines
 - 2026-11-19 b174: overlaps relation to the new idea choose-the-work-mode; statement unchanged
 - 2026-11-19 f-b174: overlaps relation to choose-the-work-mode removed (the owner did not decide that running cost is part of choosing a mode)
 - 2026-11-27 p: owner accepted proposal cost-beside-accuracy@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

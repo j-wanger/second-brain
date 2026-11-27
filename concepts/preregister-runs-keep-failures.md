@@ -1,5 +1,5 @@
 ---
-name: "Record every attempt before it runs, failures included"
+name: "Plan confirmatory comparisons before results and keep every attempt"
 aliases: ["plan before results", "attempt accounting", "no silent retries"]
 kind: process
 parent: null
@@ -154,3 +154,4 @@ For a planned comparison or acceptance claim, fix cases, measures, failure treat
 - 2026-11-18 m-b155: merge repair: a line an earlier verifier fix removed or rewrote came back in the union merge; removed again; statement unchanged
 - 2026-11-27 evaluation closeout: io.operation revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); io.output revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); aliases revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); relation why (to append-only-memory) revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal preregister-runs-keep-failures@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

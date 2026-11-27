@@ -1,5 +1,5 @@
 ---
-name: Score finding separately from using
+name: "Judge finding, receiving, using and benefiting apart"
 aliases: [retrieval recall vs answer accuracy]
 kind: principle
 parent: null
@@ -118,3 +118,4 @@ When information matters to a task, check as relevant whether the agent found it
 - 2026-11-18 f-b137: Implementations line from the skills-benchmarks repo study (verifier b137, log 18827), moved from plant-convention-classify-by-code
 - 2026-11-23 b177: reader-wrong-with-complete-evidence (evidence+) attached from gbrain; statement unchanged
 - 2026-11-27 p: owner accepted proposal separate-retrieval-from-use@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-idea-rewordings-2026-11-26.md) after the accepted rewording was pulled.

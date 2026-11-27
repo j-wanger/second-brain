@@ -1,5 +1,5 @@
 ---
-name: Show the trivial baseline beside a score on skewed data
+name: "Show a trivial baseline and the misses beside skewed scores"
 aliases: [majority-class baseline, all-positive baseline]
 kind: principle
 parent: null
@@ -25,3 +25,4 @@ When one label dominates, a classifier can score high accuracy or F1 by always g
 - 2026-11-17 b75: evidence attached from the agent-trace automata paper; statement unchanged
 - 2026-11-17 f-b75: relation to failure-prediction-needs-outcome-labels removed; that idea was dropped (verifier b75, log 11546); statement unchanged
 - 2026-11-27 p: owner accepted proposal trivial-baseline-beside-skewed-scores@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

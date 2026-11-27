@@ -1,5 +1,5 @@
 ---
-name: Judge a change to one part by the whole run
+name: "Judge a part's workflow benefit by the whole run"
 aliases: [measure the share first, tool speed-up vs wall clock]
 kind: principle
 parent: null
@@ -60,3 +60,4 @@ A faster or cheaper part alone does not establish an overall benefit. For workfl
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 evaluation closeout: relations revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal judge-part-changes-by-whole-run@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

@@ -1,5 +1,5 @@
 ---
-name: Multiple choice hides failures that open answers show
+name: "Score the output form real use has"
 aliases: [open generation over MCQ]
 kind: principle
 parent: null
@@ -25,3 +25,4 @@ Score the agent on the kind of output it gives in real use. Offered options can 
 - 2026-11-16 b45: Implementations line from the agent-eval-harness study; statement unchanged
 - 2026-11-17 b102: refined with the PERMA repo; statement unchanged
 - 2026-11-27 p: owner accepted proposal open-output-over-multiple-choice@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

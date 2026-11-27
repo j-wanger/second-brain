@@ -1,5 +1,5 @@
 ---
-name: Read failures before deciding what to measure
+name: "Read failures before turning them into rules"
 aliases: [error analysis, failure taxonomy, open coding of traces]
 kind: process
 parent: null
@@ -90,3 +90,4 @@ Before turning failures into rules or checks, read enough of each record to esta
 - 2026-11-18 f-b138: bound line from the langfuse repo study (verifier b138, log 18848), in place of the dropped technique judge-reports-most-damaging-cause
 - 2026-11-27 evaluation closeout: io.input revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.output revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to deterministic-baseline-first) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal error-analysis-before-evaluators@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-idea-rewordings-2026-11-26.md) after the accepted rewording was pulled.

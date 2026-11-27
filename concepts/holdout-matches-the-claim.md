@@ -1,5 +1,5 @@
 ---
-name: The held-out set is as general as the claim
+name: "Evidence is as general as the claim it supports"
 aliases: [holdout by generality, no-holdout benchmark]
 kind: principle
 parent: null
@@ -120,3 +120,4 @@ Back a claim with evidence as general as it: broader claims need independent cas
 - 2026-11-23 b177: retriever-gain-on-dev-flat-on-heldout (evidence+) attached from Agent Retrieval Bench; statement unchanged
 - 2026-11-27 evaluation closeout: relation why (to freeze-memory-before-scoring) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal holdout-matches-the-claim@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

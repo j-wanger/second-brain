@@ -1,5 +1,5 @@
 ---
-name: Blame a failed run on the first step it never recovers from
+name: "Diagnose a failed run from its cited events"
 aliases: [critical step, first unrecoverable step, root-cause localization]
 kind: process
 parent: error-analysis-before-evaluators
@@ -44,3 +44,4 @@ Applied to one failed run: explain the failure from cited events, keeping the fi
 - 2026-11-16 p: owner accepted proposal label-first-unrecoverable-step@f-b82; statement replaced
 - 2026-11-27 evaluation closeout: io.operation revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.output revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal label-first-unrecoverable-step@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-idea-rewordings-2026-11-26.md) after the accepted rewording was pulled.

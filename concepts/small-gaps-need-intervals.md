@@ -1,5 +1,5 @@
 ---
-name: Report run-to-run spread before ranking
+name: "Report claim-appropriate spread before ranking"
 aliases: [confidence intervals, repeated runs, noise floor]
 kind: principle
 parent: null
@@ -197,3 +197,4 @@ Where a ranking or claim needs it, report uncertainty suited to the claim, from 
 - 2026-11-16 p: owner accepted proposal small-gaps-need-intervals@f-fix-b123; statement replaced
 - 2026-11-23 b177: seed-spread-exceeded-nightly-effects (evidence+) attached from SkillOpt; statement unchanged
 - 2026-11-27 p: owner accepted proposal small-gaps-need-intervals@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

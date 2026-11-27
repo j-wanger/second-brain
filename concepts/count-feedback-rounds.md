@@ -1,5 +1,5 @@
 ---
-name: Count the feedback rounds an agent needs
+name: "Count feedback rounds where effort matters"
 aliases: [turns to success, first-try success]
 kind: principle
 parent: null
@@ -33,3 +33,4 @@ Where effort matters, count the correction rounds an agent needs, keeping failed
 - 2026-11-17 f-b113: overlaps relation to strict-pass-beside-final-pass, the reciprocal of its partial (verifier b113, log 15931); statement unchanged
 - 2026-11-17 b119: refined with the Agentic-PRs-Analysis replication package; statement unchanged
 - 2026-11-27 p: owner accepted proposal count-feedback-rounds@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

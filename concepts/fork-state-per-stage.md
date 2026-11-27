@@ -1,5 +1,5 @@
 ---
-name: Run each later stage on its own copy of a verified state
+name: "Isolate stages on copies of a verified state where the question needs it"
 aliases: [snapshot and branch, stage isolation]
 kind: process
 parent: null
@@ -58,3 +58,4 @@ Where independent comparisons or a downstream stage need isolating, run each on 
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 evaluation closeout: io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal fork-state-per-stage@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

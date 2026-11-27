@@ -1,5 +1,5 @@
 ---
-name: Small evals need intervals that hold at small N
+name: "Small evals need intervals that fit the data, with assumptions stated"
 aliases: [Wilson over CLT, Beta posterior interval]
 kind: principle
 parent: small-gaps-need-intervals
@@ -27,3 +27,4 @@ Applied to small evals of binary outcomes: mean plus or minus 1.96 standard erro
 - 2026-11-18 b153: Implementations line from the bayes_evals repo study; statement unchanged
 - 2026-11-18 f-b153: verifier b153 (log 20431): a second study of one repository is not a second source (verifier precedent, f-b144); the idea already holds bayes_evals as the companion library to Bowyer et al; sambowyer__bayes_evals line removed; statement unchanged
 - 2026-11-27 p: owner accepted proposal small-n-needs-exact-intervals@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/6 (sources/owner/2026-11-27-walkthrough-evaluation-6-uncertainty-and-evidence.md; review/evaluation-6-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

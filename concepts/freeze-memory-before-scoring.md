@@ -1,5 +1,5 @@
 ---
-name: Keep evaluation data out of what the agent learns or sees
+name: "Keep unintended answers and future information out of what is scored"
 aliases: ["no answer leakage into memory", "learning sequences reported as such", "no leakage into context"]
 kind: principle
 parent: null
@@ -102,3 +102,4 @@ Keep unintended answers and future information out of scored decisions through m
 - 2026-11-18 c: bound-eval-sandbox-by-information demoted to technique bound-eval-sandbox-by-information, attached here ('Applied to the eval environment: ... enforce that at one boundary' is how to carry out 'any helper... must see no more than the agent may... Otherwise test information leaks in'; the parent decides what the agent may see.)
 - 2026-11-27 evaluation closeout: relation why (to score-decisions-as-made) revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); aliases revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); relation why (to benchmark-contamination) revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal freeze-memory-before-scoring@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/4 (sources/owner/2026-11-27-walkthrough-evaluation-4-test-claims.md; review/evaluation-4-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

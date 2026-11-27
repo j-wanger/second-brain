@@ -1,5 +1,5 @@
 ---
-name: Record the harness version with every result
+name: "Record the effective harness and model with every result"
 aliases: [harness drift, pin the scaffold version]
 kind: principle
 parent: null
@@ -213,3 +213,4 @@ A change in an agent's quality or cost can come from its harness with the model 
 - 2026-11-18 f-b163: FastRender line moved to check-the-scoring-instrument (verifier b163, log 21663): the versioned thing is the scoring metric, not the agent harness; statement unchanged
 - 2026-11-18 f-old: Implementations line from the instruction-adherence factorial study (verifier b5, missed): pin the CLI, record config hashes; the verifier named check-the-scoring-instrument or preregister-runs-keep-failures, but this idea already holds the rule
 - 2026-11-27 p: owner accepted proposal record-harness-version@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

@@ -1,5 +1,5 @@
 ---
-name: "Score per class, not one combined number"
+name: "Show the parts a combined score would hide"
 aliases: ["visible score components", "per-group reporting"]
 kind: principle
 parent: null
@@ -108,3 +108,4 @@ Report results by relevant group or requirement where a total would hide a weakn
 - 2026-11-23 b177: reflection-memory-led-only-on-clean-starts (evidence+) attached from DreamBench-SWE; statement unchanged
 - 2026-11-27 evaluation closeout: aliases revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal no-weighted-composite-score@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

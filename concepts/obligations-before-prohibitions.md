@@ -1,5 +1,5 @@
 ---
-name: Doing nothing passes every prohibition
+name: "Doing nothing must not pass when useful work was required"
 aliases: [obligations vs negative invariants, trivial pass]
 kind: principle
 parent: null
@@ -84,3 +84,4 @@ Measure what a system must accomplish and what it must preserve or avoid; safety
 - 2026-11-18 b163: refined with the FastRender repo study; statement unchanged
 - 2026-11-22 s: first 8 Implementations lines chosen by scripts/showcase.py (one per source, measured first) and a +N more index added; no line text changed
 - 2026-11-27 p: owner accepted proposal obligations-before-prohibitions@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/3 (sources/owner/2026-11-27-walkthrough-evaluation-3-measurement-and-reporting.md; review/evaluation-3-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

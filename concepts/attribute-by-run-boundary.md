@@ -1,5 +1,5 @@
 ---
-name: Assign each mechanism or failure to a layer by the run boundary
+name: "Organize mechanisms and failures by the run boundary"
 aliases: [harness versus factory layer, cross-run layer]
 kind: principle
 parent: null
@@ -18,3 +18,4 @@ The run boundary can organize evidence: inside one run is the harness; coordinat
 - 2026-11-16 b34: created from the software-factory boundary study; no idea assigned mechanisms to layers
 - 2026-11-27 evaluation closeout: relation why (to record-harness-version) revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal attribute-by-run-boundary@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

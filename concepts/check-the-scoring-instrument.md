@@ -1,5 +1,5 @@
 ---
-name: The scoring code is part of the measurement; check it
+name: "Check that the scoring code actually measures"
 aliases: [instrument errors, harness audit, silent grader bugs]
 kind: principle
 parent: null
@@ -313,3 +313,4 @@ The code that grades, logs, replays and costs a run can fail silently yet print 
 - 2026-11-18 c: returned-reasoning-may-not-be-the-chain demoted to technique returned-reasoning-may-not-be-the-chain, attached here ('Applied to reasoning text a model provider returns... check its length against billed reasoning tokens' is one invariant check of the kind the parent prescribes ('check it with invariants before trusting scores'), driven by provider behaviour.)
 - 2026-11-23 b177: forced-tool-choice-made-canary-fail (evidence+) attached from turnstone-memory; statement unchanged
 - 2026-11-27 p: owner accepted proposal check-the-scoring-instrument@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/5 (sources/owner/2026-11-27-walkthrough-evaluation-5-reference-and-run-integrity.md; review/evaluation-5-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.

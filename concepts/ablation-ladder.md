@@ -1,5 +1,5 @@
 ---
-name: Add one ingredient at a time to see what each does
+name: "Add or remove ingredients to see what each does, where it matters"
 aliases: [ablation ladder]
 kind: process
 parent: null
@@ -216,3 +216,4 @@ Where a part's contribution matters, add or remove ingredients against a fair ba
 - 2026-11-18 c: memory-can-raise-task-outcomes demoted to technique memory-can-raise-task-outcomes, attached here (owner accepted in chat 2026-11-18 (consolidation, governing-level test))
 - 2026-11-27 evaluation closeout: relation why (to separate-retrieval-from-use) revised per evaluation/1 (sources/owner/2026-11-26-walkthrough-evaluation-1-cases-and-checks.md; review/evaluation-1-metadata-2026-11-26.json); io.operation revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); io.output revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-metadata-2026-11-27.json); Atlas recording at the evaluation theme closeout.
 - 2026-11-27 p: owner accepted proposal ablation-ladder@evaluation-walkthrough-2026-11-27; statement replaced
+- 2026-11-27 evaluation closeout: display name revised per evaluation/7 (sources/owner/2026-11-27-walkthrough-evaluation-7-attribution-and-cost.md; review/evaluation-7-idea-rewordings-2026-11-27.md) after the accepted rewording was pulled.
