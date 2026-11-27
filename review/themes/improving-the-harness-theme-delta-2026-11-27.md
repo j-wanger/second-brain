@@ -1,6 +1,6 @@
 # Improving the harness theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the ranking tension and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
 
 ## Changes (5 blocks)
 - Before:
@@ -31,7 +31,7 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
   After:
 
-      - How to weigh change requests by consequence, recurrence and cost (corrections, abandoned work, expected harm) without a compulsory ranking is not settled in the store; failures do repeat [[failures-repeat-across-sessions]] (see the map).
+      - Prioritizing change requests by consequence, recurrence, likely benefit and total cost is agreed, with no mandatory formula; comparative evidence for particular prioritization methods remains limited. Failures do repeat [[failures-repeat-across-sessions]] (see the map).
 
 - Before:
 

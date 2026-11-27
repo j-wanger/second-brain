@@ -66,7 +66,7 @@ Act on a real need, risk or opportunity; fix the actual mechanism at a fitting s
 - Which proposer inputs matter is open; the evidence is thin [[mutator-ignored-fitness-numbers]] [[meta-optimized-proposer-mixed]] [[factor-guided-search-results]].
 - Reward shaping: weekly credit taught inaction [[weekly-credit-taught-inaction]], limiting [[credit-calls-not-episodes]]; graded verdicts guard a gap no natural attack has shown [[no-natural-blind-attack-found]] [[graded-verdicts-when-judge-is-reward]].
 - The store cannot yet decide when to switch from scaffold to weights, supervised against reinforcement training, or how to build training environments.
-- How to weigh change requests by consequence, recurrence and cost (corrections, abandoned work, expected harm) without a compulsory ranking is not settled in the store; failures do repeat [[failures-repeat-across-sessions]] (see the map).
+- Prioritizing change requests by consequence, recurrence, likely benefit and total cost is agreed, with no mandatory formula; comparative evidence for particular prioritization methods remains limited. Failures do repeat [[failures-repeat-across-sessions]] (see the map).
 - Staged rollout and self-reported failures rest on techniques or a single unmeasured implementation [[stage-harness-change-live]] [[agent-reports-its-own-failures]].
 
 ## Where our projects stand
