@@ -149,3 +149,84 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Overlap with the improving-the-harness/1 to /7 queues: gates-erode-redundant-safeguards. No field here is queued by an earlier queue (gates-erode-redundant-safeguards' statement was checked and left unchanged under /5; no /5 field touches its relations), so every before value is the current live text and those queues stay byte-exact.
 - Earlier queues naming these items: consolidate-tools-by-task in review/harness-engineering-5-idea-rewordings-2026-11-26.md; consolidate-tools-by-task in review/harness-engineering-closeout-metadata-2026-11-26.json; dont-prescribe-the-investigation in review/harness-engineering-3-idea-rewordings-2026-11-26.md; dont-prescribe-the-investigation in review/harness-engineering-closeout-metadata-2026-11-26.json; record-why-each-instruction-exists in review/verification-11-idea-rewordings-2026-11-26.md; record-why-each-instruction-exists in review/verification-11-metadata-2026-11-26.json; scaffolding-expires-with-the-model in review/harness-engineering-closeout-metadata-2026-11-26.json; scaffolding-expires-with-the-model in review/verification-11-idea-rewordings-2026-11-26.md; scaffolding-expires-with-the-model in review/verification-11-metadata-2026-11-26.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text.
 - Counts: /8 has 14 drafts (1 signed, 13 direct) and 10 metadata entries. Cumulative improving-the-harness queue after /8: 94 drafts (13 signed, 81 direct), 64 metadata entries across 63 distinct fields, two historical Notes replacements, 15 refreshes.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "scaffolding-expires-with-the-model",
+  "draft": "An aid such as a reminder, forced tool or extra agent can help in one task, role or model and constrain another. Keep, narrow, replace or retire it by current purpose, evidence and total cost; a model upgrade prompts reconsideration.",
+  "display_name": "Keep or retire an aid by purpose and evidence, not model expiry"
+ },
+ {
+  "slug": "record-why-each-instruction-exists",
+  "draft": "Applied to instruction files: they tend to grow, since a reason is cheap to note when added and costly to rebuild. Keep enough rationale where maintainers can see it, such as the need and evidence; no per-line note is required.",
+  "display_name": "Keep enough rationale for instruction lines, for their maintainers"
+ },
+ {
+  "slug": "compensates-for-line-per-guard",
+  "draft": "One design writes one line beside each guard, hook or ruling, \"compensates for: <failure>, seen <date>\", and re-tests a mechanism by removing it when the model changes; protected controls keep their own path.",
+  "display_name": "One design writes the failure each guard compensates for beside it"
+ },
+ {
+  "slug": "cut-names-return-trigger",
+  "draft": "One practice records, when cutting a scaffold, one line naming the model ability that made it redundant and the observed failure that would bring it back.",
+  "display_name": "One practice names a return trigger for each scaffold cut"
+ },
+ {
+  "slug": "keep-rule-only-if-untold-break-it",
+  "draft": "One benchmark's triviality filter keeps a constraint only if at least 70% of responses made without it break it, since a constraint the model already follows untold tests nothing there.",
+  "display_name": "One benchmark keeps a constraint only if responses without it break it"
+ },
+ {
+  "slug": "lesson-register-with-retest-date",
+  "draft": "One repository registers each lesson with its file, anchor text, motivating model, fix type, since date and retest date; a lint check warns when the anchor leaves its file or the retest date passes, prompting review.",
+  "display_name": "One repository registers each lesson with its model, anchor and retest date"
+ },
+ {
+  "slug": "model-change-triggers-harness-diet",
+  "draft": "One setup logs tool use, prompts and sessions with async hooks and, at session end, suggests harness optimization after 5 skill runs or whenever the model changed, treating a model change as a reason to review scaffolding.",
+  "display_name": "In one setup, a model change prompts a review of scaffolding"
+ },
+ {
+  "slug": "no-plugin-arm-flags-model-defaults",
+  "draft": "One checker also runs reference cases with instructions unloaded and flags a rule as a possible model default when every related grader passes every run without it; insensitive tests can give the same result.",
+  "display_name": "One checker flags possible model defaults with a no-instructions arm"
+ },
+ {
+  "slug": "prompt-compiled-from-model-profile",
+  "draft": "One tool probes a model's capabilities, then sets prompt parts by threshold rules: few-shot benefit above 0.25 turns on at least 2 examples, below 0.08 off; JSON reliability below 0.90 adds the schema and forbids extra fields.",
+  "display_name": "One tool compiles prompt settings from a probed model profile"
+ },
+ {
+  "slug": "replay-rule-absent-vs-present",
+  "draft": "One method replays a past failure in two throwaway clones, one at the state before the fix and one with only the fix cherry-picked, with the same neutral prompt and several headless runs each.",
+  "display_name": "One method tests a lesson by replaying its task with and without it"
+ },
+ {
+  "slug": "long-prompt-worth-less-on-stronger-model",
+  "draft": "Between two frameworks, one with a 16x longer system prompt, tool choice differed but not validation effort; the gap was 4 pp for a newer model and about 20 pp for an older one, other framework differences confounding attribution.",
+  "display_name": "The framework score gap was smaller on a newer model in one confounded comparison"
+ },
+ {
+  "slug": "replayed-lessons-mostly-inert",
+  "draft": "Replaying past failures on a newer model, three of four finished tasks never failed with or without their fix, two replays never reaching their trigger; one failure recurred, 3/3 without its lint check and 0/2 with it.",
+  "display_name": "Most replayed lessons showed no outcome change on a newer model, two never triggered"
+ },
+ {
+  "slug": "per-guard-fire-and-precision",
+  "draft": "Per-guard fires and precision prompt review; silence or overrides do not establish uselessness. Protected controls retain their separate change path.",
+  "display_name": "Report each guard's fires and precision as a diagnostic"
+ },
+ {
+  "slug": "searched-workflows-model-specific",
+  "draft": "In one study, workflows found by search with one executor model scored lower when run with another; this transfer loss does not establish that searched workflows are universally model-specific.",
+  "display_name": "Workflows searched with one model scored lower on another in one study"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at fe731004; review/codex-review/improving-the-harness-8-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 14 drafts above, with their display names, and the 10 typed metadata entries in review/improving-the-harness-8-metadata-2026-11-27.json, including the scaffolding-expires-with-the-model first Implementations line replacement.
+- Signed, via ./sb propose and owner acceptance (1): scaffolding-expires-with-the-model. Direct edits with History (13): record-why-each-instruction-exists, compensates-for-line-per-guard, cut-names-return-trigger, keep-rule-only-if-untold-break-it, lesson-register-with-retest-date, model-change-triggers-harness-diet, no-plugin-arm-flags-model-defaults, prompt-compiled-from-model-profile, replay-rule-absent-vs-present, long-prompt-worth-less-on-stronger-model, replayed-lessons-mostly-inert, per-guard-fire-and-precision, searched-workflows-model-specific.
+- Refreshes: new item-based harness-engineering/5 (consolidate-tools-by-task) and verification/11 (per-guard-fire-and-precision); context-engineering/2, harness-engineering/3 and map/3 already queued. The /1 to /7 queues are unchanged. Cumulative improving-the-harness queue: 94 drafts (13 signed, 81 direct), 64 metadata entries across 63 distinct fields, two historical Notes replacements, fifteen refreshes (evaluation/8, harness-engineering/3, evaluation/4, agent-memory/7, verification/6, evaluation/1, context-engineering/2, context-engineering/3, context-engineering/9, verification/7, map/3, harness-engineering/1, evaluation/3, harness-engineering/5, verification/11).
