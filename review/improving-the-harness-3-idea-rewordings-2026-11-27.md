@@ -168,3 +168,109 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Text: the title change updated one citation in improving-the-harness/4, which is pending and unrecorded, so no refresh. improving-the-harness/3 itself is recorded at the closeout.
 - Overlap with the improving-the-harness/1 and /2 queues: none of these items or fields; those queues stay exactly as accepted.
 - Earlier queues naming these items: build-on-the-surviving-parent in review/harness-engineering-closeout-metadata-2026-11-26.json; search-from-an-archive in review/verification-7-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-3-idea-rewordings-2026-11-26.md; seed-the-loop-with-a-draft in review/harness-engineering-closeout-metadata-2026-11-26.json. Each was applied at its own theme closeout; every before value here is the current post-closeout text, so nothing conflicts.
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "build-on-the-surviving-parent",
+  "draft": "Building on the best candidate so far, rather than rewriting the original each round, can preserve useful work under a small budget; inheriting the parent mattered more than richer failure feedback in one study. Other parents remain valid.",
+  "display_name": "Under a small budget, building on the best so far can beat restarting"
+ },
+ {
+  "slug": "search-from-an-archive",
+  "draft": "When an agent searches over its own harness or prompts, keeping varied variants and sometimes drawing parents from them can aid exploration; it is optional, and an archive-specific benefit needs evidence that varies or removes the archive.",
+  "display_name": "A search may draw parents from an archive of varied variants"
+ },
+ {
+  "slug": "evolve-the-mutation-instructions",
+  "draft": "Applied to the proposal step: the instructions that produce mutations can evolve with the candidates; in one study a fixed mutation prompt's gains flattened, the authors' account; that study used thousands of cheap evaluations, a scale, not a threshold.",
+  "display_name": "Mutation instructions can evolve along with the candidates"
+ },
+ {
+  "slug": "mutation-reads-the-population",
+  "draft": "Applied to the proposal step: the proposer can read outcomes from other evaluated variants, including those never eligible as parents, not only the chosen parent, selected or summarized as the next proposal needs. Parent selection stays as it was.",
+  "display_name": "The mutation step can read evidence from the wider population"
+ },
+ {
+  "slug": "search-memory-as-tested-factors",
+  "draft": "A search's memory of past candidates can hold summaries, lessons, hypotheses or named factors. Support a claimed effect with appropriate evidence, existing or new, without inferring cause from score correlation; ablation is one way to investigate.",
+  "display_name": "Search memory may hold summaries, lessons, hypotheses or factors, with claimed effects evidenced"
+ },
+ {
+  "slug": "size-search-budget-in-proposals",
+  "draft": "Set a search's budget for the likely value of its exploration, with no fixed proposal count or selection-set multiple. One proposal may be adequate but does not establish a broad search, so report how much happened.",
+  "display_name": "Size a search budget by the exploration it buys, and record how much happened"
+ },
+ {
+  "slug": "optimize-related-tasks-together",
+  "draft": "When optimizing a prompt or program for many related tasks, one search over all of them can carry what it learns between tasks; check transfer and regressions, since evidence that it matches dedicated runs is selective.",
+  "display_name": null
+ },
+ {
+  "slug": "pick-proposer-model-by-gain",
+  "draft": "When a search can call several proposer models, a bandit rewarded by past improvements, optionally blended with cost, is one way to choose each proposal's model; win rate alone can reflect easier opportunities or noise.",
+  "display_name": "A bandit over past gains is one way to pick each proposal's model"
+ },
+ {
+  "slug": "archive-beats-greedy-search",
+  "draft": "In two studies, drawing parents from a varied pool beat greedy choice: an archive reached 50.0% on SWE-bench against 23.0% (latest only) and 39.7% (greedy); Pareto selection gained 12.44% against 6.05% (always-best). No significance tests.",
+  "display_name": "In two studies, drawing parents from a varied pool beat greedy choice"
+ },
+ {
+  "slug": "count-repeat-proposals-by-hash",
+  "draft": "Hash each normalised proposal and count repeat proposals per generation; frequent repeats suggest the proposer may be stuck, though a hash match is not semantic proof.",
+  "display_name": null
+ },
+ {
+  "slug": "coverage-gap-metric",
+  "draft": "Track the coverage gap: tasks solved by any population member minus those solved by the best one. A large gap suggests the best member may be missing what others found, not that one candidate can solve them all.",
+  "display_name": null
+ },
+ {
+  "slug": "optimizer-sees-recent-feedback",
+  "draft": "Give the rewriting call its last N feedbacks; a momentum variant also shows past values and says similar feedback across steps may mean the changes are insufficient, though checker or context issues can also repeat it.",
+  "display_name": "Show the optimizer its recent feedback; repeats may mean too-small changes"
+ },
+ {
+  "slug": "weight-parents-by-descendants",
+  "draft": "A candidate's own benchmark score weakly predicted how good its self-modified descendants would be; one design weights parents by their lineage's pooled results instead, an option rather than a rule.",
+  "display_name": "Weighting a parent by its descendants' results is one option beside its own score"
+ },
+ {
+  "slug": "merge-variants-by-behaviour",
+  "draft": "Behaviour on examples predicted kept merges far better than prompt text did, which is not deployment quality. Merge effects were small, often comparable to seed variation, and gated merges did not reliably beat none.",
+  "display_name": "Behaviour predicted kept merges better than text; gated merges did not reliably beat none"
+ },
+ {
+  "slug": "record-variant-parent",
+  "draft": "Store each variant's parent explicitly beside its score, so a score change can be traced to the change between them and a champion that drifted through several neutral-looking accepted steps shows up; the link alone does not prove cause.",
+  "display_name": null
+ },
+ {
+  "slug": "skip-perfect-parents",
+  "draft": "Before mutating a parent, check its score on the sampled minibatch; one design skips mutation when it scores perfect there, as that sample gives no failure to learn from, though a perfect sample does not show all needs are met.",
+  "display_name": "A parent perfect on the sample may be skipped for mutation"
+ },
+ {
+  "slug": "one-change-per-variant",
+  "draft": "In a self-improvement loop, describe the strategy as a fixed schema and let each proposal change one field, with lessons stripped of task IDs, so each variant differs by one recorded change; that diff is not causal evidence by itself.",
+  "display_name": null
+ },
+ {
+  "slug": "reward-against-same-generation-random",
+  "draft": "Z-score each guided action's reward against the same generation's random slots, adjusting against a contemporaneous baseline rather than guaranteeing drift is removed, and keep 40-60% of slots random every generation as an exploration floor.",
+  "display_name": null
+ },
+ {
+  "slug": "proposer-inputs-as-files-with-history",
+  "draft": "Give an agent proposer the parent and its feedback as files, plus a history rebuilt each iteration from prior plans and scores; a missing output falls back to the parent, recorded as a no-op since noise can rescore it.",
+  "display_name": null
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at 3fbe2761; review/codex-review/improving-the-harness-3-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the improving-the-harness theme closeout only: the 19 drafts above, with their display names, and the 11 typed metadata entries in review/improving-the-harness-3-metadata-2026-11-27.json.
+- Signed, via ./sb propose and owner acceptance (5): build-on-the-surviving-parent, search-from-an-archive, evolve-the-mutation-instructions, mutation-reads-the-population, search-memory-as-tested-factors. Direct edits with History (14): size-search-budget-in-proposals, optimize-related-tasks-together, pick-proposer-model-by-gain, archive-beats-greedy-search, count-repeat-proposals-by-hash, coverage-gap-metric, optimizer-sees-recent-feedback, weight-parents-by-descendants, merge-variants-by-behaviour, record-variant-parent, skip-perfect-parents, one-change-per-variant, reward-against-same-generation-random, proposer-inputs-as-files-with-history.
+- Bundle refreshes: harness-engineering/3 (new); agent-memory/7 already queued by improving-the-harness/1 and covering this change too. The /1 and /2 queues are unchanged. Cumulative improving-the-harness queue: 40 drafts (7 signed), 26 metadata fields, one historical Notes replacement, five refreshes (evaluation/8, agent-memory/7, verification/6, evaluation/1, harness-engineering/3).
