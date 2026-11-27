@@ -1,8 +1,8 @@
 # Improving the harness theme: framing changes of 2026-11-27
 
-Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md (owner answer "Yes" on improving-the-harness/2), for the summary's scaffold-or-model clause, the supporting-system-or-model section's heading, Default, Why and Changes when (the credit-per-call rule left to a later decision), its cost line and the training tension. Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
+Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md (owner answer "Yes" on improving-the-harness/1), for the summary's opening sentence, the triggers-and-fix section's heading, Default, Why and Changes when, the prioritization tension (agreed policy, limited comparative evidence for particular methods) and the nana-pi readout (marked a prior assessment against the earlier text, not rechecked). sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md (owner answer "Yes" on improving-the-harness/2), for the summary's scaffold-or-model clause, the supporting-system-or-model section's heading, Default, Why and Changes when (the credit-per-call rule left to a later decision), its cost line and the training tension. sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md (owner answer "Agreed" on improving-the-harness/3), for the candidate-generation section's heading, Default, Why and Changes when, and trial 4 (optional, scoped, no run authorized). Compared with themes/improving-the-harness.md at dfbce0b3; each block's Before is an exact run of lines in that file and replacing them in order rebuilds the current file byte for byte (checked). The agreed theme record consumption/agreed.json theme:improving-the-harness is unchanged and no live acceptance is created.
 
-## Changes (7 blocks)
+## Changes (9 blocks)
 - Before:
 
       Fix a recurring failure once, at the shared point every case passes through, and prefer reversible scaffold edits to weight edits. Score candidates with the agent that will run them; search on a denser score but accept on the strict one, never inside noise, and re-score earlier tasks. Keep detectors out of the reward and safety text out of the optimizer's reach. Put changes live in stages, and retire each aid per model once its failure stops.
@@ -41,11 +41,33 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
 
 - Before:
 
+      ### How the search proposes candidates
+      **Default:** Under a small evaluation budget, have each new candidate rewrite the best one so far, not the original [[build-on-the-surviving-parent]]. Show the proposer outcomes from every evaluated variant, not only the parent; parent selection stays as it was [[mutation-reads-the-population]]. Keep search memory as named factors each candidate has or lacks, testing each factor's effect on score before steering by it [[search-memory-as-tested-factors]]. Size the budget to buy enough proposals for the selection set [[size-search-budget-in-proposals]].
+      **Why:** Rewriting the seed throws away what the parent learned [[parent-inheritance-beat-seed-reset]], and a proposer that sees only the parent misses what other variants found [[population-evidence-beat-parent-only]].
+      **Changes when:** evaluations are cheap and run to thousands; then let the mutation instructions evolve with the candidates, since one fixed prompt loses diversity [[evolve-the-mutation-instructions]]. The alternative parent rule draws from an archive of varied variants [[search-from-an-archive]]; it has beaten greedy choice [[archive-beats-greedy-search]], but copy-only loops also climbed on noise [[best-of-archive-climbs-on-noise]], so which rule wins, at what budget, is open.
+
+  After:
+
+      ### How a search generates candidates
+      **Default:** Search only when worthwhile, with no required proposal count; report actual exploration: one proposal may suffice but is not a broad search [[size-search-budget-in-proposals]]. Build on useful work with no forced parent rule: the current best [[build-on-the-surviving-parent]], an earlier version, a restart or varied candidates [[search-from-an-archive]], recording origins. Give the proposer the evidence it needs, including other variants' outcomes where relevant [[mutation-reads-the-population]], without treating parent selection as acceptance. Memory may hold summaries, lessons, hypotheses or factors, hypotheses labelled and factors not presumed causal [[search-memory-as-tested-factors]].
+      **Why:** Building on the parent beat rewriting the seed where seeds hid rules, less on public tasks [[parent-inheritance-beat-seed-reset]], and wider evidence beat parent-only feedback in a few runs [[population-evidence-beat-parent-only]].
+      **Changes when:** added machinery earns its cost: one study evolved the mutation instructions at thousands of cheap evaluations, a scale, not a threshold [[evolve-the-mutation-instructions]]. Archives have beaten greedy choice [[archive-beats-greedy-search]], but copy-only loops also climbed on noise [[best-of-archive-climbs-on-noise]]; claiming an archive benefit needs evidence isolating it.
+
+- Before:
+
       4. **Scaffold or weights.** A weight edit is slow to undo and hides its credit [[improve-scaffold-before-weights]]; decide it deliberately.
 
   After:
 
       4. **Supporting system or model.** Training costs data, compute and upkeep up front, and both trained versions and interacting scaffold edits can be hard to attribute [[improve-scaffold-before-weights]]; record versions and decide on total cost.
+
+- Before:
+
+      4. **Archive against surviving parent.** Matched small and large budgets, with a copy-parent placebo arm. If the archive wins only at the large budget, the parent rule switches by budget. Settles [[search-from-an-archive]] against [[build-on-the-surviving-parent]].
+
+  After:
+
+      4. **Archive against surviving parent** (optional; no run is authorized by the decision). Matched small and large budgets, with a copy-parent placebo arm. If the archive wins only at the large budget, that informs parent choice in that setting; no switch is mandatory. Settles [[search-from-an-archive]] against [[build-on-the-surviving-parent]].
 
 - Before:
 
@@ -74,3 +96,4 @@ Source: sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement
       - 2026-11-18 p: signed off in the Atlas
       - 2026-11-27 (improving-the-harness/1 walkthrough): summary, the triggers-and-fix section, the ranking tension and the nana-pi readout aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-1-improvement-triggers.md); the theme record is re-recorded at the theme closeout.
       - 2026-11-27 (improving-the-harness/2 walkthrough): summary, the supporting-system-or-model section, its cost line and the training tension aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-2-scaffold-and-model.md); the theme record is re-recorded at the theme closeout.
+      - 2026-11-27 (improving-the-harness/3 walkthrough): the candidate-generation section and trial 4 aligned with the owner-approved decision (sources/owner/2026-11-27-walkthrough-improving-the-harness-3-search-and-learning.md); the theme record is re-recorded at the theme closeout.
