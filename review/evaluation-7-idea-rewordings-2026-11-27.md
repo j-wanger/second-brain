@@ -25,8 +25,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## cost-beside-accuracy (principle; signed 2026-11-16T20:54:23.861Z)
 - Conflict: its statement requires simple baselines given the same budget; evaluation/7 shows the full relevant cost, lets equal limits help efficiency tests without requiring equal spending, and allows more spending for a worthwhile benefit.
 - Current (35 words): "Report what each agent costs beside its accuracy, and compare it with simple baselines given the same budget. A higher score may come only from more calls, and cost can differ far more than accuracy."
-- Draft (36 words): "Report the full relevant cost beside quality, and compare with feasible simpler baselines. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ far more than accuracy."
-- Display name: "Report full relevant cost beside quality, against simpler baselines" (slug kept; current "Report cost beside accuracy, against cheap baselines").
+- Draft (36 words): "Report the full relevant cost beside quality, and compare with simpler baselines where useful and feasible. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ widely."
+- Display name: "Report full relevant cost beside quality, against simpler baselines where useful" (slug kept; current "Report cost beside accuracy, against cheap baselines").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
 ## fork-state-per-stage (process; signed 2026-11-16T05:56:48.113Z)
@@ -37,9 +37,9 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
 ## judge-part-changes-by-whole-run (principle; signed 2026-11-17T12:16:20.169Z)
-- Conflict: its statement requires measuring the part's share before judging any part change; evaluation/7 keeps component benchmarks useful within scope and requires whole-workflow evidence for workflow claims, with no compulsory profiling.
+- Conflict: its statement requires measuring the part's share and judging any part change by the whole run's time, calls and cost; evaluation/7 keeps component benchmarks useful within scope and requires relevant whole-workflow evidence for workflow claims, with no compulsory measure trio or prior profiling.
 - Current (40 words): "Judge a change to one part of an agent run, such as a tool, by the whole run's time, calls and cost, after measuring that part's share. A big gain in a small share, or one offset elsewhere, moves little."
-- Draft (39 words): "A faster or cheaper part does not establish a faster or cheaper whole run. For a workflow claim, check the whole run's time, calls and cost; a big gain in a small share, or one offset elsewhere, moves little."
+- Draft (38 words): "A faster or cheaper part does not establish a faster or cheaper whole run. For a workflow claim, check the relevant whole-workflow outcomes and costs; a big gain in a small share, or one offset elsewhere, moves little."
 - Display name: "Judge a part's workflow benefit by the whole run" (slug kept; current "Judge a change to one part by the whole run").
 - Path: ./sb propose at the evaluation theme closeout; the signed record stays until owner acceptance.
 
@@ -51,10 +51,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## absent-everything-control (technique; no direct record)
-- Conflict: its statement makes an all-context-off arm the bottom rung; evaluation/7 requires a relevant baseline without an unnecessarily broken setup and no universal blank-context floor.
+- Conflict: its statement makes an arm with every context source disabled the bottom rung; evaluation/7 requires a relevant baseline without an unnecessarily broken setup, keeping required task information and protected controls.
 - Current (31 words): "Make the bottom rung an arm with every context source disabled (extensions, skills, context files, templates, external tools, session) and a fixed tool list, so no element leaks into the baseline."
-- Draft (36 words): "Where a claim needs a no-context floor, add an arm with every context source disabled and a fixed tool list. It is one baseline option, not a required bottom rung, and does not strip protected controls."
-- Display name: unchanged ("Run a control arm with every context source off").
+- Draft (32 words): "To test optional context under study, run an arm with that context disabled, such as extensions, skills, context files or templates, keeping required task information, a fixed tool list and protected controls."
+- Display name: "Run a control arm with optional context off" (slug kept; current "Run a control arm with every context source off").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## before-after-windows-must-match (technique; no direct record)
@@ -67,15 +67,15 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## compare-only-where-event-fired (technique; no direct record)
 - Conflict: its statement restricts the comparison to tasks where the event fired under every variant; evaluation/7 does not silently discard non-use, and post-treatment subsets can bias, so overall and subset results answer different questions.
 - Current (35 words): "When variants differ only after an event, such as a mid-run model switch, compare them only on tasks where the event occurred under every variant, avoiding a survivor bias where easy tasks finish before it."
-- Draft (35 words): "When variants differ only after an event, such as a mid-run model switch, comparing tasks where it fired under every variant isolates its effect. Report that beside the overall result, since the subset can bias."
-- Display name: "Compare event-triggered variants where the event fired in all, beside the overall" (slug kept; current "Compare event-triggered variants only where the event fired in all").
+- Draft (36 words): "When variants differ only after an event, such as a mid-run model switch, tasks where it fired under every variant can show triggered behaviour. Account for or qualify that selection, and keep overall outcomes beside it."
+- Display name: "Examine event-triggered variants where the event fired, beside overall outcomes" (slug kept; current "Compare event-triggered variants only where the event fired in all").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## control-replay-with-unchanged-parent (technique; no direct record)
-- Conflict: its statement counts a diverging control pair as a pass; evaluation/7 says a noisy unchanged control does not automatically clear a candidate.
+- Conflict: its statement requires a control replay before any regression call and counts a diverging pair as a pass; evaluation/7 makes such controls options where useful and says a noisy unchanged control does not automatically clear a candidate.
 - Current (34 words): "Before calling a replay difference a regression, replay that task once more with the unchanged parent; if the control also diverges from the recording, count the pair as a pass on a noisy task."
-- Draft (32 words): "Before calling a replay difference a regression, replay the task with the unchanged parent. A diverging control marks the pair as noisy or uncertain; it does not by itself clear the candidate."
-- Display name: unchanged ("Replay a contested pair once more with the unchanged parent").
+- Draft (34 words): "Where a replay difference may be noise, replaying the task with the unchanged parent is one diagnostic. A diverging control marks the pair noisy or uncertain; it does not by itself clear the candidate."
+- Display name: "Replay a contested pair with the unchanged parent where useful" (slug kept; current "Replay a contested pair once more with the unchanged parent").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## cost-per-correct-result (technique; no direct record)
@@ -86,10 +86,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## fairness-contract-across-surfaces (technique; no direct record)
-- Conflict: its statement fixes the same budgets, preamble and caps for every surface comparison; evaluation/7 keeps material conditions comparable, accounted for or qualified, allows intended differences, and does not require equal spending.
+- Conflict: its statement fixes the same budgets, preamble and caps for every surface comparison; evaluation/7 keeps material conditions comparable, accounts for differences or qualifies the conclusion, and does not require equal spending.
 - Current (32 words): "When comparing two tool surfaces, fix and disclose the same tasks, model, turn, token and time budgets, a checksummed corpus, one prompt preamble, one fixed tool-result cap and a deterministic tool-schema order."
-- Draft (33 words): "When comparing two tool surfaces, disclose tasks, model, budgets, corpus, prompt preamble, tool-result cap and schema order, holding fixed what is not under test. Equal limits help efficiency claims; intended differences are disclosed."
-- Display name: unchanged ("Hold a fairness contract when comparing agent surfaces").
+- Draft (33 words): "When comparing two tool surfaces, disclose tasks, model, budgets, corpus, prompt preamble, tool-result cap and schema order. Keep material conditions comparable, account for differences or qualify the conclusion; equal limits help efficiency claims."
+- Display name: "Disclose the conditions when comparing agent surfaces" (slug kept; current "Hold a fairness contract when comparing agent surfaces").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## incident-origin-gap-fix-fields (technique; no direct record)
@@ -144,22 +144,57 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## reject-variant-with-unused-feature (technique; no direct record)
 - Conflict: its statement rejects any variant whose feature went unused; evaluation/7 says non-use can be a legitimate product result and is not silently discarded.
 - Current (30 words): "Before any significance test, check the traces: if the agent never invoked the on-request feature a variant adds, reject the variant, since an unused feature cannot have caused its gain."
-- Draft (34 words): "Check traces for whether the agent invoked a variant's on-request feature. An unused feature cannot have caused a mechanism gain, but non-use can be a legitimate product result; report it rather than reject automatically."
+- Draft (32 words): "Check traces for whether the agent invoked a variant's on-request feature. Non-invocation rules out an execution benefit, not effects of the feature's availability or instructions; keep legitimate non-use as a product result."
 - Display name: "Check whether a variant's new feature was invoked" (slug kept; current "Reject a variant whose new feature the agent never invoked").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## cheap-baselines-before-crediting-search (technique; no direct record)
-- Conflict: its statement requires hand fixes in every combination and removal of each edit; evaluation/7 chooses feasible baselines for the claim, with no full combination experiment or component ladder for every change.
+- Conflict: its statement requires fresh tasks, hand fixes in every combination and removal of each edit; evaluation/7 chooses feasible baselines for the claim, reuses adequate existing comparisons, and requires no full combination experiment or component ladder for every change.
 - Current (35 words): "Before crediting a search, score on fresh tasks: obvious hand fixes in every combination, one model call rewriting the seed, the seed rerun k times at matched cost, and the found agent minus each edit."
-- Draft (34 words): "Before crediting a search, compare it on fresh tasks with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call, seed reruns at matched cost or removing found edits."
+- Draft (36 words): "Before crediting a search, compare it with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call or seed reruns at matched cost, on fresh tasks where the claim needs them."
 - Display name: unchanged ("Compare a search against cheap non-search baselines").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## eval-every-chain-one-change-per-run (technique; no direct record)
 - Conflict: its statement requires one architecture change per eval run; evaluation/7 credits packages unless evidence supports a more specific explanation and requires no component ladder for every change.
 - Current (37 words): "Change an agent's architecture one step per eval run, require an eval task on every chain a change touches (a script fails on an uncovered chain), read the routes taken, and flag single-repetition flips as possible noise."
-- Draft (32 words): "Where attributing an architecture change matters, change one step per eval run and cover each chain a change touches. Packages may be judged and credited together; flag single-repetition flips as possible noise."
-- Display name: "Change architecture one step per run where attribution matters" (slug kept; current "Change an agent's architecture one step per eval run, with every chain covered").
+- Draft (32 words): "Where attributing an architecture change matters, single-change comparisons and eval tasks on the chains a change touches can help. Packages may be judged and credited together; flag single-repetition flips as possible noise."
+- Display name: "Compare single architecture changes and cover touched chains where useful" (slug kept; current "Change an agent's architecture one step per eval run, with every chain covered").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## savings-measured-only-by-holdout (technique; no direct record)
+- Conflict: its statement treats only a whole-conversation holdout as measured saving; evaluation/7 keeps measured costs, estimates and assumptions distinct without mandating one design.
+- Current (36 words): "Report a saving as measured only from a holdout where whole conversations stay in one arm, which also keeps the prompt cache stable; otherwise label it an estimate against a learned baseline, with a confidence interval."
+- Draft (31 words): "Report a saving as measured when a suitable comparison, such as a holdout keeping whole conversations in one arm, supports it; label other figures as estimates with their basis and uncertainty."
+- Display name: "Label a saving measured or estimated by the comparison behind it" (slug kept; current "Call a saving measured only when a held-out arm shows it").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## label-unisolated-edits-confounded (technique; no direct record)
+- Conflict: its statement treats any single rollout as confounded; evaluation/7 credits packages when several things changed but lets a demonstrated defect and its corrected behaviour justify a narrow fix.
+- Current (37 words): "In reflection, give each changed component a verdict of helped, hurt, no observed effect or confounded, and prefer confounded when several components changed at once with no run isolating one, or one rollout is all the evidence."
+- Draft (36 words): "In reflection, give each changed component a verdict of helped, hurt, no observed effect or confounded. Prefer confounded when several changed at once with no isolating evidence; a demonstrated deterministic fix can stand on one run."
+- Display name: "Label an edit's effect confounded when nothing isolates it" (slug kept; current "Label an edit's effect confounded unless a run isolates it").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## split-cost-change-price-vs-workload (technique; no direct record)
+- Conflict: its statement assumes flat unit prices and assigns any remaining gap to workload; evaluation/7 keeps pricing assumptions distinct and allows several or unknown causes.
+- Current (40 words): "Split a run's cost change into model or runner cost per turn or token, flat across runs of one model and effort, and workload cost, via cost per unit of work; both flat means the headline gap is workload variance."
+- Draft (37 words): "Split a run's cost change into unit price, such as cost per turn or token, and workload, via cost per unit of work, checking whether unit prices stayed flat. A remaining gap may still have several causes."
+- Display name: unchanged ("Split a cost change into per-turn price and workload").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## environment-evidence-scale (technique; no direct record)
+- Conflict: its statement treats a one-platform failure as showing environmental contribution; evaluation/7 keeps observed outcomes apart from uncertain causes and allows several or unknown contributors.
+- Current (30 words): "Grade how strongly the environment is implicated in a failure (swap, named, baseline-only, none); a failure on only one platform shows the environment contributed, not that it caused the defect."
+- Draft (32 words): "Grade how strongly the environment is implicated in a failure (swap, named, baseline-only, none). A failure on only one platform suggests the environment may contribute; it does not establish contribution or cause."
+- Display name: unchanged ("Grade environment evidence as swap, named, baseline-only or none").
+- Path: direct statement edit with History at the evaluation theme closeout.
+
+## cache-hits-report-zero-tokens (technique; no direct record)
+- Conflict: its statement counts a cache hit as zero tokens without distinguishing local response caches from provider prompt caching; evaluation/7 keeps actual usage, estimates and relevant cache costs distinct.
+- Current (33 words): "Wrap the model in a cache keyed on a sha256 of model name, prompt and request options; a cache hit reports zero prompt and completion tokens, so cost accounting counts only real calls."
+- Draft (36 words): "A local response cache keyed on model, prompt and request options skips provider calls, so its hits can record zero usage. Provider prompt caching may still be billed; keep actual usage, estimates and cache costs distinct."
+- Display name: "A local response cache records zero usage on a hit" (slug kept; current "A model cache reports zero tokens on a hit").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
 ## Summary table
@@ -168,16 +203,16 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | ablation-ladder | process | signed 2026-11-16T05:56:26.630Z | 30 | 35 | Add or remove ingredients to see what each does, where it matters |
 | attribute-by-run-boundary | principle | signed 2026-11-17T00:19:52.779Z | 37 | 34 | Organize mechanisms and failures by the run boundary |
 | compare-like-windows | principle | no direct record | 38 | 33 | A live before-and-after comparison needs comparable conditions or a qualified claim |
-| cost-beside-accuracy | principle | signed 2026-11-16T20:54:23.861Z | 35 | 36 | Report full relevant cost beside quality, against simpler baselines |
+| cost-beside-accuracy | principle | signed 2026-11-16T20:54:23.861Z | 35 | 36 | Report full relevant cost beside quality, against simpler baselines where useful |
 | fork-state-per-stage | process | signed 2026-11-16T05:56:48.113Z | 30 | 33 | Isolate stages on copies of a verified state where the question needs it |
-| judge-part-changes-by-whole-run | principle | signed 2026-11-17T12:16:20.169Z | 40 | 39 | Judge a part's workflow benefit by the whole run |
+| judge-part-changes-by-whole-run | principle | signed 2026-11-17T12:16:20.169Z | 40 | 38 | Judge a part's workflow benefit by the whole run |
 | replay-diff-regression-noise-or-drift | principle | no direct record | 35 | 35 | unchanged |
-| absent-everything-control | technique | no direct record | 31 | 36 | unchanged |
+| absent-everything-control | technique | no direct record | 31 | 32 | Run a control arm with optional context off |
 | before-after-windows-must-match | technique | no direct record | 32 | 34 | Record a harness change with its comparison window and comparability |
-| compare-only-where-event-fired | technique | no direct record | 35 | 35 | Compare event-triggered variants where the event fired in all, beside the overall |
-| control-replay-with-unchanged-parent | technique | no direct record | 34 | 32 | unchanged |
+| compare-only-where-event-fired | technique | no direct record | 35 | 36 | Examine event-triggered variants where the event fired, beside overall outcomes |
+| control-replay-with-unchanged-parent | technique | no direct record | 34 | 34 | Replay a contested pair with the unchanged parent where useful |
 | cost-per-correct-result | technique | no direct record | 26 | 34 | unchanged |
-| fairness-contract-across-surfaces | technique | no direct record | 32 | 33 | unchanged |
+| fairness-contract-across-surfaces | technique | no direct record | 32 | 33 | Disclose the conditions when comparing agent surfaces |
 | incident-origin-gap-fix-fields | technique | no direct record | 39 | 33 | unchanged |
 | length-matched-placebo-text | technique | no direct record | 37 | 30 | unchanged |
 | price-build-with-break-even | technique | no direct record | 29 | 35 | unchanged |
@@ -185,20 +220,27 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | state-counts-only-with-a-reader | technique | no direct record | 36 | 35 | Ask who reads persisted state |
 | teacher-force-each-step | technique | no direct record | 36 | 30 | Execute the correct action each step to measure conditional decisions |
 | world-drift-check-before-regression | technique | no direct record | 40 | 35 | unchanged |
-| reject-variant-with-unused-feature | technique | no direct record | 30 | 34 | Check whether a variant's new feature was invoked |
-| cheap-baselines-before-crediting-search | technique | no direct record | 35 | 34 | unchanged |
-| eval-every-chain-one-change-per-run | technique | no direct record | 37 | 32 | Change architecture one step per run where attribution matters |
+| reject-variant-with-unused-feature | technique | no direct record | 30 | 32 | Check whether a variant's new feature was invoked |
+| cheap-baselines-before-crediting-search | technique | no direct record | 35 | 36 | unchanged |
+| eval-every-chain-one-change-per-run | technique | no direct record | 37 | 32 | Compare single architecture changes and cover touched chains where useful |
+| savings-measured-only-by-holdout | technique | no direct record | 36 | 31 | Label a saving measured or estimated by the comparison behind it |
+| label-unisolated-edits-confounded | technique | no direct record | 37 | 36 | Label an edit's effect confounded when nothing isolates it |
+| split-cost-change-price-vs-workload | technique | no direct record | 40 | 37 | unchanged |
+| environment-evidence-scale | technique | no direct record | 30 | 32 | unchanged |
+| cache-hits-report-zero-tokens | technique | no direct record | 33 | 36 | A local response cache records zero usage on a hit |
 
 ## Scope and reconciliation
-- Scope: evaluation/7's bundle holds 437 items; the reviewer's preread targeted 71 (all 7 ideas including loose attribute-by-run-boundary, 36 findings and 28 techniques). This inventory read all 7 idea statements, their frontmatter, relations and every incoming relation with reason text, and the statements of all 158 techniques in the bundle; findings were not re-read for it. Thirteen preread techniques are drafted as direct contradictions; three techniques outside the preread (reject-variant-with-unused-feature, cheap-baselines-before-crediting-search, eval-every-chain-one-change-per-run) are drafted because their statements directly contradict the approved text, though their annotations were not read. Source notes remain historical evidence. Every draft targets the active file (no dropped duplicate exists for these slugs).
+- Scope: evaluation/7's bundle holds 437 items; the reviewer's preread targeted 71 (all 7 ideas including loose attribute-by-run-boundary, 36 findings and 28 techniques). This inventory read all 7 idea statements, their frontmatter, relations and every incoming relation with reason text, and the statements of all 158 techniques in the bundle; findings were not re-read for it. Eighteen preread techniques are drafted as contradicting the approved scope, their complete files read; three techniques outside the preread (reject-variant-with-unused-feature, cheap-baselines-before-crediting-search, eval-every-chain-one-change-per-run) are drafted for the same reason, their complete files also read. Source notes remain historical evidence. Every draft targets the active file (no dropped duplicate exists for these slugs).
 - Direct records: ablation-ladder, attribute-by-run-boundary, cost-beside-accuracy, fork-state-per-stage and judge-part-changes-by-whole-run are signed and go through ./sb propose; compare-like-windows, replay-diff-regression-noise-or-drift and all drafted techniques are unsigned direct edits with History.
-- Not drafted (compatible or conditional): among the preread techniques, branch-arms-from-frozen-draft, cache-hits-report-zero-tokens, cost-over-every-branch, environment-evidence-scale, fixed-cohort-rules-out-mix-shift, interaction-contrast, judge-retry-ladder-billed-by-ledger, label-unisolated-edits-confounded, normalize-usage-across-providers, randomise-by-interacting-clusters, regrade-from-recorded-artifacts, same-information-reflection-arm, savings-measured-only-by-holdout, split-cost-change-price-vs-workload and stop-cost-logging-before-grading are conditional methods consistent with evaluation/7. Other bundle techniques read as conditional options were not drafted.
-- Incoming relations owned by other decisions are not queued here: gate-writes-by-expected-lifespan (agent-memory/3, its own mandatory no-gate arm), memory-must-beat-raw-history (agent-memory/1), match-compute-to-difficulty (harness-engineering/6) and stage-harness-change-live (pending improving-the-harness/7). judge-part-changes-by-whole-run's relation to cost-beside-accuracy has an unquoted comma that splits its reason in YAML parsing; it is consistent in substance and not changed here (flagged for a formatting fix at closeout if the reviewer wants it).
+- Not drafted (compatible or conditional): among the preread techniques, branch-arms-from-frozen-draft, cost-over-every-branch, fixed-cohort-rules-out-mix-shift, interaction-contrast, judge-retry-ladder-billed-by-ledger, normalize-usage-across-providers, randomise-by-interacting-clusters, regrade-from-recorded-artifacts, same-information-reflection-arm and stop-cost-logging-before-grading are conditional methods consistent with evaluation/7. Other bundle techniques read as conditional options were not drafted.
+- Metadata: ablation-ladder's and fork-state-per-stage's io.operation and io.output are aligned with the conditional methods; compare-like-windows' and attribute-by-run-boundary's outgoing reasons are revised. Incoming relations owned by other decisions are queued as reason fields only where they contradict evaluation/7, their neighbouring policy untouched: gate-writes-by-expected-lifespan (agent-memory/3), memory-must-beat-raw-history (agent-memory/1), match-compute-to-difficulty (harness-engineering/6) and stage-harness-change-live (pending improving-the-harness/7). judge-part-changes-by-whole-run's relation to cost-beside-accuracy had an unquoted comma that YAML parses into a stray key with a null value; its typed before and after are one-entry relation arrays, the after restoring the full reason as one quoted string; no earlier queue holds a judge-part-changes-by-whole-run field. The incoming reason edits require exact live bundle refreshes at the closeout for agent-memory/1, agent-memory/3 and harness-engineering/6 (listed below); gate-writes-by-expected-lifespan's and match-compute-to-difficulty's signed statements stay untouched, and stage-harness-change-live has no live bundle. With context-engineering/4, the cumulative refresh set is four; this follows from the metadata repairs, not a new policy approval.
 - Overlap with earlier queues: no slug and field here appears in the evaluation/1 to /6 drafts or metadata, which are unchanged. One slug overlaps at a different field: evaluation/1 queues ablation-ladder's relation to separate-retrieval-from-use (after: "this one credits added ingredients"); with this draft's add-or-remove wording that reason stays accurate, adding being one of the moves, so the /1 entry is kept byte for byte. The evaluation/6 runs-section cost line was aligned in the theme only.
 - Title rename: evaluation/5 and /6 each had one citation of the old evaluation/7 title, updated to the new text with a History line; their policies are unchanged.
 
 ## Bundle impacts (agreed decision records whose bundle holds a changed item)
-- none
+- decision:agent-memory/1: memory-must-beat-raw-history (statement unchanged; bundle refresh queued for the evaluation theme closeout)
+- decision:agent-memory/3: gate-writes-by-expected-lifespan (statement unchanged; bundle refresh queued for the evaluation theme closeout)
+- decision:harness-engineering/6: match-compute-to-difficulty (statement unchanged; bundle refresh queued for the evaluation theme closeout)
 
 ## JSON (drafts)
 ```json
@@ -220,8 +262,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "cost-beside-accuracy",
-  "draft": "Report the full relevant cost beside quality, and compare with feasible simpler baselines. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ far more than accuracy.",
-  "display_name": "Report full relevant cost beside quality, against simpler baselines"
+  "draft": "Report the full relevant cost beside quality, and compare with simpler baselines where useful and feasible. Equal limits can help test efficiency; a higher score may come only from more calls, and cost can differ widely.",
+  "display_name": "Report full relevant cost beside quality, against simpler baselines where useful"
  },
  {
   "slug": "fork-state-per-stage",
@@ -230,7 +272,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "judge-part-changes-by-whole-run",
-  "draft": "A faster or cheaper part does not establish a faster or cheaper whole run. For a workflow claim, check the whole run's time, calls and cost; a big gain in a small share, or one offset elsewhere, moves little.",
+  "draft": "A faster or cheaper part does not establish a faster or cheaper whole run. For a workflow claim, check the relevant whole-workflow outcomes and costs; a big gain in a small share, or one offset elsewhere, moves little.",
   "display_name": "Judge a part's workflow benefit by the whole run"
  },
  {
@@ -240,8 +282,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "absent-everything-control",
-  "draft": "Where a claim needs a no-context floor, add an arm with every context source disabled and a fixed tool list. It is one baseline option, not a required bottom rung, and does not strip protected controls.",
-  "display_name": null
+  "draft": "To test optional context under study, run an arm with that context disabled, such as extensions, skills, context files or templates, keeping required task information, a fixed tool list and protected controls.",
+  "display_name": "Run a control arm with optional context off"
  },
  {
   "slug": "before-after-windows-must-match",
@@ -250,13 +292,13 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "compare-only-where-event-fired",
-  "draft": "When variants differ only after an event, such as a mid-run model switch, comparing tasks where it fired under every variant isolates its effect. Report that beside the overall result, since the subset can bias.",
-  "display_name": "Compare event-triggered variants where the event fired in all, beside the overall"
+  "draft": "When variants differ only after an event, such as a mid-run model switch, tasks where it fired under every variant can show triggered behaviour. Account for or qualify that selection, and keep overall outcomes beside it.",
+  "display_name": "Examine event-triggered variants where the event fired, beside overall outcomes"
  },
  {
   "slug": "control-replay-with-unchanged-parent",
-  "draft": "Before calling a replay difference a regression, replay the task with the unchanged parent. A diverging control marks the pair as noisy or uncertain; it does not by itself clear the candidate.",
-  "display_name": null
+  "draft": "Where a replay difference may be noise, replaying the task with the unchanged parent is one diagnostic. A diverging control marks the pair noisy or uncertain; it does not by itself clear the candidate.",
+  "display_name": "Replay a contested pair with the unchanged parent where useful"
  },
  {
   "slug": "cost-per-correct-result",
@@ -265,8 +307,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "fairness-contract-across-surfaces",
-  "draft": "When comparing two tool surfaces, disclose tasks, model, budgets, corpus, prompt preamble, tool-result cap and schema order, holding fixed what is not under test. Equal limits help efficiency claims; intended differences are disclosed.",
-  "display_name": null
+  "draft": "When comparing two tool surfaces, disclose tasks, model, budgets, corpus, prompt preamble, tool-result cap and schema order. Keep material conditions comparable, account for differences or qualify the conclusion; equal limits help efficiency claims.",
+  "display_name": "Disclose the conditions when comparing agent surfaces"
  },
  {
   "slug": "incident-origin-gap-fix-fields",
@@ -305,18 +347,43 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "reject-variant-with-unused-feature",
-  "draft": "Check traces for whether the agent invoked a variant's on-request feature. An unused feature cannot have caused a mechanism gain, but non-use can be a legitimate product result; report it rather than reject automatically.",
+  "draft": "Check traces for whether the agent invoked a variant's on-request feature. Non-invocation rules out an execution benefit, not effects of the feature's availability or instructions; keep legitimate non-use as a product result.",
   "display_name": "Check whether a variant's new feature was invoked"
  },
  {
   "slug": "cheap-baselines-before-crediting-search",
-  "draft": "Before crediting a search, compare it on fresh tasks with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call, seed reruns at matched cost or removing found edits.",
+  "draft": "Before crediting a search, compare it with feasible cheap baselines chosen for the claim, such as obvious hand fixes, one rewriting call or seed reruns at matched cost, on fresh tasks where the claim needs them.",
   "display_name": null
  },
  {
   "slug": "eval-every-chain-one-change-per-run",
-  "draft": "Where attributing an architecture change matters, change one step per eval run and cover each chain a change touches. Packages may be judged and credited together; flag single-repetition flips as possible noise.",
-  "display_name": "Change architecture one step per run where attribution matters"
+  "draft": "Where attributing an architecture change matters, single-change comparisons and eval tasks on the chains a change touches can help. Packages may be judged and credited together; flag single-repetition flips as possible noise.",
+  "display_name": "Compare single architecture changes and cover touched chains where useful"
+ },
+ {
+  "slug": "savings-measured-only-by-holdout",
+  "draft": "Report a saving as measured when a suitable comparison, such as a holdout keeping whole conversations in one arm, supports it; label other figures as estimates with their basis and uncertainty.",
+  "display_name": "Label a saving measured or estimated by the comparison behind it"
+ },
+ {
+  "slug": "label-unisolated-edits-confounded",
+  "draft": "In reflection, give each changed component a verdict of helped, hurt, no observed effect or confounded. Prefer confounded when several changed at once with no isolating evidence; a demonstrated deterministic fix can stand on one run.",
+  "display_name": "Label an edit's effect confounded when nothing isolates it"
+ },
+ {
+  "slug": "split-cost-change-price-vs-workload",
+  "draft": "Split a run's cost change into unit price, such as cost per turn or token, and workload, via cost per unit of work, checking whether unit prices stayed flat. A remaining gap may still have several causes.",
+  "display_name": null
+ },
+ {
+  "slug": "environment-evidence-scale",
+  "draft": "Grade how strongly the environment is implicated in a failure (swap, named, baseline-only, none). A failure on only one platform suggests the environment may contribute; it does not establish contribution or cause.",
+  "display_name": null
+ },
+ {
+  "slug": "cache-hits-report-zero-tokens",
+  "draft": "A local response cache keyed on model, prompt and request options skips provider calls, so its hits can record zero usage. Provider prompt caching may still be billed; keep actual usage, estimates and cache costs distinct.",
+  "display_name": "A local response cache records zero usage on a hit"
  }
 ]
 ```
