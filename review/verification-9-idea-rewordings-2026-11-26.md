@@ -63,3 +63,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## Bundle refreshes at the closeout
 - decision:map/2: controls-follow-cost-level (already queued)
 None of the six governing ideas is in an agreed bundle; each listed bundle includes a signed idea whose relation metadata these candidates would change. Re-record it with an exact reviewed bundle refresh at the closeout, its policy unchanged and no new approvals invented.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at b6aa00fa; review/codex-review/verification-9-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the six drafts above (37, 34, 39, 35, 32 and 33 words), with their display names, and the seven metadata entries in review/verification-9-metadata-2026-11-26.json.
+- All six statement updates are direct edits with History at the closeout. measure-checker-on-a-panel's direct READ record (2026-11-16T21:22:53.866Z) and its override of inherited bundle agreement are preserved exactly; no acceptance question is added and no agreement is manufactured. The relation candidates on the signed checker-sees-intent-not-code, controls-follow-cost-level and score-each-demand leave their statements and signatures intact.
+- Bundle refreshes: decision:map/2 already queued; nine in total, unchanged.
