@@ -41,3 +41,8 @@ Drafts for the reviewer's review, not applied. Source: sources/owner/2026-11-26-
 
 ## Bundle refreshes at the closeout
 - None: no agreed decision bundle includes these ideas.
+
+## Closeout queue (reviewer-accepted 2026-11-26 at e657fc93; review/codex-review/verification-3-audit-2026-11-26.md)
+- Accepted as unapplied candidates: the four drafts above (38, 40, 39 and 37 words) and the one metadata entry in review/verification-3-metadata-2026-11-26.json. All four ideas are unsigned: direct edits with History at the closeout.
+- judge-criteria-over-judge-model's relation to checker-sees-intent-not-code is queued once, in the verification/2 inventory.
+- No bundle refresh from verification/3; the queued refreshes remain map/1, map/2 and agent-boundaries/5.
