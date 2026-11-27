@@ -50,11 +50,11 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Display name: "A corrected cheap surrogate can cut the labels an eval needs" (slug kept; current "A corrected cheap surrogate cuts the labels an eval needs").
 - Path: direct statement edit with History at the evaluation theme closeout.
 
-## zero-count-bounds-the-rate (principle; read)
-- Conflict: its statement gives about 3/n as the bound and requires it beside every zero; evaluation/6 keeps zero failures from implying zero risk, uses methods fitting the design and reports uncertainty where the claim needs it, not on every number.
-- Current (33 words): "Applied to a zero count: no events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero."
-- Draft (38 words): "Applied to a zero count: no events in n trials does not mean no risk. With a shared event rate and fixed sample size, about 3/n approximates the 95% upper bound; otherwise use a method fitting the design."
-- Display name: "Zero events in n trials bounds the rate where the design supports it" (slug kept; current "Zero events in n trials bounds the rate, it does not erase it").
+## zero-count-bounds-the-rate (technique; read)
+- Conflict: its statement gives a numeric bound to report beside every zero; evaluation/6 keeps zero failures from implying zero risk, uses methods fitting the sample size, dependence and stopping, and reports uncertainty where the claim needs it. The source formula stays historical technique detail in its annotations.
+- Current (28 words): "No events in n independent trials does not mean no risk, since the 95% upper bound on the rate is about 3/n. Report that bound beside every zero."
+- Draft (33 words): "No observed events does not prove no risk. Where the claim needs a bound, choose a method suited to the sample size, dependence and stopping procedure, state its assumptions and distinguish untested cases."
+- Display name: "Zero observed events do not prove no risk" (slug kept; current "Zero events in n trials bounds the rate, it does not erase it").
 - Path: direct statement edit with History at the evaluation theme closeout; its READ record (2026-11-16T21:07:06.020Z) and override preserved exactly, with no proposal or invented agreement.
 
 ## significant-and-meaningful-win (technique; no direct record)
@@ -95,14 +95,14 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | report-the-tail-beside-the-median | principle | no direct record | 36 | 29 | Report the slow tail where it matters |
 | subset-stratified-by-past-outcome | process | no direct record | 39 | 40 | A stratified subset can estimate a full benchmark's rate |
 | surrogate-scores-cut-eval-labels | pattern | no direct record | 40 | 38 | A corrected cheap surrogate can cut the labels an eval needs |
-| zero-count-bounds-the-rate | principle | read | 33 | 38 | Zero events in n trials bounds the rate where the design supports it |
+| zero-count-bounds-the-rate | technique | read | 28 | 33 | Zero observed events do not prove no risk |
 | significant-and-meaningful-win | technique | no direct record | 36 | 40 | Read a paired win share against a justified margin |
 | verdict-from-p-mde-as-design | technique | no direct record | 37 | 37 | Report a gap's estimate and uncertainty; the detectable effect describes the design |
 | underpowered-is-no-verdict | technique | no direct record | 22 | 28 | Report an inconclusive result apart from a rejection |
 | drop-flaky-items-from-selection-split | technique | no direct record | 29 | 38 | Measure item flakiness without discarding important variability |
 
 ## Scope and reconciliation
-- Scope: evaluation/6's bundle holds 350 items; the reviewer's preread targeted 68 (all 9 ideas, 35 findings and 24 techniques). This inventory read all 9 idea statements, their frontmatter, relations and every incoming relation with reason text; the other 341 items were not read for it, except five preread annotations drafted here as direct contradictions (the zero-count-bounds-the-rate idea and four techniques) (zero-count-bounds-the-rate, significant-and-meaningful-win, verdict-from-p-mde-as-design, underpowered-is-no-verdict, drop-flaky-items-from-selection-split); their source notes remain historical evidence. zero-count-bounds-the-rate exists as both concepts/ and evidence/ files; the draft is for the concepts/ idea, which holds the READ record.
+- Scope: evaluation/6's bundle holds 350 items; the reviewer's preread targeted 68 (all 9 ideas, 35 findings and 24 techniques). This inventory read all 9 idea statements, their frontmatter, relations and every incoming relation with reason text; the other 341 items were not read for it, except five preread technique annotations drafted here as direct contradictions (zero-count-bounds-the-rate, significant-and-meaningful-win, verdict-from-p-mde-as-design, underpowered-is-no-verdict, drop-flaky-items-from-selection-split); their source notes remain historical evidence. zero-count-bounds-the-rate's concepts/ file is dropped (demoted to the live evidence/ technique) and is not edited; the draft is for the live evidence/ technique, whose READ record (2026-11-16T21:07:06.020Z), already text-mismatched, is preserved unchanged.
 - Direct records: small-gaps-need-intervals, small-n-needs-exact-intervals, report-repeat-success and many-comparisons-inflate-the-best are signed; judge-eval-by-signal-to-noise and zero-count-bounds-the-rate keep their READ records exactly, their drafts and metadata being direct edits with History, with no proposal or invented agreement.
 - Not drafted (compatible): many-comparisons-inflate-the-best (signed; it names the selection problem, and evaluation/6 adds the remedy) and stop-repeats-on-the-decision (stopping on what the result is used for is consistent).
 - Overlap with earlier queues: no slug and field here appears in the evaluation/1 to /5 drafts or metadata, which are unchanged; evaluation/4 queues plan-benchmark-retirement's relation to judge-eval-by-signal-to-noise, a field of a different idea.
@@ -151,8 +151,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
  },
  {
   "slug": "zero-count-bounds-the-rate",
-  "draft": "Applied to a zero count: no events in n trials does not mean no risk. With a shared event rate and fixed sample size, about 3/n approximates the 95% upper bound; otherwise use a method fitting the design.",
-  "display_name": "Zero events in n trials bounds the rate where the design supports it"
+  "draft": "No observed events does not prove no risk. Where the claim needs a bound, choose a method suited to the sample size, dependence and stopping procedure, state its assumptions and distinguish untested cases.",
+  "display_name": "Zero observed events do not prove no risk"
  },
  {
   "slug": "significant-and-meaningful-win",
