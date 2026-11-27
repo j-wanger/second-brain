@@ -53,3 +53,8 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 | review-checks-correctness-not-need | relation why (to independent-verifier) | an independent checker still judges only whether the work is right, not whether it is needed | an independent checker may still judge only whether the work is right, not whether it is needed |
 | choose-the-work-mode | relation why (to review-checks-correctness-not-need) | since review of the work does not check it | since review of the work may not check it |
 | controls-follow-cost-level | relation why (to review-checks-correctness-not-need) | which review of the work does not check | which review of the work may not check |
+
+## Closeout queue (reviewer-accepted 2026-11-26 at 9b87a12b; review/codex-review/verification-1-audit-2026-11-26.md)
+- Accepted as queued candidates: the five drafts above (40, 40, 38, 37 and 30 words) and the nine metadata entries in review/verification-1-metadata-2026-11-26.json. Nothing is applied or filed now.
+- Signed (./sb propose, owner acceptance, export, pull at the closeout; direct records intact until then): completeness-query-before-work, review-checks-correctness-not-need. Unsigned (direct edits with History at the closeout): agree-done-before-work, surface-unstated-cases-before-done, flag-unrequested-changes.
+- Bundle refreshes at the closeout: the choose-the-work-mode and controls-follow-cost-level relation changes change item revisions in the agreed map/1 and map/2 bundles; re-record both with exact reviewed bundle refreshes, policies unchanged and no new approvals invented.
