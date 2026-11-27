@@ -18,7 +18,7 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 ## checker-sees-intent-not-code (signed 2026-11-16T21:23:25.253Z)
 - Conflict: its statement says give the checker intent and interface only, and that reading the code encodes its bugs; verification/2 allows implementation details to help understand behaviour, find missed cases or investigate failures, while expectations come from the requirements and independently justified evidence, with no blanket ban on reading code.
 - Current (40 words): "A test writer or oracle shaped by the implementation, by reading it or by dropping or repairing tests that fail on it, encodes the code's bugs. Give it intent and interface; warning that code may be buggy does not help."
-- Draft (40 words): "A test writer or oracle shaped by the implementation, by copying its behaviour or repairing failing tests to match it, can encode its bugs. Take expectations from requirements and independent evidence; reading code may help but is not the specification."
+- Draft (39 words): "A test writer or oracle shaped by the implementation, by copying its behaviour or repairing failing tests to match it, can encode its bugs. Take expectations from requirements and independently justified evidence; reading code alone does not establish intent."
 - Display name: "A checker shaped by the code can inherit its bugs" (slug kept; current "A checker that reads the code inherits its bugs").
 - Path: ./sb propose (signed rewording), owner acceptance, pull at the theme closeout.
 
@@ -30,9 +30,10 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Path: direct edit with History at the theme closeout.
 
 ## generated-test-oracles-fail-last (unsigned; no direct record, not covered by any agreed bundle)
-- Conflict: its display name prescribes building test generation as a pipeline; verification/2 makes generation pipelines an option when useful, not a mandatory step (the statement itself is a bounded finding and stays).
-- Statement kept (33 words).
-- Display name: "Generated tests fail last at the oracle" (slug kept; current "Generated tests fail last at the oracle, so build test generation as a pipeline").
+- Conflict: its display name prescribes building test generation as a pipeline; verification/2 makes generation pipelines an option when useful, not a mandatory step and its statement opens with an unqualified general improvement claim from one study.
+- Current (33 words): "Model test generation works better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles."
+- Draft (36 words): "In one study, model test generation worked better as a pipeline (intent summary, repair, survivor feedback) than one prompt; the authors rank the summary first and survivor feedback last. Most unrepairable generated tests had wrong oracles." (only the opening bounded to its study; the remaining details kept as bounded evidence, no mandatory recipe)
+- Display name: "Test generation can benefit from a pipeline" (slug kept; current "Generated tests fail last at the oracle, so build test generation as a pipeline").
 - Path: direct edit with History at the theme closeout.
 
 ## plan-tests-before-test-code (unsigned; no direct record, not covered by any agreed bundle)
@@ -46,22 +47,22 @@ Drafts for the reviewer's review, not applied or filed. Source: sources/owner/20
 - Conflict: its statement hides what the task wants to build from the researcher; verification/2 says factual research may benefit from withholding a preferred answer or hypothesis while still receiving the scope and context it needs.
 - Current (34 words): "Applied to gathering facts for a task: keep the agent that gathers them from seeing what the task wants to build, so its findings describe what is, not what the task hopes is true."
 - Draft (35 words): "Applied to gathering facts for a task: withholding a preferred answer or hypothesis from the agent gathering them can keep its findings about what is, while it still gets the scope and context it needs."
-- Display name: "Withhold the preferred answer from fact-gathering" (slug kept; current "Keep fact-gathering blind to the goal it serves").
+- Display name: "Fact gathering can benefit from withholding a preferred answer" (slug kept; current "Keep fact-gathering blind to the goal it serves").
 - Path: direct edit with History at the theme closeout.
 
 ## Compatible, unchanged
 - rerun-one-checker-and-merge, failures-correlate-across-models and diff-only-review-misses-outside-knowledge state bounded findings compatible with verification/2 (reruns can find more and can add false alarms; models fail the same tasks, so a different model is not independence by itself; a diff-only reviewer misses outside knowledge, fitting the surrounding-context rule).
 - Other incoming relations to these ideas (cheapen-mechanics-not-judgment, critique-before-agreeing, grow-the-harness-from-agent-asks, hacks-spread-between-agents, measure-labeller-agreement, remeasure-checker-on-change, score-final-state, single-writer-agents, vary-what-should-not-matter-to-a-judge, checker-kind-follows-the-spec-form, mix-models-only-of-comparable-quality, same-model-swarms-fail-together, run-the-change-to-verify, revise-self-tests-or-code, repaired-variants-as-differential-oracle, diff-only-review-misses-outside-knowledge) are descriptive and compatible. The relation from review-checks-correctness-not-need to independent-verifier is already in the verification/1 inventory.
+- checker-states-input-domain is excluded: its concept file is status dropped (demoted to an evidence or technique record), an archival record whose live counterpart carries no relation to checker-sees-intent-not-code; retired history is not rewritten.
 
 ## Metadata inventory (relation strings that still state the replaced rule; exact before and after, each before string verified once in its file)
 
 | idea | field | before | after |
 |---|---|---|---|
-| gather-facts-blind-to-the-goal | relation why (to checker-sees-intent-not-code) | there the code is hidden from the test writer, here the task is hidden from the researcher | there expectations are kept from being shaped by the code, here a preferred answer is withheld from the researcher |
+| gather-facts-blind-to-the-goal | relation why (to checker-sees-intent-not-code) | there the code is hidden from the test writer, here the task is hidden from the researcher | there expectations are grounded in requirements and justified evidence, not taken from the code alone; here a preferred answer is withheld from the researcher |
 | optimizer-prompts-omit-measurement | relation why (to gather-facts-blind-to-the-goal) | there the task's goal is hidden from a researcher | there a preferred answer is withheld from a researcher |
 | union-of-checkers-catches-more | relation why (to independent-verifier) | a union of checkers lowers how often wrong work passes every check | a union of checkers can lower how often wrong work passes every check |
-| checker-states-input-domain | relation why (to checker-sees-intent-not-code) | both write the checker from intent alone | both ground the checker in intent |
-| judge-criteria-over-judge-model | relation why (to checker-sees-intent-not-code) | that idea is about hiding the code | that idea is about keeping the code from shaping expectations |
+| judge-criteria-over-judge-model | relation why (to checker-sees-intent-not-code) | that idea is about hiding the code | that idea is about grounding expectations in requirements and justified evidence rather than in the code alone |
 | limits-outside-the-agent | relation why (to independent-verifier) | as the maker does not judge its own work | as the maker's own checks do not replace required independent acceptance |
 
 ## Bundle refreshes at the closeout
