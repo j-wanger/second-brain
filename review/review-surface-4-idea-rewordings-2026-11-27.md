@@ -2,12 +2,12 @@
 Drafts for the reviewer's review, not applied or filed. Source: sources/owner/2026-11-27-walkthrough-review-surface-4-progress-and-completion.md (owner answer "Yes"). Targets: the three home items in review/codex-review/review-surface-4-preread-2026-11-27.json; no additional attached records or incoming concept relations. None has a direct record, so each change is a direct edit with History at the review-surface theme closeout. Original source paths are kept on every Implementations and Sources line. No slug or field overlaps the review-surface/1 to /3 queues, which are unchanged.
 Counts: 1 statement draft with a display name, and 7 typed metadata entries in review/review-surface-4-metadata-2026-11-27.json.
 Bundle impacts: none. No agreed decision's bundle holds any of the three items. The citation updates in review-surface/2 (Default; not recorded in the Atlas) and harness-engineering/9 (an Open note, not part of its decision text) change no recorded bundle.
-Body caps simulated with scripts/store.Doc on the composed files: concepts/show-agent-state-while-attended.md 179/250; evidence/coding-agent-users-reviewed-trace-after-run.md 102/150; evidence/intermediate-feedback-beat-silent-final-only.md 72/150.
+Body caps simulated with scripts/store.Doc on the composed files: concepts/show-agent-state-while-attended.md 178/250; evidence/coding-agent-users-reviewed-trace-after-run.md 102/150; evidence/intermediate-feedback-beat-silent-final-only.md 72/150.
 
 ## show-agent-state-while-attended (idea; no direct record; concepts/show-agent-state-while-attended.md)
 - Conflict: its statement mandates four named states and a live display of steps or intermediate results; review-surface/4 shows the state distinctions that matter for the task, updates when they help, makes intermediate work optional, and requires no universal labels, full trace or fixed cadence.
 - Current (33 words): "While a person waits on or works beside an agent, show its current state (thinking, executing, waiting for input, finished) and its steps or intermediate results, rather than silence until the final answer."
-- Draft (38 words): "While work runs, show a person enough truthful, timely state to understand it, intervene and know the outcome: the distinctions that matter, useful updates and intermediate work where it helps, with no fixed labels or live step display."
+- Draft (37 words): "While work runs, show a person enough truthful, timely state to understand it, intervene and know the outcome: the distinctions that matter, useful updates and intermediate work where it helps, without requiring fixed labels or live steps."
 - Display name: "Keep a person truthfully informed while an agent's work runs" (slug kept; current "Show an attended agent's state and steps, not silence until the answer")
 - Path: direct edit with History at the theme closeout.
 
