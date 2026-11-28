@@ -27,6 +27,7 @@ audit: passes
 - Question title renamed 2026-11-27 to the approved question ("What should a person see to make an informed review or approval?"; was "What does a sign-off item or approval prompt show beside the agent's output?"); id review-surface/1 and the file name unchanged. The citation in review-surface/2 is updated to the new text, citation only.
 - Governing-idea notes (flagged, not changed here): drafts and a metadata inventory are in review/review-surface-1-idea-rewordings-2026-11-27.md and review/review-surface-1-metadata-2026-11-27.json, for review and the review-surface theme closeout; not filed or applied. The owner's answer is not a direct agreement to any bundled idea.
 - Audit passes at b8785038 (reviewer receipt review/codex-review/review-surface-1-audit-2026-11-27.md) for this text; the earlier 2026-11-24 state covers only the replaced text. Closeout queue accepted for the review-surface theme closeout only: 3 direct statement drafts with display names and 13 typed metadata entries (one the name-only change for explanations-helped-only-when-checking-cheaper); no bundle refresh; not filed or applied.
+- Status 2026-11-27: all five review-surface decisions are now owner-agreed in chat (review-surface/5: sources/owner/2026-11-27-walkthrough-review-surface-5-evaluating-the-review-surface.md); mentions in this decision of other review-surface decisions as pending, or of their earlier prescriptions, are historical. This decision's policy is unchanged.
 
 ## History
 - 2026-11-24: v2 (owner shape, FRAMEWORK §8d); refuting check: open
@@ -35,3 +36,4 @@ audit: passes
 - 2026-11-27: question title, principle, Default, Why, Changes when and check replaced per owner walkthrough ("Yes"); audit stays open for the new text, awaiting the reviewer's receipt. Ideas unchanged. Orchestrator edit; Atlas recording queued for the review-surface theme closeout.
 - 2026-11-27: audit passes at b8785038 (reviewer receipt review/codex-review/review-surface-1-audit-2026-11-27.md); Atlas recording queued for the review-surface theme closeout.
 - 2026-11-27: citation of review-surface/2 in an Open note updated to its renamed question ("What should a reviewer see first, and how should they reach more detail?"), citation only; no other change to the main text, check, frontmatter or audit.
+- 2026-11-27: Open status note: all five review-surface decisions owner-agreed, pending mentions historical; no other change to the main text, check, frontmatter or audit.

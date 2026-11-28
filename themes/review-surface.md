@@ -2,11 +2,11 @@
 name: Review surface
 status: proposed
 ---
-How agent work is presented to the person overseeing it: what a person sees to make an informed review or approval, what a reviewer sees first and how they reach more detail, how a review queue is prioritized and kept manageable, how an agent keeps a person informed while work is running, and how a review surface is tested (by reviewers' accuracy on planted errors). Reading not yet written.
+How agent work is presented to the person overseeing it. Show the decision and a checkable basis, fitted to the person's task and role; prioritize review by consequences and capacity, never approving deferred work by default; keep running work truthfully visible; and judge a surface by whether it helps that work, with usability counting while required quality and authority hold. Review efficiency never changes authority.
 
 ## Strategy
 
-Reading not yet written. Scope (FRAMEWORK §8d, owner decision 2026-11-24): the eighth theme, drawn from the agentic-UI and UX research waves (`review/lenses/expand/`). It holds how agent output reaches a human reviewer, not whether the work is right, which stays with verification. Until the reading is written, the theme's content is its decisions (`decisions/review-surface/`), listed above.
+Scope (FRAMEWORK §8d, owner decision 2026-11-24): the eighth theme, drawn from the agentic-UI and UX research waves (`review/lenses/expand/`). It holds how agent output reaches a human reviewer, not whether the work is right, which stays with verification. Its five decisions, all owner-agreed in chat on 2026-11-27, form one approach: a person reviewing, approving or following agent work gets the decision and a basis they can check, presented for their task and role, in a queue that gives consequential decisions attention without changing anyone's authority, with honest status while work runs; and a surface is judged by whether it helps that work, not by confidence or liking alone. Each paragraph below states one decision; the decisions (`decisions/review-surface/`) govern.
 
 Settled so far ([decision: "What should a person see to make an informed review or approval?"], owner-approved 2026-11-27): show the person the decision to be made, the relevant work or proposed action and a usable basis for checking it, in proportion to the task, the reviewer and the consequences. Explanations may help understanding, while the maker's conclusions stay claims to check; evidence supports the particular claim and says what was checked, on which version and with what limits; important failures and gaps are visible with a practical route to the supporting detail, without copying every source onto one screen. An authorization binds what is shown and authorized to the operation executed through the trusted path. Existing valid authorization counts, and no new gate, staging system, fixed sample or per-item runtime test follows.
 
@@ -16,13 +16,21 @@ Also settled ([decision: "How should a review queue be prioritized and kept mana
 
 Also settled ([decision: "How should an agent keep a person informed while work is running?"], owner-approved 2026-11-27): show enough truthful, timely information for the person to understand the work, intervene and know the outcome without watching every step. Represent actual state and freshness from suitable observations, update when it helps with reasonably based estimates, show intermediate work where useful with plans, actions and checked outcomes kept distinct, make needed input and the existing ways to steer, pause or stop clear (silence is not approval, and a stop request is not a confirmed stop), and report actual completion and reconcile state on reconnection under the agreed message-delivery rules. No universal states, full transcript, constant monitoring or fixed cadence follows; trust or satisfaction alone does not establish correctness or oversight.
 
+Also settled ([decision: "How do we know a review surface helps people do the work?"], owner-agreed 2026-11-27): judge a surface by the person's intended task, role and benefit, with required quality, access and authorization boundaries holding. When review quality is claimed, assess people and surface together on credible acceptable and defective work with independently justified expectations, counting both missed or accepted defects and wrongly rejected correct work; planted faults are one optional method. Check the surface's own behaviour (right work, version, evidence, status, permissions and action binding), compare useful outcomes and full effort fairly, and let usability and effort benefits justify shipping while mandatory requirements hold; speed, confidence or satisfaction alone does not show better oversight. Reuse applicable evidence and reassess what a change could affect, with no full study after every edit, fixed design or new monitoring.
+
 ## Tensions and open questions
 
-Reading not yet written. Open conflicts are listed on the decisions themselves. The remaining review-surface decision (testing the review surface) remains pending; this stub's one-line description of it is not settled policy.
+All five review-surface decisions are owner-agreed in chat; the earlier conflict notes on them are marked historical, and the decisions govern. The tensions they balance:
+
+- Usability against review quality: clearer, faster or better-liked surfaces are legitimate benefits, but they can raise confidence without raising accuracy; experience benefits justify shipping only while required quality and authority hold.
+- Explanations and summaries against independent checking: they help understanding and navigation, while the maker's conclusions stay claims, and persuasive text or unchecked citations can raise misplaced reliance.
+- Capacity against controls: reducing review load is encouraged, but deferred, unread or timed-out work is never approved by default, and review volume never lowers controls.
+- Visibility against attention: updates help when they inform a decision; fixed states, constant narration and monitoring are not required.
+- Thin evidence: the filed studies are small, crowd-based or outside agent review (question answering, mazes, clinics, courts, an in-car assistant), several report perceived outcomes or non-detection, and none shows a particular review surface improving oversight of agent work.
 
 ## Where our projects stand
 
-Reading not yet written.
+Not assessed. This walkthrough settled policy only: no project's review views, approval prompts, queues or progress displays have been checked against these decisions here, and their effect on runtime behaviour or oversight is unmeasured.
 
 ## History
 - 2026-11-24: stub created with the v2 decision layer (theme added by owner decision, FRAMEWORK §8d); reading not yet written
@@ -30,3 +38,5 @@ Reading not yet written.
 - 2026-11-27: aligned with review-surface/2 (sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the three remaining decisions; reading otherwise not yet written.
 - 2026-11-27: aligned with review-surface/3 (sources/owner/2026-11-27-walkthrough-review-surface-3-queue-priorities-and-capacity.md; owner answer "Yes"): summary scope phrase for the approved question, an also-settled paragraph in Strategy, and the Tensions pending note narrowed to the two remaining decisions; reading otherwise not yet written.
 - 2026-11-27: aligned with review-surface/4 (sources/owner/2026-11-27-walkthrough-review-surface-4-progress-and-completion.md; owner answer "Yes"): summary scope phrase for the approved question, a third also-settled paragraph in Strategy, and the Tensions pending note narrowed to the one remaining decision; reading otherwise not yet written.
+- 2026-11-27: aligned with review-surface/5 (sources/owner/2026-11-27-walkthrough-review-surface-5-evaluating-the-review-surface.md; owner answer "Agreed"): summary scope phrase for the approved question, replacing the earlier planted-errors-only framing; a fourth also-settled paragraph in Strategy; the Tensions pending note replaced, all five decisions now agreed; reading otherwise not yet written.
+- 2026-11-27: closeout synthesis of the five agreed decisions (owner walkthrough sources for review-surface/1 to /5): summary rewritten as a synthesis, Strategy scope paragraph states the combined approach, Tensions lists the tensions the decisions balance and the thin evidence, and Where our projects stand says no project was assessed and runtime or oversight effectiveness is unmeasured; no new policy.
