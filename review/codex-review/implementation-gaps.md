@@ -30,7 +30,7 @@ Closed (with tests):
 Open (not yet done; do not mark the review closed):
 - The workflow does not execute the audit itself; completion depends on the orchestrator running `./sb batch audit` and recording its exit code. No trusted execution boundary enforces that.
 - First-stage `unclear` verdicts on legacy batches are only counted; snapshot-v1 batches list them as unresolved.
-- Live decision agreement: untested until the owner agrees a decision in the Atlas.
+- CLOSED for the exercised live recording path (2026-11-27 walkthrough closeout): all 72 decisions have current agreement-time bundles, with actual live calls, complete exports and pulls independently verified; see `review/codex-review/review-surface-closeout-audit-2026-11-27.md`. Earlier live-agreement-unexercised notes above are historical. Assessed-addition promotion remains fixture-tested; this is not a runtime-enforcement claim.
 - Shared checkout: outside edits in the same working tree reach a running resolver's lint (seen in b191); drafts must stay out of the checkout during a run. No isolation enforces it.
 - Verifier brief scope: VERIFY.md's 'Two extra checks (apply to every log line)' heading and the b191 orchestrator brief ('judge every log line') led both verifiers to write rows for a non-material move line; clarify to the five material actions while still inspecting all content changes.
 - Severity routing: no signal class has been confirmed credible, so requires_containment_trial is fixture-tested only.
