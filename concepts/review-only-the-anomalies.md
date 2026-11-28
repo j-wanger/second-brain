@@ -7,7 +7,7 @@ theme: verification
 hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations:
-  - {to: show-machine-fix-to-who-acts, type: overlaps, why: "shared: reviewer attention is the binding cost; differs: this one lets a reliable check clear in-coverage changes and routes exceptions to people, that one routes a machine-made fix only to the party who will act on it"}
+  - {to: show-machine-fix-to-who-acts, type: overlaps, why: "shared: reviewer attention is the binding cost; differs: this one lets a reliable check clear in-coverage changes and routes exceptions to people, that one routes a suggested fix to those who must act on or assess it"}
   - {to: fixed-boundary-over-approvals, type: overlaps, why: "shared: people asked to approve at volume stop reading; differs: there a boundary replaces approval, here a reliable check clears in-coverage changes and a person reads the exceptions and uncertain cases"}
   - {to: deterministic-baseline-first, type: borrows_from, why: "the pattern check that clears expected changes is code, not judgment"}
 ---
@@ -49,3 +49,4 @@ When tools make many similar changes cheap, review capacity can constrain throug
 - 2026-11-26 verification closeout: metadata aligned with the approved verification/8 (review/verification-8-metadata-2026-11-26.json): relation why (to show-machine-fix-to-who-acts); relation why (to fixed-boundary-over-approvals)
 - 2026-11-26 p: owner accepted proposal review-only-the-anomalies@verification-walkthrough-2026-11-26; statement replaced
 - 2026-11-26 verification closeout: display name changed to the reviewer-accepted name (review/verification-8-idea-rewordings-2026-11-26.md) after the owner's acceptance of its signed rewording was recorded and pulled (review/atlas-pulls/2026-11-26-7)
+- 2026-11-27 review-surface closeout: relation why (to show-machine-fix-to-who-acts) revised per review-surface/2 (sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md; review/review-surface-2-metadata-2026-11-27.json); Atlas recording at the review-surface theme closeout.

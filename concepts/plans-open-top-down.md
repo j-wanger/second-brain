@@ -1,5 +1,5 @@
 ---
-name: An agent's plan opens top-down
+name: "Fit a plan's opening to what the review needs"
 aliases: [top-down plans]
 kind: pattern
 parent: null
@@ -8,7 +8,7 @@ hubs:
   - {hub: unchecked-verdicts, role: primary}
 relations: []
 ---
-An agent's plan should open with its goal and structure before low-level decisions; a flat list of low-level decisions is unreadable as a plan.
+A plan for review often needs the goal, constraints, approach and meaningful tradeoffs before low-level decisions; a flat list of low-level decisions is hard to review as a plan. No fixed plan template is required.
 
 ## Implementations
 - notes/items/mtlynch-io-why-are-coding-agents-so-dumb.md: a Codex plan was a flat list of low-level decisions with no top-down structure; the author asks for top-down plans as a default (anecdote)
@@ -21,3 +21,4 @@ An agent's plan should open with its goal and structure before low-level decisio
 - 2026-11-24 b182: refined with the Claude Code system-prompts archive; statement unchanged
 - 2026-11-24 b182: refined with the superpowers repo study; statement unchanged
 - 2026-11-24 f-b182: verifier b182 (log 23331): Claude Code line now says the plan must include a verification section, not end with one; the prompt sets no position; statement unchanged
+- 2026-11-27 review-surface closeout: statement and display name revised per review-surface/2 (sources/owner/2026-11-27-walkthrough-review-surface-2-presentation-and-roles.md; review/review-surface-2-idea-rewordings-2026-11-27.md); Atlas recording at the review-surface theme closeout.
