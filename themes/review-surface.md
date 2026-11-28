@@ -1,6 +1,6 @@
 ---
 name: Review surface
-status: proposed
+status: agreed
 ---
 How agent work is presented to the person overseeing it. Show the decision and a checkable basis, fitted to the person's task and role; prioritize review by consequences and capacity, never approving deferred work by default; keep running work truthfully visible; and judge a surface by whether it helps that work, with usability counting while required quality and authority hold. Review efficiency never changes authority.
 
@@ -40,3 +40,4 @@ Not assessed. This walkthrough settled policy only: no project's review views, a
 - 2026-11-27: aligned with review-surface/4 (sources/owner/2026-11-27-walkthrough-review-surface-4-progress-and-completion.md; owner answer "Yes"): summary scope phrase for the approved question, a third also-settled paragraph in Strategy, and the Tensions pending note narrowed to the one remaining decision; reading otherwise not yet written.
 - 2026-11-27: aligned with review-surface/5 (sources/owner/2026-11-27-walkthrough-review-surface-5-evaluating-the-review-surface.md; owner answer "Agreed"): summary scope phrase for the approved question, replacing the earlier planted-errors-only framing; a fourth also-settled paragraph in Strategy; the Tensions pending note replaced, all five decisions now agreed; reading otherwise not yet written.
 - 2026-11-27: closeout synthesis of the five agreed decisions (owner walkthrough sources for review-surface/1 to /5): summary rewritten as a synthesis, Strategy scope paragraph states the combined approach, Tensions lists the tensions the decisions balance and the thin evidence, and Where our projects stand says no project was assessed and runtime or oversight effectiveness is unmeasured; no new policy.
+- 2026-11-27 p: signed off in the Atlas
