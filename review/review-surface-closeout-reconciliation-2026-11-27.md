@@ -40,3 +40,9 @@ Under sources/owner/2026-11-25-walkthrough-recording-authorization.md and the ow
 
 ## Atlas phase (pending reviewer content pass)
 - One phase: build and publish the same Atlas with capabilities omitted, read back the served page, complete before exports (expected 253 state, 95 proposals), plan 9 writes (5 new decision:review-surface~1 to ~5 records, 3 refreshes, 1 new theme:review-surface record; 6 new state documents, 253 -> 259; proposals unchanged at 95), reviewer prewrite check, one atomic batch, after exports, snapshot and pull.
+
+## Atlas phase outcome
+- Content 7c5c1d17 (reviewer content pass); site cf096800 published as Atlas version 62 (1795825035-3cbf), served SHA-256 bec416639a057799259936eabadcdabae91f590f6a761c08ed6a26d39fd7b503 containing the local page exactly, capabilities carried forward; before export 253 state and 95 proposals, identical to review/atlas-pulls/2026-11-27-4.
+- Plan ~/second-brain-lanes/review-surface-closeout/plan.json (SHA-256 74621e3680247313282f69d6c74f3b260d2fb9b4bff41e9cb25fd31ad7836dcc), reviewer prewrite pass; one atomic 9-write batch (record time 2026-11-28T00:17:31.846Z): decision:review-surface~1 to ~5 new (bundle items 8, 11, 4, 3, 3; 29 unique), agent-boundaries/3 (v2 -> 3), verification/8 (v1 -> 2) and evaluation/8 (v2 -> 3) refreshed with policies unchanged, theme:review-surface new.
+- After export 259 state and 95 proposals: only the 6 new and 3 replaced state documents changed, each equal to its plan file; proposals unchanged. Snapshot review/atlas-pulls/2026-11-28-1 (read_at 2026-11-28T00:19:20.391Z); pull ec0a1181.
+- Final: 238 agreed records; all 72 decisions agreed with current bundles; theme:review-surface agreed; all 29 review-surface bundle items effective agreed.
