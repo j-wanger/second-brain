@@ -29,3 +29,24 @@ Body caps simulated with scripts/store.Doc on the composed files: concepts/judge
 - judge-review-surface-by-reviewer-accuracy: Implementations line (sources/web/arxiv-2602-16844.md)
 - trace-review-ui-faster-not-more-accurate: Sources line (sources/web/arxiv-2602-16844.md)
 - forcing-designs-cut-overreliance-liked-least: Sources line (sources/web/arxiv-2102-09692.md)
+
+## JSON (drafts)
+```json
+[
+ {
+  "slug": "judge-review-surface-by-reviewer-accuracy",
+  "draft": "A review surface can raise speed, confidence or ratings without raising reviewers' accuracy. Judge it by its intended benefit: usability and effort gains count while required quality holds, but they alone do not show better review or oversight.",
+  "display_name": "Judge a review surface by its intended benefit; speed or liking is not accuracy"
+ },
+ {
+  "slug": "trace-review-ui-faster-not-more-accurate",
+  "draft": "With a trace-review interface for web-agent runs, participants (n=12) found errors faster (the filing reports g -0.65 and, elsewhere, -0.29) with no meaningful accuracy gain (g 0.18); the largest confidence effect came on incorrect answers users thought correct.",
+  "display_name": "A trace-review interface sped error finding with no meaningful accuracy gain, and raised confidence most on wrong answers"
+ }
+]
+```
+
+## Closeout queue (reviewer-accepted 2026-11-27 at cc7b8ad0; review/codex-review/review-surface-5-audit-2026-11-27.md)
+- Accepted as unapplied candidates for the review-surface theme closeout only: the 2 statement drafts above, with their display names, and the 5 typed metadata entries in review/review-surface-5-metadata-2026-11-27.json.
+- Direct edits with History (2; no direct record): judge-review-surface-by-reviewer-accuracy, trace-review-ui-faster-not-more-accurate. full-trace-first-impaired-summary-raised-trust keeps only its accepted review-surface/2 edit.
+- Refresh: evaluation/8 (citation of review-surface/5's renamed title). The review-surface/1 to /4 queues are unchanged. Cumulative review-surface queue: 15 direct drafts, 48 typed metadata entries across 28 files, three refreshes (agent-boundaries/3, verification/8, evaluation/8); no signed proposals and no field overlap.
