@@ -26,7 +26,7 @@ All five review-surface decisions are owner-agreed in chat; the earlier conflict
 - Explanations and summaries against independent checking: they help understanding and navigation, while the maker's conclusions stay claims, and persuasive text or unchecked citations can raise misplaced reliance.
 - Capacity against controls: reducing review load is encouraged, but deferred, unread or timed-out work is never approved by default, and review volume never lowers controls.
 - Visibility against attention: updates help when they inform a decision; fixed states, constant narration and monitoring are not required.
-- Thin evidence: the filed studies are small, crowd-based or outside agent review (question answering, mazes, clinics, courts, an in-car assistant), several report perceived outcomes or non-detection, and none shows a particular review surface improving oversight of agent work.
+- Thin evidence: the filed studies are small, crowd-based or outside agent review (question answering, mazes, clinics, courts, an in-car assistant), several report perceived outcomes or non-detection. These findings do not establish that Second Brain's review surface improves oversight in actual project use.
 
 ## Where our projects stand
 
